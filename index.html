@@ -126,6 +126,8 @@ kbd{justify-self:start;padding:3px 8px;border-radius:7px;border:1px solid rgba(2
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="BlockFall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 </head>
 <body>
@@ -195,7 +197,7 @@ kbd{justify-self:start;padding:3px 8px;border-radius:7px;border:1px solid rgba(2
       <button class="btn quiet small" id="toSettings" type="button" title="Controls, scenes, effects and sound.">Settings</button>
       <button class="btn quiet small" id="toHelp" type="button" title="Controls and scoring.">How to play</button>
     </div>
-    <p class="ver">v4 · no ads · scores stay on this device</p>
+    <p class="ver">v4.1 · no ads · scores stay on this device</p>
   </div>
 </section>
 
@@ -548,6 +550,7 @@ const Music={timer:null,step:0,next:0,scene:0,pending:-1,inten:1,heat:0,lastLine
     if(s16%2)t+=(tr.swing||0)*sp*2;
     this.chord=ch;
     if(s16%4===0&&beatQ.length<16)beatQ.push(t);
+    if(tr.edm){this.edm(t,tr,sp,s16);return;}
     if(s16===0)for(const f of ch.v)voice(f,sp*16*.96,{t,type:tr.padW||'triangle',det:tr.edm?16:10,lp:tr.padLP+I*150,vol:(tr.edm?.016:.034)+.005*I,a:tr.edm?.15:.6,r:1.2,mus:1,rev:.65,duck:1});
     if(I>=.9){
       const pat=tr.bass[I>=2.4?1:0],c=pat[s16];
@@ -573,6 +576,63 @@ const Music={timer:null,step:0,next:0,scene:0,pending:-1,inten:1,heat:0,lastLine
       const m=tr.mel[s128];
       if(m){lead(tr.lead,m.f,m.len*sp,t);
         if(Math.floor(this.step/128)%2&&I>=2.6){const hv=ch.v.map(x=>x*2).filter(x=>x<m.f*.97).pop();if(hv)lead(tr.lead,hv,m.len*sp,t,.4);}}
+    }
+  }
+};
+// The EDM arrangement of the classic tune: twelve 8-bar sections, about 3 minutes at 128 BPM, then it loops
+// back to the first build-up so it keeps rising. Sections 11-12 move the whole song up a whole step.
+const EDM_FORM=['intro','intro2','build','dropA','dropA2','break','break2','build2','dropB','dropB2','lift','finale'];
+const edmSection=n=>EDM_FORM[n<12?n:2+((n-12)%10)];
+// Trance lead: a bright, slightly detuned saw whose filter closes as the note rings, plus a soft sine sparkle
+// an octave up. No square layer, so no reedy "bagpipe" tone.
+function tranceLead(f,d,t,v,lp){
+  voice(f,Math.max(.08,d*.85),{t,type:'sawtooth',det:9,lp,lpTo:lp*.35,vol:.034*v,a:.004,r:.22,mus:1,rev:.45,dly:.3,duck:1});
+  voice(f*2,.18,{t,type:'sine',pluck:1,vol:.02*v,mus:1,rev:.4});
+}
+Music.edm=function(t,tr,sp,s16){
+  const n=Math.floor(this.step/128),sec=this.menu?'break':edmSection(n),s128=this.step%128,bar=s128>>4,prog=s128/128;
+  const key=(sec==='lift'||sec==='finale')?Math.pow(2,2/12):1;
+  const ch=tr.ch[bar%tr.ch.length],cv=ch.v.map(f=>f*key),cb=ch.b*key;
+  const drop=sec.startsWith('drop')||sec==='lift'||sec==='finale',big=sec==='dropA2'||sec==='dropB2'||sec==='finale';
+  const brk=sec.startsWith('break'),bld=sec.startsWith('build');
+  this.chord={b:cb,v:cv};
+  // pad (opens up through build-ups; wide and loud in breakdowns)
+  if(s16===0)for(const f of cv)voice(f,sp*16*.97,{t,type:'sawtooth',det:14,lp:brk?1800:(bld?600+prog*2400:1300),vol:brk?.024:.014,a:brk?.8:.2,r:1.4,mus:1,rev:.7,duck:1});
+  // drums
+  if(((sec==='intro'&&bar>=4)||sec==='intro2'||(bld&&bar<7)||drop)&&s16%4===0)drumKick(t,drop?.62:.5);
+  if(drop&&(s16===4||s16===12))drumSnare(t,.16);
+  if((drop||sec==='intro2'||bld)&&s16%4===2)noise(.12,{t,vol:.04*(.85+Math.random()*.3),ff:7500,mus:1});
+  if((big||sec==='lift'||sec==='dropB')&&s16%2===1)drumHat(t,.016+Math.random()*.01);
+  if(bld&&bar>=4){const div=bar===4?4:bar===5?2:1;if(s16%div===0)drumSnare(t,.035+.02*(bar-4)+.002*s16);}
+  if(sec==='lift'&&bar===7&&s16%2===0)drumSnare(t,.05+.004*s16);
+  // risers, crashes, the downlifter into a breakdown
+  if((bld||sec==='lift')&&s128===0){
+    noise(sp*128,{t,vol:.06,ft:'bandpass',ff:400,ffTo:9000,q:1.4,swell:1,mus:1,rev:.4});
+    voice(110*key,sp*126,{t,type:'sawtooth',to:880*key,glide:sp*126,lp:2200,vol:.012,a:sp*64,r:.1,mus:1});
+  }
+  if((drop||sec==='intro2')&&s128===0)noise(1.6,{t,vol:.06,ff:5000,mus:1,rev:.6});
+  if(sec==='break'&&s128===0&&n>0)noise(1.5,{t,vol:.05,ft:'bandpass',ff:6000,ffTo:300,q:1,mus:1,rev:.6});
+  // bass: rolling offbeat in the energetic parts, a long sub note in breakdowns
+  if(drop||sec==='intro2'||bld){
+    if(s16%4===2){voice(cb,sp*1.8,{t,type:'sawtooth',lp:drop?560:380,vol:.08,a:.005,r:.06,mus:1,duck:1});voice(cb,sp*1.8,{t,type:'sine',vol:.15,a:.005,r:.06,mus:1,duck:1});}
+    if(big&&s16%4===3)voice(cb*2,sp*.8,{t,type:'sawtooth',lp:700,vol:.04,a:.005,r:.05,mus:1,duck:1});
+  }
+  if(brk&&s16===0)voice(cb,sp*15,{t,type:'sine',vol:.13,a:.3,r:.6,mus:1});
+  // 16th-note pluck arpeggio, its filter opening over the intro and the build-ups
+  if(sec==='intro'||sec==='intro2'||bld||sec==='break2'||sec==='dropB'||sec==='dropB2'||sec==='lift'||sec==='finale'){
+    const f=cv[(+tr.arp[s16])%cv.length]*2*(big&&s16>=8?2:1),lp=sec==='intro'?500+prog*2500:(bld?1200+prog*3000:3200);
+    voice(f,sp*1.6,{t,type:'sawtooth',det:6,lp,lpTo:lp*.25+200,pluck:1,vol:.03*(.85+Math.random()*.3),mus:1,rev:.3,dly:.35,duck:1});
+  }
+  // gated chord stabs in the drops
+  if((sec==='dropA'||big)&&'x..x..x...x..x..'[s16]==='x')for(const f of cv)voice(f*2,sp*1.3,{t,type:'sawtooth',det:12,lp:2600,lpTo:900,pluck:1,vol:.013,mus:1,rev:.4,duck:1});
+  // the melody: piano in breakdowns, trance lead elsewhere, doubled and harmonised in the biggest parts
+  const m=tr.mel[s128];
+  if(m&&sec!=='intro'){
+    const f=m.f*key,d=m.len*sp;
+    if(brk){fm(f,d+.4,{t,vol:sec==='break'?.09:.07,idx:1.5,mus:1,rev:.55,dly:.3});if(sec==='break2')voice(f*2,d+.6,{t,type:'sine',pluck:1,vol:.03,mus:1,rev:.5});}
+    else{
+      const soft=sec==='intro2';tranceLead(f,d,t,soft?.5:1,soft?1400:4200);
+      if(big||sec==='lift'){tranceLead(f*2,d,t,.35,4200);const hv=cv.map(x=>x*2).filter(x=>x<f*.97).pop();if(hv)tranceLead(hv,d,t,.4,3000);}
     }
   }
 };
@@ -1960,12 +2020,12 @@ function start(data){
   requestAnimationFrame(()=>{layout();requestAnimationFrame(loop);});
 }
 // Test hook: renders a few bars of one track (or one sound effect) offline and reports how loud it is.
-async function audioProbe(sc,inten,secs,sfx){
+async function audioProbe(sc,inten,secs,sfx,from){
   const keep=[AC,OUT,sfxBus,musBus,duck,sfxRev,musRev,sfxDly,musDly,noiseBuf],M=Music,ks={scene:M.scene,step:M.step,inten:M.inten,menu:M.menu,pending:M.pending,heat:M.heat,chord:M.chord},tg=M.target;
   const off=new OfflineAudioContext(2,Math.round(44100*secs),44100);
   AC=null;audioInit(off);
   for(const [n,v] of [[sfxBus,S.sfxVol/100*.85],[sfxRev,S.sfxVol/100*.85],[sfxDly,S.sfxVol/100*.85],[musBus,S.musicVol/100*.75],[musRev,S.musicVol/100*.75],[musDly,S.musicVol/100*.75]]){n.gain.cancelScheduledValues(0);n.gain.value=v;}
-  M.scene=sc;M.step=0;M.menu=false;M.pending=-1;M.inten=inten;M.target=()=>inten;
+  M.scene=sc;M.step=from||0;M.menu=false;M.pending=-1;M.inten=inten;M.target=()=>inten;
   if(sfx)SFX[sfx](4,true,0);
   else{let t=.05;while(t<secs-.4){M.sched(t);t+=M.spb();M.step++;}}
   M.target=tg;Object.assign(M,ks);beatQ.length=0;

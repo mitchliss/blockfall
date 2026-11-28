@@ -1,0 +1,12 @@
+{
+  "name": "BlockFall",
+  "short_name": "BlockFall",
+  "description": "A free, ad-free falling-block puzzle game.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a0e1c",
+  "theme_color": "#1a0e1c",
+  "icons": [{ "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }]
+}
