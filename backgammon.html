@@ -231,7 +231,6 @@ async function beginTurn(keepRoll){
   }
 }
 async function play(m){
-  if(!isAI(S.turn))S.hist.push({c:clone(S.c),left:S.left.slice()});
   const P=S.turn,nFrom=S.c[P][m.from],a=spot(P,m.from,nFrom-1,nFrom),nTo=m.c[P][m.to],b=m.to?spot(P,m.to,nTo-1,nTo):offSpot(P);
   S.c=m.c;S.left=m.rest;
   const fly=[{P,x0:a.x,y0:a.y,x1:b.x,y1:b.y,t:0,hide:m.to?[P,m.to]:null}];
@@ -261,6 +260,7 @@ function optionsFrom(from){
   return out;
 }
 async function runSteps(steps){
+  S.hist.push({c:clone(S.c),left:S.left.slice()});   // one tap = one undo, even when it uses both dice
   busy=true;sel=opts=null;hintMark=null;
   for(const m of steps){await play(m);if(S.over)break;}
   busy=false;
