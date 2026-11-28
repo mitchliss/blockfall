@@ -179,8 +179,8 @@ kbd{justify-self:start;padding:3px 8px;border-radius:7px;border:1px solid rgba(2
     <div class="row">
       <span class="lab" id="ctlLab">Controls</span>
       <div class="seg-btns" role="group" aria-labelledby="ctlLab">
-        <button class="segb" type="button" data-ctl="onetouch" title="Tap where the piece should go. The easiest way to play.">One-touch</button>
         <button class="segb" type="button" data-ctl="gestures" title="Drag, tap and flick to steer the falling piece yourself.">Swipe</button>
+        <button class="segb" type="button" data-ctl="onetouch" title="Tap where the piece should go. The easiest way to play.">One-touch</button>
         <button class="segb" type="button" data-ctl="both" title="Arrow and rotate buttons under the board. Swiping works too.">Buttons</button>
       </div>
     </div>
@@ -197,7 +197,7 @@ kbd{justify-self:start;padding:3px 8px;border-radius:7px;border:1px solid rgba(2
       <button class="btn quiet small" id="toSettings" type="button" title="Controls, scenes, effects and sound.">Settings</button>
       <button class="btn quiet small" id="toHelp" type="button" title="Controls and scoring.">How to play</button>
     </div>
-    <p class="ver">v4.1 · no ads · scores stay on this device</p>
+    <p class="ver">v4.2 · no ads · scores stay on this device</p>
   </div>
 </section>
 
@@ -359,11 +359,13 @@ const KICK_I={'01':[[0,0],[-2,0],[1,0],[-2,-1],[1,2]],'10':[[0,0],[2,0],[-1,0],[
 const isTouch=matchMedia('(pointer: coarse)').matches||('ontouchstart' in window);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 // assist: a drop may land one column over when that spot is clearly better. On by default on touch screens.
-const DEFAULTS={controls:'both',swipeCtl:'gestures',chosen:false,tap:'cw',sens:1,das:167,arr:33,sdf:20,next:5,ghost:true,grid:true,suggest:true,assist:isTouch,haptics:true,scene:'journey',fxq:'full',musicVol:70,song:'classic',sfxVol:80,muted:false,startLevel:1};
+const DEFAULTS={cfgv:0,controls:'gestures',swipeCtl:'gestures',chosen:true,tap:'cw',sens:1,das:167,arr:33,sdf:20,next:5,ghost:true,grid:true,suggest:true,assist:isTouch,haptics:true,scene:'journey',fxq:'full',musicVol:70,song:'classic',sfxVol:80,muted:false,startLevel:1};
 const S=Object.assign({},DEFAULTS,store.get('blockfall.settings',{}));
 for(const k of Object.keys(S))if(!(k in DEFAULTS))delete S[k];
 if(!['both','gestures','buttons','onetouch'].includes(S.controls))S.controls='both';
 const saveSettings=()=>store.set('blockfall.settings',S);
+// v2 settings: Swipe is the default control. Phones that chose another style before are moved to Swipe once.
+if(S.cfgv<2){S.controls='gestures';S.swipeCtl='gestures';S.chosen=true;S.cfgv=2;saveSettings();}
 const SCORES=Object.assign({marathon:[],sprint:[],ultra:[]},store.get('blockfall.scores',{}));
 
 /* ================= dom ================= */
