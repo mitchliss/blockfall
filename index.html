@@ -177,14 +177,6 @@ kbd{justify-self:start;padding:3px 8px;border-radius:7px;border:1px solid rgba(2
       <button class="mode zen" type="button" data-mode="zen" title="Start Zen: slow and endless. If the stack fills up it washes away and you keep playing."><b>ZEN</b><span>Slow, and you can't lose.</span></button>
     </div>
     <div class="row">
-      <span class="lab" id="ctlLab">Controls</span>
-      <div class="seg-btns" role="group" aria-labelledby="ctlLab">
-        <button class="segb" type="button" data-ctl="gestures" title="Drag, tap and flick to steer the falling piece yourself.">Swipe</button>
-        <button class="segb" type="button" data-ctl="onetouch" title="Tap where the piece should go. The easiest way to play.">One-touch</button>
-        <button class="segb" type="button" data-ctl="both" title="Arrow and rotate buttons under the board. Swiping works too.">Buttons</button>
-      </div>
-    </div>
-    <div class="row">
       <span class="lab" id="lvLab">Marathon start level</span>
       <div class="ctl" role="group" aria-labelledby="lvLab">
         <button class="step" id="lvDown" type="button" aria-label="Lower start level" title="Start Marathon one level slower.">&minus;</button>
@@ -197,7 +189,7 @@ kbd{justify-self:start;padding:3px 8px;border-radius:7px;border:1px solid rgba(2
       <button class="btn quiet small" id="toSettings" type="button" title="Controls, scenes, effects and sound.">Settings</button>
       <button class="btn quiet small" id="toHelp" type="button" title="Controls and scoring.">How to play</button>
     </div>
-    <p class="ver">v4.2 · no ads · scores stay on this device</p>
+    <p class="ver">v4.3 · no ads · scores stay on this device</p>
   </div>
 </section>
 
@@ -259,9 +251,7 @@ kbd{justify-self:start;padding:3px 8px;border-radius:7px;border:1px solid rgba(2
     <h2>SETTINGS</h2>
     <div class="set">
       <h3>PLAY</h3>
-      <label class="srow"><span>Controls</span><select id="s-controls" data-s="controls" title="How you steer the pieces on a touch screen."><option value="onetouch">One-touch (tap to place)</option><option value="gestures">Swipe</option><option value="both">Swipe + buttons</option><option value="buttons">Buttons only</option></select></label>
-      <label class="srow"><span>Suggested spots (One-touch)</span><input id="s-suggest" type="checkbox" data-s="suggest" title="Outline the three best places for each piece. Tap an outline to drop there."></label>
-      <label class="srow"><span>Tap to rotate (Swipe)</span><select id="s-tap" data-s="tap" title="What a tap on the playfield does in Swipe controls."><option value="cw">Always clockwise</option><option value="split">Left side &#x21BA; · Right side &#x21BB;</option></select></label>
+      <label class="srow"><span>Tap to rotate</span><select id="s-tap" data-s="tap" title="What a tap on the playfield does in Swipe controls."><option value="cw">Always clockwise</option><option value="split">Left side &#x21BA; · Right side &#x21BB;</option></select></label>
       <label class="srow"><span>Drop assist</span><input id="s-assist" type="checkbox" data-s="assist" title="When you drop a piece, it may land one column left or right if that spot is clearly better. The outline shows where it will go."></label>
       <label class="srow"><span>Landing guide</span><input id="s-ghost" type="checkbox" data-s="ghost" title="Show an outline where the piece will land."></label>
       <label class="srow range"><span>Next pieces shown<em data-v="next"></em></span><input id="s-next" type="range" min="1" max="5" step="1" data-s="next" title="How many upcoming pieces the Next box shows (up to 4 on a small phone)."></label>
@@ -289,13 +279,6 @@ kbd{justify-self:start;padding:3px 8px;border-radius:7px;border:1px solid rgba(2
     <h2>HOW TO PLAY</h2>
     <div class="help">
       <p>Fit the falling pieces together. Every full row clears. In every mode but Zen, the game ends if the stack reaches the top.</p>
-      <h3>ONE-TOUCH</h3>
-      <div class="keys">
-        <kbd>Tap an outline</kbd><span>Drops the piece on that suggested spot.</span>
-        <kbd>Tap anywhere else</kbd><span>Shows the piece there. Tap it again to drop.</span>
-        <kbd>Swipe &harr;</kbd><span>Other ways the piece fits at that spot.</span>
-        <kbd>Flick &uarr; or tap Hold</kbd><span>Hold.</span>
-      </div>
       <h3>SWIPE</h3>
       <div class="keys">
         <kbd>Drag &harr;</kbd><span>Move. The piece follows your finger.</span>
@@ -365,7 +348,8 @@ for(const k of Object.keys(S))if(!(k in DEFAULTS))delete S[k];
 if(!['both','gestures','buttons','onetouch'].includes(S.controls))S.controls='both';
 const saveSettings=()=>store.set('blockfall.settings',S);
 // v2 settings: Swipe is the default control. Phones that chose another style before are moved to Swipe once.
-if(S.cfgv<2){S.controls='gestures';S.swipeCtl='gestures';S.chosen=true;S.cfgv=2;saveSettings();}
+// Every player uses Swipe controls; the other styles are no longer offered.
+S.controls='gestures';S.swipeCtl='gestures';S.chosen=true;if(S.cfgv<2)S.cfgv=2;saveSettings();
 const SCORES=Object.assign({marathon:[],sprint:[],ultra:[]},store.get('blockfall.scores',{}));
 
 /* ================= dom ================= */

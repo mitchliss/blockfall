@@ -1,6 +1,6 @@
 // BlockFall offline support. The first visit saves the game and its fonts on the phone; after that it opens
 // from the phone's copy, with or without a connection, and quietly fetches any newer version for next time.
-const CACHE='blockfall-v4.2';
+const CACHE='blockfall-v4.3';
 const CORE=['./','index.html','apple-touch-icon.png','manifest.webmanifest'];
 
 self.addEventListener('install',e=>{
