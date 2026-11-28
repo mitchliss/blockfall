@@ -27,6 +27,10 @@ html,body{height:100%;margin:0;background:var(--night);color:var(--ink);font-fam
 #bar{flex:none;height:54px;display:flex;align-items:center;gap:8px;padding:0 4px}
 .ib{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:14px;border:1px solid var(--line);background:var(--glass);color:var(--ink);cursor:pointer;padding:0;text-decoration:none}
 .ib svg{width:22px;height:22px;fill:currentColor}
+.chip{position:relative}
+.chip svg{width:24px;height:24px;fill:rgba(255,247,238,.12);stroke:currentColor;stroke-width:1.5}
+.chip span{position:absolute;right:3px;bottom:1px;min-width:17px;height:17px;padding:0 3px;border-radius:9px;background:var(--gold);color:#4a2638;font:700 12px/17px var(--display);text-align:center}
+.cheer{color:#fff7ee;font-family:var(--display);text-shadow:0 2px 0 rgba(160,60,90,.55),0 4px 14px rgba(30,10,20,.6)}
 #hud{flex:1;display:flex;justify-content:center;gap:clamp(12px,5vw,34px)}
 #hud span{display:flex;flex-direction:column;align-items:center;min-width:44px}
 #hud em{font-style:normal;font-size:10px;letter-spacing:.14em;color:var(--ink-2);font-weight:800}
@@ -135,6 +139,7 @@ select.pick{padding:7px 8px;border-radius:10px;border:1px solid var(--line);back
       <span><em>MOVES</em><b id="hMoves">0</b></span>
       <span><em>SCORE</em><b id="hScore">0</b></span>
     </div>
+    <button class="ib chip" id="drawBtn" type="button" title="Turn 3 cards at a time, or 1. Tap to switch."><svg viewBox="0 0 24 24"><rect x="3" y="6" width="10" height="14" rx="2"/><rect x="7" y="4" width="10" height="14" rx="2"/><rect x="11" y="2" width="10" height="14" rx="2"/></svg><span id="drawN">3</span></button>
     <button class="ib" id="menuBtn" type="button" title="New game, daily deal, draw 1 or 3, sound, stats and how to play." aria-label="Menu"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg></button>
   </header>
   <main id="board" aria-label="Card table"></main>
@@ -232,6 +237,20 @@ float fb3(vec2 p){return .5*vn(p)+.25*vn(p*2.03+vec2(17.1,9.2))+.125*vn(p*4.1+ve
 float stars(vec2 uv,float sc,float th){
   vec2 g=uv*sc;vec2 id=floor(g);vec2 f=fract(g)-.5;float r=h21(id);vec2 o=(vec2(r,fract(r*7.31))-.5)*.7;
   return (1.-smoothstep(0.,.05+.06*fract(r*3.7),length(f-o)))*step(th,r)*(.6+.4*sin(T*(.8+r*2.)+r*40.));}
+// a shooting star: every few seconds a short bright streak with a fading tail, at a new spot and angle each time
+float shoot(vec2 uv,float seed){
+  float per=6.+seed*2.3,ph=mod(T+seed*4.1,per),dur=.85;
+  if(ph>dur)return 0.;
+  float k=floor((T+seed*4.1)/per),r1=h21(vec2(k,seed)),r2=h21(vec2(seed,k+3.1));
+  vec2 dir=normalize(vec2(r1>.5?.9:-.9,-.42-r2*.3)),st=vec2(-.55+r1*1.1,.62+r2*.3);
+  float p=ph/dur;vec2 d=uv-(st+dir*p*.5);
+  float along=dot(d,-dir),perp=length(d+dir*along),fade=sin(p*3.1416);
+  return (step(0.,along)*(1.-smoothstep(0.,.17,along))*exp(-perp*perp*30000.)*1.3+exp(-dot(d,d)*5000.))*fade;}
+// motes: tiny specks of light drifting slowly upward, as dust in a sunbeam
+float motes(vec2 uv,float sc,float sp){
+  vec2 g=vec2(uv.x*sc+sin(uv.y*5.+T*.35)*.35,uv.y*sc-T*sp);vec2 id=floor(g),f=fract(g)-.5;
+  float r=h21(id+7.7);vec2 o=(vec2(r,fract(r*7.31))-.5)*.6;
+  return (1.-smoothstep(0.,.07,length(f-o)))*step(.8,r)*(.45+.55*sin(T*1.7+r*40.));}
 // clouds lit from the sun's side: a second density sample toward the sun decides how bright each part is
 vec3 clouds(vec3 sky,vec2 uv,vec2 sun,float cov,vec3 lit,vec3 dark,float t){
   vec2 p=vec2(uv.x*1.5+t,uv.y*4.);
@@ -249,9 +268,9 @@ vec3 sky0(vec2 uv){
   vec3 c=mix(C3,C2,smoothstep(0.,.32,h));c=mix(c,C1,smoothstep(.22,1.,h));
   vec2 sun=vec2(.05,.335);float sd=length(uv-sun);
   c+=C3*exp(-sd*5.)*.5+vec3(1.,.92,.78)*exp(-sd*24.)*.55;
-  return clouds(c,uv,sun,.5,mix(C3,vec3(1.),.4),C1*.75+C2*.25,T*.006);}
+  return clouds(c,uv,sun,.5,mix(C3,vec3(1.),.4),C1*.75+C2*.25,T*.016);}
 vec3 sc0(vec2 uv){
-  if(uv.y>=.3)return sky0(uv);
+  if(uv.y>=.3)return sky0(uv)+vec3(1.,.88,.66)*motes(uv,11.,.16)*.45;
   vec3 w=wtr(uv,.3);vec3 c=sky0(w.xy);
   c=mix(c,C1*.3,.22+.5*smoothstep(0.,.3,w.z));
   float gl=pow(vn(vec2(uv.x*60./(w.z+.06),2./(w.z+.02)+T*1.4)),5.)*exp(-abs(uv.x-.05)/(.02+w.z*.3))*smoothstep(0.,.015,w.z)*exp(-w.z*11.);
@@ -271,6 +290,7 @@ vec3 sky1(vec2 uv){
   col=mix(col,vec3(.014,.022,.05),1.-smoothstep(m-.003,m+.003,uv.y));
   float m2=.312+.04*fbm(vec2(uv.x*4.+9.,3.));
   col=mix(col,vec3(.006,.01,.026),1.-smoothstep(m2-.003,m2+.003,uv.y));
+  col+=vec3(1.,.96,.9)*(shoot(uv,1.)+shoot(uv,2.7))*smoothstep(.42,.6,uv.y);
   return col;}
 vec3 sc1(vec2 uv){
   if(uv.y>=.3)return sky1(uv);
@@ -281,15 +301,16 @@ vec3 sc2(vec2 uv){
   vec2 sun=vec2(-.03,.42);float sd=length(uv-sun);
   col+=C3*exp(-sd*4.)*.45+C2*exp(-sd*1.6)*.2;
   col=mix(col,vec3(1.,.97,.88),(1.-smoothstep(.045,.052,sd))*.95);
-  col=clouds(col,uv,sun,.53,mix(C3,vec3(1.,.82,.62),.5),C1*.85,T*.005);
+  col=clouds(col,uv,sun,.53,mix(C3,vec3(1.,.82,.62),.5),C1*.85,T*.013);
   for(int i=0;i<5;i++){float fi=float(i);
     float r=.37-fi*.066+(.05+fi*.012)*fbm(vec2(uv.x*(1.5+fi*.9)+fi*7.3,fi*2.1))+.005*vn(vec2(uv.x*(22.+fi*14.),fi));
     vec3 lc=mix(mix(C2,C3,.5),C1*.14,(fi+1.)/5.);
     lc=mix(lc,mix(C3,C2,.35),smoothstep(0.,.11,r-uv.y)*.5*(1.-fi*.17));
     col=mix(col,lc,1.-smoothstep(r-.003,r+.003,uv.y));}
+  col+=vec3(1.,.85,.6)*motes(uv,13.,.14)*.4*smoothstep(.2,.45,uv.y);
   return col;}
 vec3 bok(vec2 uv,float sc,float seed,float rad){
-  vec2 g=uv*sc+vec2(seed*3.1+T*.006*seed,seed*1.7);vec2 id=floor(g);vec2 f=fract(g)-.5;
+  vec2 g=uv*sc+vec2(seed*3.1+T*.02*seed+sin(T*.2+seed)*.15,seed*1.7-T*.035);vec2 id=floor(g);vec2 f=fract(g)-.5;
   float r=h21(id+seed);vec2 o=(vec2(r,fract(r*7.31))-.5)*.28;
   float q=rad*(.55+.5*fract(r*5.3));float d=length(f-o);
   float disc=1.-smoothstep(q*.86,q,d);float ring=smoothstep(q*.55,q*.95,d)*disc;
@@ -309,7 +330,7 @@ vec3 sc4(vec2 uv){
   vec3 col=mix(vec3(.008,.01,.028),C1*.4,1.-smoothstep(0.,.9,uv.y));
   vec2 q=vec2(.82*p.x-.57*p.y,.57*p.x+.82*p.y);
   float band=exp(-pow(q.y*3.2,2.));
-  float dust=fbm(q*vec2(3.,7.)+vec2(T*.004,3.));
+  float dust=fbm(q*vec2(3.,7.)+vec2(T*.014,3.));
   float lanes=smoothstep(.38,.72,fbm(q*vec2(5.,13.)+11.));
   col+=(C2*.55+C3*.3)*band*dust*1.25*(1.-lanes*.7);
   col+=vec3(1.,.9,.76)*exp(-pow(q.y*7.,2.)-pow(q.x*1.5,2.))*.22*(1.-lanes*.6);
@@ -319,6 +340,7 @@ vec3 sc4(vec2 uv){
   col=mix(col,vec3(.01,.008,.026)+C1*.3*lit,1.-smoothstep(pr-.004,pr+.004,pd));
   col+=mix(C3,vec3(1.),.4)*exp(-abs(pd-pr)*45.)*.7*lit;
   col+=C2*exp(-max(pd-pr,0.)*8.)*.3*step(pr,pd);
+  col+=vec3(1.,.95,.9)*(shoot(uv,1.)+shoot(uv,2.37)+shoot(uv,3.9))*step(pr,pd);
   return col;}
 void main(){
   vec2 p=gl_FragCoord.xy/R;vec2 uv=vec2((p.x-.5)*R.x/R.y,p.y);
@@ -369,8 +391,9 @@ function bgDraw(dt){
 /* ================= Solitaire (Klondike) ================= */
 const SUITS=['S','H','D','C'],RANKS=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 const isRed=s=>s==='H'||s==='D';
-const SS=Object.assign({draw:1,tapMove:true,autoFinish:true,sfxVol:80,musicVol:40,scene:-1},store.get('sol.settings',{}));
+const SS=Object.assign({draw:3,d3:0,tapMove:true,autoFinish:true,sfxVol:80,musicVol:40,scene:-1},store.get('sol.settings',{}));
 const saveSS=()=>store.set('sol.settings',SS);
+if(!SS.d3){SS.draw=3;SS.d3=1;saveSS();}
 const STATS=Object.assign({played:0,won:0,streak:0,bestStreak:0,bestTime:0,bestScore:0,daily:{}},store.get('sol.stats',{}));
 const saveStats=()=>store.set('sol.stats',STATS);
 const board=$('#board'),fxc=$('#fxc'),fctx=fxc.getContext('2d');
@@ -508,8 +531,9 @@ function drawStock(){
   st.hist.push(ser());begin();
   const n=Math.min(st.draw,st.stock.length),drawn=[];
   for(let i=0;i<n;i++){const c=st.stock.pop();c.up=true;st.waste.push(c);drawn.push(c);}
-  st.moves++;snd('flip');
-  render({delay:c=>{const k=drawn.indexOf(c);return k<0?0:k*70;}});after();
+  st.moves++;
+  drawn.forEach((c,k)=>setTimeout(()=>snd('flip'),k*130+60));
+  render({delay:c=>{const k=drawn.indexOf(c);return k<0?0:k*130;},flipAt:c=>{const k=drawn.indexOf(c);return k<0?0:k*130+80;}});after();
 }
 function undo(){
   if(!st.hist.length||finishing||winning){snd('nope');return;}
@@ -697,9 +721,13 @@ function landFound(c){
   const now=performance.now();combo=now-lastFound<4000?combo+1:1;lastFound=now;
   if(!calm())c.el.animate([{transform:c.el.style.transform+' scale(1.14)'},{transform:c.el.style.transform}],{duration:260,easing:'cubic-bezier(.3,1.7,.5,1)'});
   const r=board.getBoundingClientRect();
-  burst(r.left+c.x+G.cw/2,r.top+c.y+G.ch/2,isRed(c.s)?['#ff8a9a','#ffd68a','#fff3e2']:['#ffd68a','#c8b6ff','#fff3e2'],10+Math.min(combo,8)*3);
+  const x=r.left+c.x+G.cw/2,y=r.top+c.y+G.ch/2;
+  burst(x,y,isRed(c.s)?['#ff8a9a','#ffd68a','#fff3e2']:['#ffd68a','#c8b6ff','#fff3e2'],10+Math.min(combo,8)*3);
+  party(x,y,combo);
   pop(c.x+G.cw/2,c.y-8,combo>1?'+10  ×'+combo:'+10');
-  snd('found',combo);
+  cheer(c.x+G.cw/2,c.y+G.ch+16,combo);
+  snd('found',combo);buzz(18);
+  if(c.r===13)suitDone(c,x,y);
 }
 function pop(x,y,txt){
   const d=document.createElement('div');d.className='pop';d.textContent=txt;d.style.left=x+'px';d.style.top=y+'px';board.appendChild(d);
@@ -707,6 +735,29 @@ function pop(x,y,txt){
   a.onfinish=()=>d.remove();
 }
 
+const WORDS=[['Nice!','Yes!','Good one!','Lovely!'],['Great!','Super!','Sweet!'],['Awesome!','Fantastic!'],['Amazing!','Brilliant!'],['Unstoppable!','On fire!']];
+const SUITNAME={S:'Spades',H:'Hearts',D:'Diamonds',C:'Clubs'};
+function cheer(x,y,n){
+  const w=WORDS[Math.min(WORDS.length-1,Math.max(0,n-1))],d=document.createElement('div');
+  d.className='pop cheer';d.textContent=w[Math.floor(Math.random()*w.length)];d.style.left=Math.max(50,Math.min(G.W-50,x))+'px';d.style.top=y+'px';
+  d.style.fontSize=(17+Math.min(n,6)*2.5)+'px';board.appendChild(d);
+  const a=d.animate([{opacity:0,transform:'translate(-50%,-50%) scale(.4) rotate(-8deg)'},{opacity:1,transform:'translate(-50%,-60%) scale(1.15) rotate(3deg)',offset:.22},{opacity:1,transform:'translate(-50%,-70%) scale(1) rotate(0)',offset:.55},{opacity:0,transform:'translate(-50%,-130%) scale(.95)'}],{duration:1200,easing:'ease-out'});
+  a.onfinish=()=>d.remove();
+}
+function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p);}catch(e){}}
+// confetti that pops up out of the foundation, plus a golden ring
+function party(x,y,n){
+  if(calm())return;
+  const cols=['#ffd68a','#ffb3a7','#a8e6cf','#c8b6ff','#ffe9b8','#9fd8ff'],k=16+Math.min(n,6)*5;
+  for(let i=0;i<k;i++)P.push({k:'p',x,y:y-G.ch*.25,vx:(Math.random()-.5)*(300+n*30),vy:-(240+Math.random()*380+n*20),t:0,life:1+Math.random()*.6,w:4+Math.random()*3,h:6+Math.random()*4,col:cols[i%6],rot:Math.random()*6,vr:(Math.random()-.5)*14,sw:Math.random()*6});
+  P.push({k:'r',x,y,t:0,life:.55,r0:G.cw*.35,r1:G.cw*(1.5+Math.min(n,6)*.15),col:'#ffd68a'});
+}
+// a whole suit home: fireworks over the pile and a banner
+function suitDone(c,x,y){
+  [0,220,440].forEach((d,i)=>setTimeout(()=>{const fx2=x+(i-1)*G.cw*.9,fy=y-G.ch*(.6+i%2*.4);
+    burst(fx2,fy,['#ffd68a','#fff3e2',isRed(c.s)?'#ff8a9a':'#c8b6ff'],30);party(fx2,fy,4);snd('pop');},d));
+  setTimeout(()=>{toast(SUITNAME[c.s]+' complete!');snd('suit');},300);
+}
 /* ---------- particles (sparkles and confetti) ---------- */
 const P=[];
 function burst(x,y,cols,n){if(calm())return;for(let i=0;i<n;i++){const a=Math.random()*6.283,v=80+Math.random()*220;P.push({k:'s',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,t:0,life:.5+Math.random()*.4,s:2+Math.random()*3.5,col:cols[i%cols.length],rot:Math.random()*6});}}
@@ -717,6 +768,9 @@ function drawFx(dt){
   for(let i=P.length-1;i>=0;i--){
     const p=P[i];p.t+=dt;if(p.t>=p.life){P.splice(i,1);continue;}
     if(p.k==='s'){p.vy+=420*dt;p.vx*=1-dt*2;p.x+=p.vx*dt;p.y+=p.vy*dt;fctx.globalAlpha=1-p.t/p.life;fctx.fillStyle=p.col;star5(p.x,p.y,p.s,p.rot);fctx.fill();}
+    else if(p.k==='r'){const k=p.t/p.life,rad=p.r0+(p.r1-p.r0)*(1-Math.pow(1-k,3));fctx.globalAlpha=(1-k)*.8;fctx.strokeStyle=p.col;fctx.lineWidth=3*(1-k)+1;fctx.beginPath();fctx.arc(p.x,p.y,rad,0,6.2832);fctx.stroke();}
+    else if(p.k==='p'){p.vy+=780*dt;p.vx*=1-dt*1.6;p.vx+=Math.sin(p.t*6+p.sw)*30*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;const k=p.t/p.life;fctx.globalAlpha=k>.7?(1-k)/.3:1;
+      fctx.save();fctx.translate(p.x,p.y);fctx.rotate(p.rot);fctx.scale(1,Math.cos(p.t*7+p.sw));fctx.fillStyle=p.col;fctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);fctx.restore();}
     else{p.vx+=Math.sin(p.t*3+p.sw)*40*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;const k=p.t/p.life;fctx.globalAlpha=k>.8?(1-k)/.2:1;
       fctx.save();fctx.translate(p.x,p.y);fctx.rotate(p.rot);fctx.scale(1,Math.cos(p.t*5+p.sw));fctx.fillStyle=p.col;fctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);fctx.restore();}
   }
@@ -772,6 +826,8 @@ function snd(k,n){
     case'hint':mar(1318.51,{vol:.08});mar(1567.98,{vol:.07,at:.1});break;
     case'riffle':for(let i=0;i<16;i++)nz(.035,{ff:2400+Math.random()*1800,q:1.5,vol:.07,at:i*.028});break;
     case'deal':for(let i=0;i<28;i++)nz(.04,{ff:3000,q:1.2,vol:.05,at:i*.042});break;
+    case'pop':nz(.12,{ff:1200,ffTo:5000,q:.8,vol:.09});tone(1800,.08,{vol:.03,at:.03});break;
+    case'suit':[0,2,4,7].forEach((k,i)=>mar(PENT[k],{vol:.12,at:i*.08}));tone(PENT[9],.6,{vol:.04,at:.32,rev:.6});break;
     case'win':[0,2,4,5,7,9].forEach((k,i)=>mar(PENT[k],{vol:.12,at:i*.09}));[261.63,329.63,392,523.25].forEach(f=>tone(f,1.2,{type:'triangle',det:6,lp:2400,vol:.03,a:.05,hold:1,r:1,at:.6,rev:.6}));break;
   }
 }
@@ -804,9 +860,17 @@ function syncMenu(){
   $('#oTap').checked=SS.tapMove;$('#oAuto').checked=SS.autoFinish;$('#oScene').value=String(SS.scene);$('#oMus').value=SS.musicVol;$('#oSfx').value=SS.sfxVol;
   const pct=STATS.played?Math.round(STATS.won/STATS.played*100):0;
   $('#statsBox').innerHTML=[['Played',STATS.played],['Won',STATS.won+' ('+pct+'%)'],['Win streak',STATS.streak],['Best streak',STATS.bestStreak],['Best time',STATS.bestTime?fmt(STATS.bestTime):'–'],['Best score',STATS.bestScore.toLocaleString('en-US')]].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('');
+  syncDraw();
   $('#mDaily').textContent=STATS.daily[today()]?'Daily deal ✓':'Daily deal';
 }
 function applyScene(){scene=SS.scene>=0?SS.scene:sceneForHour(new Date().getHours());}
+function syncDraw(){$('#drawN').textContent=SS.draw;$('#drawBtn').setAttribute('aria-label','Turning '+SS.draw+(SS.draw===1?' card':' cards')+' at a time. Tap to switch.');}
+function setDraw(n){
+  SS.draw=n;saveSS();syncDraw();document.querySelectorAll('[data-draw]').forEach(b=>b.classList.toggle('on',+b.dataset.draw===SS.draw));
+  if(!st.started){const s=st.seed,d=st.daily;newGame({seed:s,daily:d});toast('Turning '+n+(n===1?' card':' cards')+' at a time.');}
+  else toast('Turning '+n+(n===1?' card':' cards')+' at a time starts with your next game.');
+}
+$('#drawBtn').addEventListener('click',()=>{au();setDraw(SS.draw===3?1:3);});
 $('#tNew').addEventListener('click',()=>{au();newGame();});
 $('#tUndo').addEventListener('click',()=>{au();undo();});
 $('#tHint').addEventListener('click',()=>{au();hint();});
@@ -816,8 +880,7 @@ $('#mClose').addEventListener('click',()=>sheet(null));
 $('#mNew').addEventListener('click',()=>{sheet(null);newGame();});
 $('#mDaily').addEventListener('click',()=>{sheet(null);newGame({seed:today(),daily:today()});toast("Today's deal. Same cards for everyone today.");});
 $('#mRestart').addEventListener('click',()=>{sheet(null);const s=st.seed,d=st.daily;if(st.started&&!st.won){STATS.streak=0;saveStats();}st.started=false;newGame({seed:s,daily:d});});
-document.querySelectorAll('[data-draw]').forEach(b=>b.addEventListener('click',()=>{SS.draw=+b.dataset.draw;saveSS();syncMenu();
-  if(!st.started){const s=st.seed,d=st.daily;newGame({seed:s,daily:d});}else toast('Draw '+SS.draw+' starts with your next game.');}));
+document.querySelectorAll('[data-draw]').forEach(b=>b.addEventListener('click',()=>setDraw(+b.dataset.draw)));
 $('#oTap').addEventListener('change',e=>{SS.tapMove=e.target.checked;saveSS();});
 $('#oAuto').addEventListener('change',e=>{SS.autoFinish=e.target.checked;saveSS();});
 $('#oScene').addEventListener('change',e=>{SS.scene=+e.target.value;saveSS();applyScene();});
@@ -843,7 +906,7 @@ function loop(now){
   drawFx(dt);bgDraw(dt);requestAnimationFrame(loop);
 }
 function boot(){
-  bgInit();applyScene();geom();
+  bgInit();applyScene();geom();syncDraw();
   const sv=store.get('sol.save',null);
   if(sv&&sv.v===1&&Array.isArray(sv.tab)&&sv.tab.length===7){
     st={stock:[],waste:[],found:[[],[],[],[]],tab:[],moves:0,score:0,time:sv.time||0,started:!!sv.started,draw:sv.draw||1,seed:sv.seed,daily:sv.daily||null,won:false,hist:sv.hist||[]};

@@ -151,6 +151,20 @@ float fb3(vec2 p){return .5*vn(p)+.25*vn(p*2.03+vec2(17.1,9.2))+.125*vn(p*4.1+ve
 float stars(vec2 uv,float sc,float th){
   vec2 g=uv*sc;vec2 id=floor(g);vec2 f=fract(g)-.5;float r=h21(id);vec2 o=(vec2(r,fract(r*7.31))-.5)*.7;
   return (1.-smoothstep(0.,.05+.06*fract(r*3.7),length(f-o)))*step(th,r)*(.6+.4*sin(T*(.8+r*2.)+r*40.));}
+// a shooting star: every few seconds a short bright streak with a fading tail, at a new spot and angle each time
+float shoot(vec2 uv,float seed){
+  float per=6.+seed*2.3,ph=mod(T+seed*4.1,per),dur=.85;
+  if(ph>dur)return 0.;
+  float k=floor((T+seed*4.1)/per),r1=h21(vec2(k,seed)),r2=h21(vec2(seed,k+3.1));
+  vec2 dir=normalize(vec2(r1>.5?.9:-.9,-.42-r2*.3)),st=vec2(-.55+r1*1.1,.62+r2*.3);
+  float p=ph/dur;vec2 d=uv-(st+dir*p*.5);
+  float along=dot(d,-dir),perp=length(d+dir*along),fade=sin(p*3.1416);
+  return (step(0.,along)*(1.-smoothstep(0.,.17,along))*exp(-perp*perp*30000.)*1.3+exp(-dot(d,d)*5000.))*fade;}
+// motes: tiny specks of light drifting slowly upward, as dust in a sunbeam
+float motes(vec2 uv,float sc,float sp){
+  vec2 g=vec2(uv.x*sc+sin(uv.y*5.+T*.35)*.35,uv.y*sc-T*sp);vec2 id=floor(g),f=fract(g)-.5;
+  float r=h21(id+7.7);vec2 o=(vec2(r,fract(r*7.31))-.5)*.6;
+  return (1.-smoothstep(0.,.07,length(f-o)))*step(.8,r)*(.45+.55*sin(T*1.7+r*40.));}
 // clouds lit from the sun's side: a second density sample toward the sun decides how bright each part is
 vec3 clouds(vec3 sky,vec2 uv,vec2 sun,float cov,vec3 lit,vec3 dark,float t){
   vec2 p=vec2(uv.x*1.5+t,uv.y*4.);
@@ -168,9 +182,9 @@ vec3 sky0(vec2 uv){
   vec3 c=mix(C3,C2,smoothstep(0.,.32,h));c=mix(c,C1,smoothstep(.22,1.,h));
   vec2 sun=vec2(.05,.335);float sd=length(uv-sun);
   c+=C3*exp(-sd*5.)*.5+vec3(1.,.92,.78)*exp(-sd*24.)*.55;
-  return clouds(c,uv,sun,.5,mix(C3,vec3(1.),.4),C1*.75+C2*.25,T*.006);}
+  return clouds(c,uv,sun,.5,mix(C3,vec3(1.),.4),C1*.75+C2*.25,T*.016);}
 vec3 sc0(vec2 uv){
-  if(uv.y>=.3)return sky0(uv);
+  if(uv.y>=.3)return sky0(uv)+vec3(1.,.88,.66)*motes(uv,11.,.16)*.45;
   vec3 w=wtr(uv,.3);vec3 c=sky0(w.xy);
   c=mix(c,C1*.3,.22+.5*smoothstep(0.,.3,w.z));
   float gl=pow(vn(vec2(uv.x*60./(w.z+.06),2./(w.z+.02)+T*1.4)),5.)*exp(-abs(uv.x-.05)/(.02+w.z*.3))*smoothstep(0.,.015,w.z)*exp(-w.z*11.);
@@ -190,6 +204,7 @@ vec3 sky1(vec2 uv){
   col=mix(col,vec3(.014,.022,.05),1.-smoothstep(m-.003,m+.003,uv.y));
   float m2=.312+.04*fbm(vec2(uv.x*4.+9.,3.));
   col=mix(col,vec3(.006,.01,.026),1.-smoothstep(m2-.003,m2+.003,uv.y));
+  col+=vec3(1.,.96,.9)*(shoot(uv,1.)+shoot(uv,2.7))*smoothstep(.42,.6,uv.y);
   return col;}
 vec3 sc1(vec2 uv){
   if(uv.y>=.3)return sky1(uv);
@@ -200,15 +215,16 @@ vec3 sc2(vec2 uv){
   vec2 sun=vec2(-.03,.42);float sd=length(uv-sun);
   col+=C3*exp(-sd*4.)*.45+C2*exp(-sd*1.6)*.2;
   col=mix(col,vec3(1.,.97,.88),(1.-smoothstep(.045,.052,sd))*.95);
-  col=clouds(col,uv,sun,.53,mix(C3,vec3(1.,.82,.62),.5),C1*.85,T*.005);
+  col=clouds(col,uv,sun,.53,mix(C3,vec3(1.,.82,.62),.5),C1*.85,T*.013);
   for(int i=0;i<5;i++){float fi=float(i);
     float r=.37-fi*.066+(.05+fi*.012)*fbm(vec2(uv.x*(1.5+fi*.9)+fi*7.3,fi*2.1))+.005*vn(vec2(uv.x*(22.+fi*14.),fi));
     vec3 lc=mix(mix(C2,C3,.5),C1*.14,(fi+1.)/5.);
     lc=mix(lc,mix(C3,C2,.35),smoothstep(0.,.11,r-uv.y)*.5*(1.-fi*.17));
     col=mix(col,lc,1.-smoothstep(r-.003,r+.003,uv.y));}
+  col+=vec3(1.,.85,.6)*motes(uv,13.,.14)*.4*smoothstep(.2,.45,uv.y);
   return col;}
 vec3 bok(vec2 uv,float sc,float seed,float rad){
-  vec2 g=uv*sc+vec2(seed*3.1+T*.006*seed,seed*1.7);vec2 id=floor(g);vec2 f=fract(g)-.5;
+  vec2 g=uv*sc+vec2(seed*3.1+T*.02*seed+sin(T*.2+seed)*.15,seed*1.7-T*.035);vec2 id=floor(g);vec2 f=fract(g)-.5;
   float r=h21(id+seed);vec2 o=(vec2(r,fract(r*7.31))-.5)*.28;
   float q=rad*(.55+.5*fract(r*5.3));float d=length(f-o);
   float disc=1.-smoothstep(q*.86,q,d);float ring=smoothstep(q*.55,q*.95,d)*disc;
@@ -228,7 +244,7 @@ vec3 sc4(vec2 uv){
   vec3 col=mix(vec3(.008,.01,.028),C1*.4,1.-smoothstep(0.,.9,uv.y));
   vec2 q=vec2(.82*p.x-.57*p.y,.57*p.x+.82*p.y);
   float band=exp(-pow(q.y*3.2,2.));
-  float dust=fbm(q*vec2(3.,7.)+vec2(T*.004,3.));
+  float dust=fbm(q*vec2(3.,7.)+vec2(T*.014,3.));
   float lanes=smoothstep(.38,.72,fbm(q*vec2(5.,13.)+11.));
   col+=(C2*.55+C3*.3)*band*dust*1.25*(1.-lanes*.7);
   col+=vec3(1.,.9,.76)*exp(-pow(q.y*7.,2.)-pow(q.x*1.5,2.))*.22*(1.-lanes*.6);
@@ -238,6 +254,7 @@ vec3 sc4(vec2 uv){
   col=mix(col,vec3(.01,.008,.026)+C1*.3*lit,1.-smoothstep(pr-.004,pr+.004,pd));
   col+=mix(C3,vec3(1.),.4)*exp(-abs(pd-pr)*45.)*.7*lit;
   col+=C2*exp(-max(pd-pr,0.)*8.)*.3*step(pr,pd);
+  col+=vec3(1.,.95,.9)*(shoot(uv,1.)+shoot(uv,2.37)+shoot(uv,3.9))*step(pr,pd);
   return col;}
 void main(){
   vec2 p=gl_FragCoord.xy/R;vec2 uv=vec2((p.x-.5)*R.x/R.y,p.y);

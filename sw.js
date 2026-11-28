@@ -1,7 +1,7 @@
 // BlockFall offline support. With a connection the game always loads the newest version from the web (and
 // saves it); without one, it opens from the copy saved on the phone. Fonts and the icon are served from the
 // saved copy and refreshed in the background.
-const CACHE='kims-games-v5';
+const CACHE='kims-games-v5.2';
 const CORE=['./','index.html','blockfall.html','solitaire.html','apple-touch-icon.png','manifest.webmanifest'];
 
 self.addEventListener('install',e=>{
