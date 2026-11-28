@@ -101,6 +101,18 @@ footer{margin-top:auto;text-align:center;color:var(--ink-3);font-size:12px;lette
       <div class="txt"><b>Solitaire</b><span>The classic card game, beautifully dealt.</span><i id="solStat"></i></div>
       <span class="play">PLAY</span>
     </a>
+    <a class="tile bgm" href="backgammon.html" title="Play Backgammon against the computer or a friend, with a coach if you want one.">
+      <div class="art"><svg viewBox="0 0 118 100">
+        <rect x="4" y="4" width="110" height="92" rx="10" fill="#7a4a24" stroke="#4a2a12" stroke-width="3"/>
+        <g><path d="M12 8h14l-7 36z" fill="#d9b27a"/><path d="M28 8h14l-7 36z" fill="#3f2210"/><path d="M44 8h14l-7 36z" fill="#d9b27a"/><path d="M62 8h14l-7 36z" fill="#3f2210"/><path d="M78 8h14l-7 36z" fill="#d9b27a"/><path d="M94 8h14l-7 36z" fill="#3f2210"/>
+        <path d="M12 92h14l-7-36z" fill="#3f2210"/><path d="M28 92h14l-7-36z" fill="#d9b27a"/><path d="M44 92h14l-7-36z" fill="#3f2210"/><path d="M62 92h14l-7-36z" fill="#d9b27a"/><path d="M78 92h14l-7-36z" fill="#3f2210"/><path d="M94 92h14l-7-36z" fill="#d9b27a"/></g>
+        <g stroke="#9a9a9a" stroke-width="1"><circle cx="19" cy="16" r="7" fill="#fff"/><circle cx="19" cy="30" r="7" fill="#fff"/><circle cx="101" cy="84" r="7" fill="#fff"/></g>
+        <g stroke="#666" stroke-width="1"><circle cx="69" cy="16" r="7" fill="#1c1c1c"/><circle cx="19" cy="84" r="7" fill="#1c1c1c"/><circle cx="19" cy="70" r="7" fill="#1c1c1c"/></g>
+        <rect x="50" y="42" width="16" height="16" rx="3" fill="#fff"/><g fill="#161616"><circle cx="54" cy="46" r="1.6"/><circle cx="62" cy="54" r="1.6"/><circle cx="58" cy="50" r="1.6"/></g>
+      </svg></div>
+      <div class="txt"><b>Backgammon</b><span>Play the computer or a friend. A coach can help.</span><i id="bgStat"></i></div>
+      <span class="play">PLAY</span>
+    </a>
     <div class="tile soon"><div class="txt"><b>More games soon</b><span>Tell Mitch what you'd like to play next.</span></div></div>
   </div>
   <footer>No ads · your scores stay on this phone</footer>
@@ -143,6 +155,7 @@ precision highp float;
 precision mediump float;
 #endif
 uniform vec2 R;uniform float T,S,B,F,E,D,K;uniform vec3 C1,C2,C3;
+uniform sampler2D IMG,DEP;uniform float HAS,IA,HZ;
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
   return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y);}
@@ -259,7 +272,26 @@ vec3 sc4(vec2 uv){
 void main(){
   vec2 p=gl_FragCoord.xy/R;vec2 uv=vec2((p.x-.5)*R.x/R.y,p.y);
   vec3 col;
-  if(S<.5)col=sc0(uv);else if(S<1.5)col=sc1(uv);else if(S<2.5)col=sc2(uv);else if(S<3.5)col=sc3(uv);else col=sc4(uv);
+  if(HAS>.5){
+    // a rendered 3D scene: fitted to the screen, swayed gently by its depth map so near things move more
+    float sa=R.x/R.y;vec2 q=p-.5;if(sa>IA)q.y*=IA/sa;else q.x*=sa/IA;
+    vec2 iu=q*.955+.5;
+    vec2 sway=vec2(sin(T*.21),cos(T*.16)*.45)*.009;
+    float d=texture2D(DEP,iu).r;iu+=sway*(d-.3);d=texture2D(DEP,iu).r;
+    if(iu.y<HZ){float w=(HZ-iu.y)/HZ;iu.x+=sin(iu.y*240.+T*1.5)*.0014*(.3+w)+sin(iu.y*90.-T*.9)*.001*w;}   // water keeps moving
+    col=texture2D(IMG,iu).rgb;
+    col*=(S>1.5&&S<2.5)?.74:.92;   // keep cards and menus readable over the bright scenes
+    float lum=dot(col,vec3(.3,.6,.1)),far=(1.-smoothstep(0.,.03,d))*(1.-smoothstep(.1,.4,lum));
+    if(S>3.5||(S>.5&&S<1.5)){
+      col+=vec3(1.,.97,.92)*(stars(uv,46.,.8)+stars(uv+3.3,80.,.72)*.6)*far*.8;
+      col+=vec3(1.,.96,.9)*(shoot(uv,1.)+shoot(uv,2.37)+(S>3.5?shoot(uv,3.9):0.))*far;
+    }else if(S<.5||(S>1.5&&S<2.5)){
+      col+=vec3(1.,.88,.66)*motes(uv,11.,.15)*.4*smoothstep(HZ,HZ+.1,iu.y);
+    }else{
+      col*=1.+.07*sin(T*2.6+iu.x*37.+iu.y*23.)*smoothstep(.45,.9,lum);       // lantern flames flicker
+      col+=vec3(1.,.7,.4)*motes(uv,9.,.1)*.3;
+    }
+  }else if(S<.5)col=sc0(uv);else if(S<1.5)col=sc1(uv);else if(S<2.5)col=sc2(uv);else if(S<3.5)col=sc3(uv);else col=sc4(uv);
   col*=1.+B*.05+E*.04;
   col+=mix(C3,vec3(1.),.35)*F*.25*max(0.,1.-length(p-.5)*1.2);
   col=mix(col,col*vec3(1.35,.45,.5)+vec3(.06,0.,0.),D*.55);
@@ -281,19 +313,38 @@ function bgInit(){
   gl.useProgram(prog);
   const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-  for(const n of ['R','T','S','B','F','E','D','K','C1','C2','C3'])bgU[n]=gl.getUniformLocation(prog,n);
+  for(const n of ['R','T','S','B','F','E','D','K','C1','C2','C3','IMG','DEP','HAS','IA','HZ'])bgU[n]=gl.getUniformLocation(prog,n);
+  gl.uniform1i(bgU.IMG,0);gl.uniform1i(bgU.DEP,1);for(const k in bgTex)delete bgTex[k];
   bgOK=true;bgc.style.display='';bgResize();
 }
 bgc.addEventListener('webglcontextlost',e=>{e.preventDefault();bgOK=false;});
 bgc.addEventListener('webglcontextrestored',()=>{bgInit();});
+// Rendered backdrops (made in Blender): a picture and a depth map per scene, loaded when the scene is first shown.
+// Where the files are missing (the private preview copy), the drawn scenes are used instead.
+const BG_FILES=['golden','aurora','hills','lanterns','starlight'],BG_HZ=[.415,.3,-1,.37,-1],bgTex={};
+let bgPhoto=false;
+function bgLoad(i){
+  if(bgTex[i]||!bgOK)return;const t=bgTex[i]={ready:false,n:0,tex:[]};
+  ['.jpg','-d.jpg'].forEach((ext,k)=>{const im=new Image();
+    im.onload=()=>{if(!bgOK)return;const tx=gl.createTexture();gl.activeTexture(gl.TEXTURE0+k);gl.bindTexture(gl.TEXTURE_2D,tx);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      t.tex[k]=tx;if(!k)t.ia=im.width/im.height;if(++t.n===2)t.ready=true;};
+    im.src='bg/'+BG_FILES[i]+ext;});
+}
 function bgResize(){
-  if(!bgOK)return;const w=innerWidth,h=innerHeight,s=Math.min(1,Math.sqrt(380000/(w*h)))*bgScale;
+  if(!bgOK)return;const w=innerWidth,h=innerHeight,s=Math.min(1.5,Math.sqrt((bgPhoto?1300000:380000)/(w*h)))*bgScale;
   bgc.width=Math.max(64,Math.round(w*s));bgc.height=Math.max(64,Math.round(h*s));gl.viewport(0,0,bgc.width,bgc.height);
 }
 function bgDegrade(){if(!bgOK||bgScale<=.4)return;bgScale*=.75;bgResize();}
 function bgDraw(dt){
   if(!bgOK)return;const sc=SCENES[scene],cm=calm();
   bgTime+=dt*(cm?.3:1);
+  bgLoad(scene);const ph=bgTex[scene],has=!!(ph&&ph.ready);
+  if(has!==bgPhoto){bgPhoto=has;bgResize();}
+  if(has){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,ph.tex[0]);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,ph.tex[1]);gl.uniform1f(bgU.IA,ph.ia);gl.uniform1f(bgU.HZ,BG_HZ[scene]);}
+  gl.uniform1f(bgU.HAS,has?1:0);
   gl.uniform2f(bgU.R,bgc.width,bgc.height);gl.uniform1f(bgU.T,bgTime);gl.uniform1f(bgU.S,scene);
   gl.uniform1f(bgU.B,cm?0:fx.beat);gl.uniform1f(bgU.F,cm?fx.flash*.3:fx.flash);
   gl.uniform1f(bgU.E,game&&!game.paused?Math.min(1,Music.inten/4):.2);gl.uniform1f(bgU.D,fx.danger);
@@ -311,6 +362,8 @@ function bgDraw(dt){
   $('#bfStat').textContent=save?'GAME IN PROGRESS':best?'BEST '+Math.round(best.score).toLocaleString('en-US'):'';
   const ss=store.get('sol.stats',{}),sv=store.get('sol.save',null);
   $('#solStat').textContent=sv&&sv.started?'GAME IN PROGRESS':ss.won?ss.won+(ss.won===1?' WIN':' WINS')+(ss.streak>1?' · STREAK '+ss.streak:''):'';
+  const bs=store.get('bgm.stats',{}),bsv=store.get('bgm.save',null);
+  $('#bgStat').textContent=bsv?'GAME IN PROGRESS':bs.won?bs.won+(bs.won===1?' WIN':' WINS'):'';
   bgInit();
   let last=performance.now();
   const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;bgDraw(dt);requestAnimationFrame(loop);};
