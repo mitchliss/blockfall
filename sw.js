@@ -1,10 +1,11 @@
-// BlockFall offline support. The first visit saves the game and its fonts on the phone; after that it opens
-// from the phone's copy, with or without a connection, and quietly fetches any newer version for next time.
-const CACHE='blockfall-v4.3';
+// BlockFall offline support. With a connection the game always loads the newest version from the web (and
+// saves it); without one, it opens from the copy saved on the phone. Fonts and the icon are served from the
+// saved copy and refreshed in the background.
+const CACHE='blockfall-v4.4';
 const CORE=['./','index.html','apple-touch-icon.png','manifest.webmanifest'];
 
 self.addEventListener('install',e=>{
-  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',e=>{
   e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
@@ -14,12 +15,19 @@ self.addEventListener('fetch',e=>{
   const url=new URL(req.url);
   const mine=url.origin===self.location.origin,fonts=/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if(!mine&&!fonts)return;
-  // serve the saved copy at once; refresh it from the network in the background
+  const page=req.mode==='navigate'||(mine&&/\/(index\.html)?$/.test(url.pathname));
   e.respondWith(caches.open(CACHE).then(async c=>{
-    const key=req.mode==='navigate'?'index.html':req;
-    const hit=await c.match(key,{ignoreSearch:mine});
-    const net=fetch(req).then(r=>{if(r&&(r.ok||r.type==='opaque'))c.put(key,r.clone());return r;}).catch(()=>null);
+    if(page){
+      // newest version first; the saved copy only when there is no connection (or it takes over 4 seconds)
+      try{
+        const r=await Promise.race([fetch(req,{cache:'no-store'}),new Promise((_,j)=>setTimeout(()=>j(new Error('slow')),4000))]);
+        if(r&&r.ok){c.put('index.html',r.clone());return r;}
+      }catch(err){}
+      return (await c.match('index.html'))||new Response('BlockFall needs a connection the first time it opens.',{status:503,headers:{'Content-Type':'text/plain'}});
+    }
+    const hit=await c.match(req,{ignoreSearch:mine});
+    const net=fetch(req).then(r=>{if(r&&(r.ok||r.type==='opaque'))c.put(req,r.clone());return r;}).catch(()=>null);
     if(hit){e.waitUntil(net);return hit;}
-    return (await net)||new Response('BlockFall is offline and this file was never saved. Open the game once with a connection.',{status:503,headers:{'Content-Type':'text/plain'}});
+    return (await net)||new Response('',{status:503});
   }));
 });

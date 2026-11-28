@@ -127,7 +127,7 @@ kbd{justify-self:start;padding:3px 8px;border-radius:7px;border:1px solid rgba(2
 <meta name="apple-mobile-web-app-title" content="BlockFall">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+<script>if("serviceWorker" in navigator){const t0=Date.now();let done=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!done&&Date.now()-t0<20000){done=true;location.reload();}});addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));}</script>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 </head>
 <body>
@@ -189,7 +189,7 @@ kbd{justify-self:start;padding:3px 8px;border-radius:7px;border:1px solid rgba(2
       <button class="btn quiet small" id="toSettings" type="button" title="Controls, scenes, effects and sound.">Settings</button>
       <button class="btn quiet small" id="toHelp" type="button" title="Controls and scoring.">How to play</button>
     </div>
-    <p class="ver">v4.3 · no ads · scores stay on this device</p>
+    <p class="ver">v4.4 · no ads · scores stay on this device</p>
   </div>
 </section>
 
