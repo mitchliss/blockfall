@@ -44,7 +44,8 @@ body{background:
 #coach{position:absolute;left:8px;right:8px;top:50%;transform:translateY(-50%);z-index:5;padding:14px;border-radius:18px;background:rgba(48,26,12,.94);box-shadow:0 12px 30px rgba(20,8,2,.5),inset 0 0 0 2px rgba(255,214,138,.5);text-align:center}
 #coach p{margin:0 0 4px;font:700 18px/1.3 var(--display)}
 #coach small{display:block;margin:0 0 10px;font-size:14px;line-height:1.35;color:#f3dcc0}
-#coach .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#coach .row{display:grid;gap:8px}
+#coach .btn{padding:13px 4px;font-size:14px}
 .btn{padding:13px 10px;border:0;border-radius:14px;background:#fff8ee;color:#4a2a12;font:800 15px var(--ui);cursor:pointer;box-shadow:0 3px 0 rgba(20,8,2,.45);text-align:center;text-decoration:none;display:block}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(20,8,2,.45)}
 .btn.quiet{background:rgba(255,248,238,.14);color:#fff8ee;box-shadow:inset 0 0 0 1.5px rgba(255,248,238,.45)}
@@ -78,6 +79,7 @@ body{background:
 <div id="app">
   <div class="top">
     <button class="rb" id="menuBtn" type="button" aria-label="Menu" title="New game, players, level, teach mode and sound."><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+    <button class="rb" id="undoBtn" type="button" aria-label="Undo" title="Take back your last move. You can undo as far back as the start of your turn."><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
     <button class="rb" id="hintBtn" type="button" aria-label="Hint" title="Show a good move for this roll."><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></button>
   </div>
   <div class="pills">
@@ -87,7 +89,7 @@ body{background:
   <div id="board">
     <canvas id="cv" aria-label="Backgammon board"></canvas>
     <div id="toast" role="status"></div>
-    <div id="coach" hidden><p id="cMsg"></p><small id="cWhy"></small><div class="row"><button class="btn" id="cYes" type="button"></button><button class="btn quiet" id="cNo" type="button"></button></div></div>
+    <div id="coach" hidden><p id="cMsg"></p><small id="cWhy"></small><div class="row" id="cRow"></div></div>
   </div>
   <div class="pills">
     <button class="pill name" id="n0" type="button" disabled><span class="ic" id="i0"><svg viewBox="0 0 24 24" width="16" height="16" fill="#fff"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0z"/></svg></span><span class="nm" id="nm0">You</span><span class="off" id="o0"></span></button>
@@ -211,14 +213,14 @@ let S=null,busy=false,sel=null,opts=null,hintMark=null,anims=[],parts=[];
 const isAI=P=>CFG.players===1&&P===1;
 function newGame(){
   let a,b;do{a=rollDie();b=rollDie();}while(a===b);
-  S={c:fresh(),turn:a>b?0:1,roll:[a,b],left:[a,b],over:false,start:null};
+  S={c:fresh(),turn:a>b?0:1,roll:[a,b],left:[a,b],over:false,start:null,hist:[]};
   sel=opts=hintMark=null;hideCoach();sheet(null);
   snd('roll');beginTurn(true);
 }
 function save(){if(S&&!S.over)store.set('bgm.save',{v:1,c:S.start?S.start.c:S.c,turn:S.turn,roll:S.roll});else store.del('bgm.save');}
 async function beginTurn(keepRoll){
   if(!keepRoll){const a=rollDie(),b=rollDie();S.roll=a===b?[a,a,a,a]:[a,b];S.left=S.roll.slice();snd('roll');diceT=performance.now();}
-  S.start={c:clone(S.c),dice:S.roll.slice()};save();pills();
+  S.start={c:clone(S.c),dice:S.roll.slice()};S.hist=[];save();pills();
   const P=S.turn;
   if(!nextMoves(S.c,P,S.left).length){busy=true;await wait(700);toast('No move');await wait(1200);busy=false;return endTurn();}
   if(isAI(P)){
@@ -229,6 +231,7 @@ async function beginTurn(keepRoll){
   }
 }
 async function play(m){
+  if(!isAI(S.turn))S.hist.push({c:clone(S.c),left:S.left.slice()});
   const P=S.turn,nFrom=S.c[P][m.from],a=spot(P,m.from,nFrom-1,nFrom),nTo=m.c[P][m.to],b=m.to?spot(P,m.to,nTo-1,nTo):offSpot(P);
   S.c=m.c;S.left=m.rest;
   const fly=[{P,x0:a.x,y0:a.y,x1:b.x,y1:b.y,t:0,hide:m.to?[P,m.to]:null}];
@@ -275,21 +278,30 @@ function tapPoint(idx){
   sel=idx;opts=o;snd('pick');pills();
 }
 async function finishHuman(){
-  const P=S.turn;
-  if(!CFG.teach)return endTurn();
-  busy=true;
-  const st=S.start,best=choose(st.c,P,st.dice,4),mine=evalPos(S.c,P);
-  if(!best||key(best.c)===key(S.c)||mine>=best.v-.75){
-    burst();snd('best');toast('Best move!');await wait(1300);busy=false;return endTurn();
+  const P=S.turn,gid=S;busy=true;
+  const st=S.start,best=CFG.teach?choose(st.c,P,st.dice,4):null;
+  const good=!CFG.teach||!best||key(best.c)===key(S.c)||evalPos(S.c,P)>=best.v-.75;
+  if(CFG.teach&&good){burst();snd('best');}
+  const U={label:'Undo',value:'undo',quiet:true},F={label:'Finish my turn',value:'finish'},Bt={label:'See better option',value:'better'};
+  for(;;){
+    const mineC=S.c,mineLeft=S.left;
+    const v=!CFG.teach?await coach('All done?','',[U,F]):good?await coach('Best move!','Nice one. Finish, or undo and try another.',[U,F]):await coach('I see a stronger move.','What would you like to do?',[U,Bt,F]);
+    if(S!==gid||v==='cancel')return;
+    if(v==='undo'){undoLast();busy=false;return;}
+    if(v!=='better'){busy=false;return endTurn();}
+    // show the stronger move
+    const savedHist=S.hist.slice();
+    S.c=clone(st.c);S.left=st.dice.slice();pills();await wait(350);
+    for(const m of best.path){await play(m);await wait(220);if(S!==gid)return;}
+    const use=await coach('Here is my idea.',why(st.c,P,mineC,best.c),[{label:'Use this move',value:'use'},{label:'Keep mine',value:'keep',quiet:true}]);
+    if(S!==gid||use==='cancel')return;
+    if(use==='use'){busy=false;return endTurn();}
+    S.c=mineC;S.left=mineLeft;S.hist=savedHist;S.over=false;pills();   // back to the first prompt
   }
-  const ask=await coach('I see a stronger move.','Want me to show you?','Show me','No thanks');
-  if(!ask){busy=false;return endTurn();}
-  const mineC=S.c,mineLeft=S.left;
-  S.c=clone(st.c);S.left=st.dice.slice();await wait(350);
-  for(const m of best.path){await play(m);await wait(220);}
-  const use=await coach('Here is my idea.',why(st.c,P,mineC,best.c),'Use this move','Keep mine');
-  if(!use){S.c=mineC;S.left=mineLeft;pills();}
-  busy=false;endTurn();
+}
+function undoLast(){
+  const h=S.hist.pop();if(!h)return;
+  S.c=h.c;S.left=h.left;sel=opts=hintMark=null;snd('pick');pills();toast('Undone');
 }
 function why(start,P,mine,best){
   const blots=c=>{let n=0;for(let i=1;i<=24;i++)if(c[P][i]===1)n++;return n;},made=c=>{let n=0;for(let i=1;i<=24;i++)if(c[P][i]>=2)n++;return n;};
@@ -300,13 +312,14 @@ function why(start,P,mine,best){
   return'It leaves your checkers in a stronger position.';
 }
 let coachDone=null;
-function coach(msg,sub,yes,no){
-  $('#cMsg').textContent=msg;$('#cWhy').textContent=sub;$('#cYes').textContent=yes;$('#cNo').textContent=no;$('#coach').hidden=false;
-  return new Promise(r=>{coachDone=r;});
+function coach(msg,sub,btns){
+  $('#cMsg').textContent=msg;$('#cWhy').textContent=sub||'';const row=$('#cRow');row.innerHTML='';
+  row.style.gridTemplateColumns='repeat('+btns.length+',1fr)';
+  btns.forEach(b=>{const e=document.createElement('button');e.type='button';e.className='btn'+(b.quiet?' quiet':'');e.textContent=b.label;
+    e.onclick=()=>{const r=coachDone;coachDone=null;$('#coach').hidden=true;if(r)r(b.value);};row.appendChild(e);});
+  $('#coach').hidden=false;return new Promise(r=>{coachDone=r;});
 }
-function hideCoach(){$('#coach').hidden=true;if(coachDone){const r=coachDone;coachDone=null;r(false);}}
-$('#cYes').addEventListener('click',()=>{const r=coachDone;coachDone=null;$('#coach').hidden=true;if(r)r(true);});
-$('#cNo').addEventListener('click',()=>{const r=coachDone;coachDone=null;$('#coach').hidden=true;if(r)r(false);});
+function hideCoach(){$('#coach').hidden=true;if(coachDone){const r=coachDone;coachDone=null;r('cancel');}}
 function hint(){
   if(busy||!S||S.over||isAI(S.turn))return;
   const t=choose(S.c,S.turn,S.left,4);if(!t||!t.path.length){toast('No more hints');return;}
@@ -395,6 +408,7 @@ function confetti(n){for(let i=0;i<n;i++)parts.push({x:Math.random()*G.W,y:-20-M
 function pips(P){let n=0;for(let i=1;i<=25;i++)n+=S.c[P][i]*i;return n;}
 function pills(){
   if(!S)return;const two=CFG.players===2;
+  $('#undoBtn').style.opacity=(S.hist&&S.hist.length&&!isAI(S.turn))?1:.4;
   $('#nm0').textContent=two?'White':'You';$('#nm1').textContent=two?'Black':'Computer';
   $('#i1').textContent=two?'':CFG.level;$('#i1').className='ic'+(two?'':' lv');
   for(const P of [0,1]){$('#p'+P).textContent=pips(P);$('#o'+P).textContent=S.c[P][0]?S.c[P][0]+' home':'';
@@ -421,6 +435,12 @@ $('#menuBtn').addEventListener('click',()=>{au();syncMenu();sheet('menu');});
 $('#mClose').addEventListener('click',()=>sheet(null));
 $('#mNew').addEventListener('click',newGame);$('#ovNew').addEventListener('click',newGame);
 $('#hintBtn').addEventListener('click',()=>{au();hint();});
+$('#undoBtn').addEventListener('click',()=>{
+  au();
+  if(coachDone){const r=coachDone;coachDone=null;$('#coach').hidden=true;r('undo');return;}
+  if(!S||busy||S.over||isAI(S.turn)||!S.hist.length){toast('Nothing to undo');return;}
+  undoLast();
+});
 document.querySelectorAll('#sPlayers button').forEach(b=>b.addEventListener('click',()=>{const was=CFG.players;CFG.players=+b.dataset.v;saveCfg();syncMenu();pills();if(was!==CFG.players&&S&&!S.over&&!busy&&isAI(S.turn)){sheet(null);beginTurn(true);}}));
 document.querySelectorAll('#sLevel button').forEach(b=>b.addEventListener('click',()=>{CFG.level=+b.dataset.v;saveCfg();syncMenu();pills();}));
 $('#oTeach').addEventListener('change',e=>{CFG.teach=e.target.checked;saveCfg();});
@@ -449,7 +469,7 @@ addEventListener('resize',layout);
 function boot(){
   layout();
   const sv=store.get('bgm.save',null);
-  if(sv&&sv.v===1&&Array.isArray(sv.c)&&sv.c.length===2&&sv.c[0].length===26){S={c:sv.c,turn:sv.turn,roll:sv.roll,left:sv.roll.slice(),over:false,start:null};beginTurn(true);}
+  if(sv&&sv.v===1&&Array.isArray(sv.c)&&sv.c.length===2&&sv.c[0].length===26){S={c:sv.c,turn:sv.turn,roll:sv.roll,left:sv.roll.slice(),over:false,start:null,hist:[]};beginTurn(true);}
   else newGame();
   requestAnimationFrame(()=>{layout();requestAnimationFrame(loop);});
 }
