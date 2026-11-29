@@ -61,13 +61,13 @@ footer{margin-top:auto;text-align:center;color:var(--ink-3);font-size:12px;lette
 .upd{margin-top:8px;display:flex;gap:8px;justify-content:center;align-items:center}
 #updBtn{font:600 12px/1 var(--ui,inherit);letter-spacing:.04em;color:var(--ink-3);background:transparent;border:1px solid currentColor;border-radius:999px;padding:5px 12px;cursor:pointer;opacity:.85}
 #updBtn:disabled{opacity:.5;cursor:default}
-/* a game opened on top of the Game Center (Blackjack), kept clear of the notch and the home bar */
+/* a game opened on top of the Game Center (Blackjack): it fills the screen and is told where the notch and home bar are */
 html.ingame,html.ingame body{overflow:hidden;background:#140c10}
 html.ingame::after{content:"";position:fixed;inset:0;background:#140c10;z-index:99}
-#gameFrame{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);width:100%;height:calc(100% - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));border:0;z-index:100;background:#140c10}
+#gameFrame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:100;background:#140c10}
 @media (prefers-reduced-motion:reduce){.tile,.mini{transition:none}}
 </style>
-<script>window.KG_VERSION="v7.11";</script>
+<script>window.KG_VERSION="v7.12";</script>
 <link rel="apple-touch-icon" sizes="180x180" href="icon-v2-180.png">
 <link rel="icon" type="image/png" sizes="180x180" href="icon-v2-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -511,6 +511,13 @@ function bgDraw(dt){
      iPhones only let a page make sound after a tap on that same page. Tapping the Blackjack tile switches sound on
      here (KG_AC), and the table then opens on top of the Game Center and uses it, so Lily talks straight away. */
   const bjTile=document.querySelector('a.tile.bj');
+  // the game fills the screen and keeps clear of the notch and the home bar using the Game Center's own measurements
+  function insets(f){try{
+    const pr=document.createElement('div');pr.style.cssText='position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)';
+    document.body.appendChild(pr);const cs=getComputedStyle(pr),d=f.contentDocument.documentElement;
+    d.style.setProperty('--sat',cs.paddingTop);d.style.setProperty('--sab',cs.paddingBottom);pr.remove();
+    f.contentWindow.dispatchEvent(new Event('resize'));}catch(e){}}
+  addEventListener('resize',()=>{const f=document.getElementById('gameFrame');if(f)insets(f);});
   function closeGame(){const f=document.getElementById('gameFrame');if(!f)return;f.remove();document.documentElement.classList.remove('ingame');location.reload();}
   window.kgCloseGame=()=>{if(history.state&&history.state.game)history.back();else closeGame();};
   addEventListener('popstate',closeGame);
@@ -520,6 +527,7 @@ function bgDraw(dt){
     try{const C=window.KG_AC||(window.KG_AC=new(window.AudioContext||window.webkitAudioContext)());C.resume().catch(()=>{});
       const b=C.createBuffer(1,1,22050),s=C.createBufferSource();s.buffer=b;s.connect(C.destination);s.start();}catch(_){}
     const f=document.createElement('iframe');f.id='gameFrame';f.title='Blackjack';f.src=bjTile.getAttribute('href');
+    f.addEventListener('load',()=>insets(f));
     document.body.appendChild(f);document.documentElement.classList.add('ingame');history.pushState({game:'blackjack'},'');
   });
 
