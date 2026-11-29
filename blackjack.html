@@ -52,6 +52,17 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 .medal svg.crown{width:44%;height:26%;fill:#fff8ea}
 .medal span{font:700 calc(var(--cw)*.32)/1 var(--display);color:#3d2232}
 .medal svg.ms{width:26%;height:22%;fill:currentColor}
+.stk{position:absolute;left:0;top:0;width:0;height:0;z-index:3;pointer-events:none;will-change:transform}
+.stk .chips{position:absolute;left:0;top:0}
+.spot{position:absolute;width:calc(var(--cz)*2.3);height:calc(var(--cz)*1.25);left:calc(var(--cz)*-1.15);top:calc(var(--cz)*-.6);border-radius:50%;
+  border:2px solid rgba(255,236,200,.32);box-shadow:inset 0 0 14px rgba(0,0,0,.25),0 0 0 6px rgba(255,236,200,.05)}
+/* a chip seen from a little above: dashed edge, an inner ring, its value on the top chip, its thickness as a shadow below */
+.chp{position:absolute;width:var(--cz);height:calc(var(--cz)*.58);margin-left:calc(var(--cz)*-.5);margin-top:calc(var(--cz)*-.29);border-radius:50%;
+  background:radial-gradient(ellipse closest-side,var(--c) 0 58%,rgba(255,255,255,.85) 59% 63%,var(--c) 64% 72%,transparent 73%),
+    repeating-conic-gradient(from 11deg,var(--e) 0 16deg,var(--c) 16deg 45deg);
+  box-shadow:0 calc(var(--cz)*.11) 0 var(--cd),0 calc(var(--cz)*.15) calc(var(--cz)*.12) rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.chp b{position:absolute;inset:0;display:grid;place-items:center;font:700 calc(var(--cz)*.25)/1 var(--display);letter-spacing:-.02em;text-shadow:0 1px 1px rgba(0,0,0,.35)}
+.chp.fly{position:absolute;margin:0;left:0;top:0;translate:calc(var(--cz)*-.5) calc(var(--cz)*-.29)}
 .pop{position:absolute;z-index:30;pointer-events:none;font:700 24px var(--display);color:var(--gold);text-shadow:0 2px 8px rgba(0,0,0,.7);transform:translate(-50%,-50%);white-space:nowrap}
 #ctl{flex:none;padding:8px 10px 4px;min-height:92px}
 .row{display:grid;gap:8px}
@@ -216,6 +227,8 @@ function layout(){
   while(total>W-14&&cw>34){cw*=.94;gap=cw*.45;calc();}
   const ch=cw*1.4;table.style.setProperty('--cw',cw+'px');table.style.setProperty('--ch',ch+'px');
   const dy=Math.max(8,H*.07),py=H-ch-34;
+  chipZ=Math.max(30,Math.min(46,cw*.66));table.style.setProperty('--cz',chipZ+'px');
+  geo.W=W;geo.H=H;geo.spotX=W/2;geo.spotY=py-chipZ*.85;
   // dealer
   const dn=S.dealer.length,dw=cw*(1+off(Math.max(0,dn-1))),dx=(W-dw)/2;
   S.dealer.forEach((c,i)=>place(c,dx+i*cw*.42,dy));
@@ -227,6 +240,7 @@ function layout(){
   S.hands.forEach((h,i)=>{
     const w=widthOf(Math.max(1,h.cards.length));
     h.cards.forEach((c,k)=>place(c,x+k*cw*.42,py));
+    h.sx=x+w/2;h.sy=py-chipZ*.85;
     const e=lab('h'+i),t=tot(h.cards);
     e.style.left=x+w/2+'px';e.style.top=py+ch+6+'px';
     const label=h.res||(h.cards.length===2&&t.t===21&&S.hands.length===1?'Blackjack':t.t>21?'Bust '+t.t:(t.soft&&t.t<21?'Soft ':'')+t.t);
@@ -235,6 +249,7 @@ function layout(){
     x+=w+gap;
   });
   for(const k in labels)if(k[0]==='h'&&+k.slice(1)>=S.hands.length){labels[k].remove();delete labels[k];}
+  placeStacks(260);
 }
 function place(c,x,y){
   const e=c.el;
@@ -245,6 +260,84 @@ async function dealTo(hand,up=true){
   const d=S.shoe.pop(),c=mkCard(d,up);hand.push(c);layout();snd('card');await wait(330);return c;
 }
 
+
+/* ---------- chips on the table ---------- */
+// Real chip stacks: your bet sits in the betting circle above your cards, a double or a split pushes out a second
+// stack, and at the end the dealer pays out a stack beside yours (then both slide to you) or rakes yours in.
+const DEN=[[1e6,'1M','#d9a640','#8a6420','#fff3c4','#4a2e0a'],[1e5,'100K','#2a2730','#0e0c10','#e9d38a','#f3e6c0'],[1e4,'10K','#c4374a','#7a1c28','#ffffff','#ffffff'],
+  [1e3,'1K','#7d3fc0','#4a2275','#ffffff','#ffffff'],[100,'100','#2f74d0','#1c4785','#ffffff','#ffffff'],[25,'25','#2e8f55','#1a5532','#ffffff','#ffffff'],
+  [5,'5','#d9536c','#8f3346','#ffffff','#ffffff'],[1,'1','#efe9de','#a9a092','#3d7bd6','#3a3340']];
+function breakdown(n){n=Math.max(0,Math.floor(n));const out=[];for(const d of DEN){let k=Math.floor(n/d[0]);n-=k*d[0];if(k)out.push([d,k]);}return out;}
+const ALLSTACKS=new Set();
+let chipZ=34;
+class Stack{
+  constructor(spot){this.el=document.createElement('div');this.el.className='stk';this.amount=0;this.x=0;this.y=0;
+    if(spot){const s=document.createElement('div');s.className='spot';this.el.appendChild(s);}
+    this.box=document.createElement('div');this.box.className='chips';this.el.appendChild(this.box);table.appendChild(this.el);ALLSTACKS.add(this);}
+  moveTo(x,y,ms){this.x=x;this.y=y;this.el.style.transition=ms?`transform ${ms}ms cubic-bezier(.3,.8,.3,1),opacity ${ms}ms`:'none';this.el.style.transform=`translate3d(${x}px,${y}px,0)`;}
+  cols(n){const cols=[];for(const [d,k] of breakdown(n)){for(let i=0;i<k;i+=10)cols.push([d,Math.min(10,k-i)]);}return cols;}
+  width(n){const c=Math.min(3,this.cols(n??this.amount).length);return c?chipZ*(1+(c-1)*1.06):chipZ;}
+  // up to three columns side by side; more go in a second row just behind (casino style), keeping stacks compact
+  // up to three columns in front; with more, the three tallest stand in a row just behind so nothing is hidden
+  arrange(cols){
+    if(cols.length<=3)return cols.map((c,i)=>({d:c[0],k:c[1],x:(i-(cols.length-1)/2)*chipZ*1.06,y:0,z:100}));
+    const idx=cols.map((c,i)=>i).sort((a,b)=>cols[b][1]-cols[a][1]||a-b),back=new Set(idx.slice(0,3));
+    const B=cols.filter((c,i)=>back.has(i)),F=cols.filter((c,i)=>!back.has(i));
+    return[...B.map((c,i)=>({d:c[0],k:c[1],x:(i-(B.length-1)/2)*chipZ*1.06,y:-chipZ*.5,z:60})),...F.map((c,i)=>({d:c[0],k:c[1],x:(i-(F.length-1)/2)*chipZ*1.06+chipZ*.3,y:0,z:100}))];
+  }
+  // where the next chip lands, in table coordinates
+  topOf(){const a=this.arrange(this.cols(this.amount));if(!a.length)return{x:this.x,y:this.y};const p=a[a.length-1];return{x:this.x+p.x,y:this.y+p.y-p.k*chipZ*.11};}
+  set(n,drop){   // drop: new chips fall in one by one from above (a payout)
+    this.amount=Math.max(0,Math.floor(n));const cols=this.cols(this.amount);this.box.innerHTML='';let idx=0;
+    this.arrange(cols).forEach(p=>{const d=p.d,k=p.k;
+      for(let j=0;j<k;j++){const c=document.createElement('div');c.className='chp';
+        c.style.cssText=`--c:${d[2]};--cd:${d[3]};--e:${d[4]};left:${p.x}px;top:${p.y-j*chipZ*.11}px;z-index:${p.z+j}`;
+        if(j===k-1)c.innerHTML=`<b style="color:${d[5]}">${d[1]}</b>`;
+        if(drop)c.animate([{transform:'translateY(-70px)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:260,delay:idx*45,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'backwards'});
+        idx++;this.box.appendChild(c);}});
+    return idx;
+  }
+  async slide(x,y,ms){this.moveTo(x,y,ms);this.el.style.opacity='0';await wait(ms);this.remove();}
+  remove(){this.el.remove();ALLSTACKS.delete(this);}
+}
+// a single chip flying from somewhere (a chip button, the player's rack) onto a stack
+function flyChip(den,from,to,delay){
+  const d=DEN.find(x=>x[0]===den)||DEN[4],c=document.createElement('div');c.className='chp fly';
+  c.style.cssText=`--c:${d[2]};--cd:${d[3]};--e:${d[4]};left:0;top:0;z-index:40`;c.innerHTML=`<b style="color:${d[5]}">${d[1]}</b>`;table.appendChild(c);
+  const a=c.animate([{transform:`translate(${from.x}px,${from.y}px) scale(1.25)`},{transform:`translate(${(from.x+to.x)/2}px,${Math.min(from.y,to.y)-40}px) scale(1.15)`,offset:.5},{transform:`translate(${to.x}px,${to.y}px) scale(1)`}],
+    {duration:380,delay:delay||0,easing:'cubic-bezier(.4,.1,.4,1)',fill:'both'});
+  // never let the game wait on an animation that a hidden page or a backgrounded app has paused
+  return Promise.race([a.finished.catch(()=>{}),wait((delay||0)+600)]).then(()=>{c.remove();snd('chip');});
+}
+function tablePt(el){const r=el.getBoundingClientRect(),t=table.getBoundingClientRect();return{x:r.left+r.width/2-t.left,y:r.top+r.height/2-t.top};}
+let betStack=null;
+const geo={spotX:0,spotY:0,W:0,H:0};
+function placeStacks(ms){
+  for(const h of S.hands){if(h.sx==null||!h.stack)continue;
+    if(!h.pay){h.stack.moveTo(h.sx,h.sy,ms);continue;}
+    // the payout goes beside the bet; the pair is centred on the hand and kept on the table
+    const w1=h.stack.width(),w2=h.pay.width(),gap=chipZ*.4,tot=w1+gap+w2;let left=Math.max(4,Math.min(geo.W-4-tot,h.sx-tot/2));
+    h.stack.moveTo(left+w1/2,h.sy,ms);h.pay.moveTo(left+w1+gap+w2/2,h.sy,ms);}
+  if(betStack)betStack.moveTo(geo.spotX,geo.spotY,ms);
+}
+function ensureBetStack(rise){
+  if(betStack)return betStack;betStack=new Stack(true);betStack.moveTo(geo.spotX,geo.spotY,0);betStack.set(S.bet);
+  if(rise&&S.bet>0){betStack.moveTo(geo.spotX,geo.H+60,0);requestAnimationFrame(()=>betStack&&betStack.moveTo(geo.spotX,geo.spotY,450));}
+  return betStack;
+}
+// the chips that make up "more", flown in from a point, then the stack shows the new total
+async function pushChips(stack,more,from,total){
+  const parts=breakdown(more).flatMap(([d,k])=>Array(Math.min(k,4)).fill(d[0])).slice(0,6);
+  await Promise.all(parts.map((den,i)=>flyChip(den,from,stack.topOf(),i*70)));
+  stack.set(total);
+}
+let shownBank=null,bankTok=0;
+function bankTo(v,ms){   // count the bank up or down instead of jumping
+  const from=+($('#bank').textContent.replace(/\D/g,''))||0,t0=performance.now(),tok=++bankTok;ms=ms||700;
+  const step=now=>{if(tok!==bankTok)return;const k=Math.min(1,(now-t0)/ms),e=1-Math.pow(1-k,3);shownBank=from+(v-from)*e;$('#bank').textContent=money(shownBank);if(k<1)requestAnimationFrame(step);else shownBank=v;};
+  requestAnimationFrame(step);
+}
+
 /* ---------- a round ---------- */
 async function startRound(){
   if(S.phase!=='bet'||S.busy)return;
@@ -253,7 +346,9 @@ async function startRound(){
   S.busy=true;CFG.last=bet;S.bank-=bet;bankPill();
   clearLabs();table.querySelectorAll('.card').forEach(e=>e.remove());
   if(S.shoe.length<60){S.shoe=newShoe();say(pick(['Fresh shoe. Six decks, shuffled.','New shoe coming out, everything reshuffled.']),'smile');}
-  S.dealer=[];S.hands=[{cards:[],bet,done:false}];S.cur=0;S.phase='play';ctl();
+  for(const st of [...ALLSTACKS])if(st!==betStack)st.remove();
+  const bs=ensureBetStack();bs.set(bet);bs.el.querySelector('.spot')?.remove();betStack=null;
+  S.dealer=[];S.hands=[{cards:[],bet,done:false,stack:bs}];S.cur=0;S.phase='play';ctl();
   commentBet(bet);
   await dealTo(S.hands[0].cards);await dealTo(S.dealer);await dealTo(S.hands[0].cards);await dealTo(S.dealer,false);
   const up=S.dealer[0],pbj=isBJ(S.hands[0].cards);
@@ -274,17 +369,20 @@ function restore(sn){
   const keep=new Set([...sn.dealer,...sn.hands.flatMap(h=>h.cards)]);
   const now=[...S.dealer,...S.hands.flatMap(h=>h.cards)];
   for(const c of now)if(!keep.has(c)){S.shoe.splice(rnd(S.shoe.length+1),0,{r:c.r,s:c.s});c.el.remove();}   // the card goes back into the shoe at a random place
-  S.bank=sn.bank;S.cur=sn.cur;S.hands=sn.hands.map(h=>({...h,cards:h.cards.slice()}));S.dealer=sn.dealer.slice();bankPill();layout();
+  S.bank=sn.bank;S.cur=sn.cur;S.hands=sn.hands.map(h=>({...h,cards:h.cards.slice()}));S.dealer=sn.dealer.slice();bankPill();
+  const live=new Set(S.hands.map(h=>h.stack));for(const st of [...ALLSTACKS])if(!live.has(st)&&st!==betStack)st.remove();
+  for(const h of S.hands)h.stack.set(h.bet);layout();
 }
 async function apply(a){
   const h=S.hands[S.cur];
   if(a==='hit'){const c=await dealTo(h.cards);const t=tot(h.cards).t;if(t>=21)h.done=true;if(t>21){snd('bust');}}
   else if(a==='stand'){h.done=true;}
-  else if(a==='double'){S.bank-=h.bet;h.bet*=2;bankPill();snd('chip');await dealTo(h.cards);h.done=true;if(tot(h.cards).t>21)snd('bust');}
+  else if(a==='double'){S.bank-=h.bet;bankPill();const add=h.bet;h.bet*=2;await pushChips(h.stack,add,{x:h.stack.x,y:geo.H+30},h.bet);await dealTo(h.cards);h.done=true;if(tot(h.cards).t>21)snd('bust');}
   else if(a==='split'){
     S.bank-=h.bet;bankPill();snd('chip');
-    const second=h.cards.pop(),aces=second.r===1,nh={cards:[second],bet:h.bet,done:false,aces};
-    h.aces=aces;S.hands.splice(S.cur+1,0,nh);layout();await wait(250);
+    const second=h.cards.pop(),aces=second.r===1,nh={cards:[second],bet:h.bet,done:false,aces,stack:new Stack()};
+    nh.stack.moveTo(h.stack.x,geo.H+40,0);
+    h.aces=aces;S.hands.splice(S.cur+1,0,nh);layout();await wait(320);nh.stack.amount=0;await pushChips(nh.stack,nh.bet,{x:geo.W/2,y:geo.H+30},nh.bet);
     await dealTo(h.cards);await dealTo(nh.cards);
     if(aces){h.done=true;nh.done=true;}else{if(tot(h.cards).t===21)h.done=true;if(tot(nh.cards).t===21)nh.done=true;}
   }
@@ -338,24 +436,41 @@ async function finish(){
     else if(t===d){pay=h.bet;res='Push';cls='push';}
     else{res='Lose';cls='lose';}
     h.res=res+(pay>h.bet?' +'+money(pay-h.bet):pay===h.bet?'':' -'+money(h.bet));h.cls=cls;
-    S.bank+=pay;net+=pay-h.bet;if(pay>h.bet)anyWin=true;if(pay<h.bet)anyLoss=true;if(pay-h.bet>=50000)bigWin=true;
+    h.payout=pay;S.bank+=pay;net+=pay-h.bet;if(pay>h.bet)anyWin=true;if(pay<h.bet)anyLoss=true;if(pay-h.bet>=50000)bigWin=true;
   });
-  CFG.bank=S.bank;CFG.hands++;saveCfg();bankPill();layout();
+  CFG.bank=S.bank;CFG.hands++;saveCfg();layout();
+  const settled=settle();
   const e=net>0,l=net<0;
   if(pbj){burst(120);snd('win');say(pick(['Blackjack! Beautiful. Pays three to two.','Natural twenty-one! The house tips its hat.']),'wow');}
   else if(dbj&&net<0)say(pick(['Blackjack for the house. Sorry about that.','I had it. Natural. The house wins this one.']),'sad');
   else if(e){snd('win');if(bigWin)burst(80);popNet(net);say(bigWin?pick(['That is a serious win. Well played.','Now that is how you play it.']):pick(['You take it. Nicely played.','That is yours. Chips coming your way.','Winner. Enjoy it.']),'happy');}
   else if(l){snd('lose');say(S.hands.every(h=>tot(h.cards).t>21)?pick(['Bust. It happens to the best of us.','Over twenty-one. Shake it off.']):pick(['The house takes that one.','Not this time. Next hand is a new hand.','Dealer wins. The cards turn around.']),'sad');}
   else say('Push. Nobody wins, nobody loses.','smile');
-  await wait(900);
+  await settled;bankTo(S.bank);await wait(350);
   if(S.bank<1){say('You are out of chips. Want another $100,000, on the house?','think');}
   S.bet=Math.min(Math.max(1,S.bet),Math.max(1,S.bank));S.busy=false;S.phase='bet';ctl();
+}
+// pay winners (a stack from the dealer beside theirs, then both slide to you), rake losers, return pushes
+async function settle(){
+  await wait(450);
+  const jobs=S.hands.map(async(h,i)=>{
+    await wait(i*350);const st=h.stack;if(!st)return;
+    const win=h.payout-h.bet;
+    if(win>0){
+      h.pay=new Stack();const n=h.pay.set(win,true);placeStacks(300);h.pay.moveTo(h.pay.x,h.pay.y,0);for(let k=0;k<Math.min(n,8);k++)setTimeout(()=>snd('chip'),k*45+180);
+      await wait(Math.min(n,14)*45+900);
+      await Promise.all([st.slide(st.x,geo.H+80,650),h.pay.slide(h.pay.x,geo.H+80,650)]);h.pay=null;
+    }else if(h.payout===h.bet){await wait(500);await st.slide(st.x,geo.H+80,600);}
+    else{await wait(300);snd('chip');await st.slide(geo.W/2,-90,700);}   // the dealer rakes it in
+    h.stack=null;
+  });
+  await Promise.all(jobs);
 }
 function popNet(n){const e=document.createElement('div');e.className='pop';e.textContent='+'+money(n);e.style.left='50%';e.style.top='50%';table.appendChild(e);
   e.animate([{opacity:0,transform:'translate(-50%,-20%) scale(.6)'},{opacity:1,transform:'translate(-50%,-70%) scale(1.15)',offset:.25},{opacity:0,transform:'translate(-50%,-210%) scale(1)'}],{duration:1500,easing:'ease-out'}).onfinish=()=>e.remove();}
 
 /* ---------- controls ---------- */
-function bankPill(){$('#bank').textContent=money(S.bank);}
+function bankPill(){bankTok++;$('#bank').textContent=money(S.bank);}
 function ctl(){
   const c=$('#ctl');
   if(S.coachWait){c.innerHTML='<div class="row r2"><button class="btn go" id="cy" type="button">Yes, switch</button><button class="btn quiet" id="cn" type="button">No, keep mine</button></div>';$('#cy').onclick=()=>answerCoach(true);$('#cn').onclick=()=>answerCoach(false);return;}
@@ -364,10 +479,13 @@ function ctl(){
     c.innerHTML=`<div class="chips"><button class="chip c1" data-a="100" type="button" title="Add $100 to your bet.">+100</button><button class="chip c2" data-a="1000" type="button" title="Add $1,000 to your bet.">+1K</button><button class="chip c3" data-a="10000" type="button" title="Add $10,000 to your bet.">+10K</button><button class="chip c4" data-a="100000" type="button" title="Add $100,000 to your bet.">+100K</button><button class="chip c5" data-a="max" type="button" title="Bet everything you have.">All in</button></div>
       <div class="betrow"><button class="btn quiet sm" id="clr" type="button" title="Clear the bet.">Clear</button><input id="betIn" inputmode="numeric" aria-label="Your bet" value="${S.bet.toLocaleString('en-US')}"><button class="btn go" id="deal" type="button" title="Deal the cards.">Deal</button></div>`;
     const inp=$('#betIn');
-    const set=v=>{S.bet=Math.max(0,Math.min(S.bank,Math.floor(v)));inp.value=S.bet?S.bet.toLocaleString('en-US'):'';};
+    const set=v=>{S.bet=Math.max(0,Math.min(S.bank,Math.floor(v)));inp.value=S.bet?S.bet.toLocaleString('en-US'):'';ensureBetStack().set(S.bet);};
+    ensureBetStack(true);
     inp.oninput=()=>set(+inp.value.replace(/\D/g,'')||0);inp.onfocus=()=>inp.select();
-    c.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{au();snd('chip');set(b.dataset.a==='max'?S.bank:S.bet+ +b.dataset.a);});
-    $('#clr').onclick=()=>set(0);$('#deal').onclick=()=>{au();startRound();};return;
+    c.querySelectorAll('.chip').forEach(b=>b.onclick=async()=>{au();
+      const before=S.bet,next=Math.max(0,Math.min(S.bank,b.dataset.a==='max'?S.bank:S.bet+ +b.dataset.a));if(next===before){snd('chip');return;}
+      S.bet=next;inp.value=S.bet.toLocaleString('en-US');const st=ensureBetStack();await pushChips(st,next-before,tablePt(b),next);if(S.bet!==next)st.set(S.bet);});
+    $('#clr').onclick=async()=>{const st=betStack;S.bet=0;inp.value='';if(st&&st.amount){betStack=null;snd('chip');await st.slide(geo.spotX,geo.H+80,450);}ensureBetStack();};$('#deal').onclick=()=>{au();startRound();};return;
   }
   const h=S.hands[S.cur],ok=S.phase==='play'&&!S.busy&&h;
   const dis=(f)=>ok&&f?'':' disabled';
@@ -652,7 +770,7 @@ function boot(){
   requestAnimationFrame(()=>{layout();requestAnimationFrame(loop);});
   setTimeout(()=>say(CFG.hands?pick([`Welcome back${CFG.name?', '+CFG.name:''}. ${money(S.bank)} in front of you.`,'Back at the table. Place your bet when you are ready.']):'Welcome to my table. I am Vincent. You have $100,000 to play with. Set your bet and press Deal. Say hello if you like.','smile'),600);
 }
-window.__bj={get S(){return S;},D,V,VI,CFG,book,tot,isBJ,startRound,act,reply,newShoe,ctl,layout,say};
+window.__bj={get betStack(){return betStack;},ALLSTACKS,Stack,placeStacks,geo,get S(){return S;},D,V,VI,CFG,book,tot,isBJ,startRound,act,reply,newShoe,ctl,layout,say};
 boot();
 })();
 </script>
