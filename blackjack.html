@@ -140,6 +140,96 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 </section>
 
 <script>
+/* ================= usage: what gets played in Kim's Game Center ================= */
+// Two records, both anonymous.
+//  On the phone: minutes, games and wins per game per day (localStorage kg.usage), shown on the Game Center's
+//  "This week" card. Nothing here leaves the phone.
+//  For Mitch: a visit counter (GoatCounter: no cookies; it tells visitors apart by a hash of the IP address and
+//  browser that it never stores). A page view when a game opens, an event per game started and per win, and an
+//  event per 5 minutes played. Nothing is sent from a test copy, or from a phone opened once with ?nocount
+//  (?nocount=0 turns counting back on). Hits made with no connection wait in kg.outbox and go when it returns.
+(()=>{
+'use strict';
+const CODE='kimsgames',HOST='mitchliss.github.io';
+const NAMES={hub:'Game Center',blockfall:'BlockFall',solitaire:'Solitaire',backgammon:'Backgammon',blackjack:'Blackjack'};
+const file=(location.pathname.split('/').pop()||'index.html').replace(/\.html$/,'');
+const GAME=NAMES[file]?file:'hub';
+const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+const qs=new URLSearchParams(location.search);
+if(qs.has('nocount'))put('kg.nocount',qs.get('nocount')!=='0');
+const remote=location.hostname===HOST&&!get('kg.nocount',false);
+const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+
+/* ---- the phone's own record ---- */
+function bump(field,n){
+  const U=get('kg.usage',{}),d=day(),r=(U[d]=U[d]||{}),g=(r[GAME]=r[GAME]||{opens:0,secs:0,games:0,wins:0});
+  g[field]=(g[field]||0)+n;
+  const keys=Object.keys(U).sort();while(keys.length>70)delete U[keys.shift()];
+  put('kg.usage',U);
+}
+
+/* ---- the visit counter ---- */
+const sent=[];   // every hit composed this page load (read by tests)
+function url(h){
+  return 'https://'+CODE+'.goatcounter.com/count?p='+encodeURIComponent(h.p)+'&t='+encodeURIComponent(h.t)+
+    '&e='+(h.e?'true':'false')+'&s='+encodeURIComponent(screen.width+','+screen.height+','+(window.devicePixelRatio||1))+
+    '&rnd='+Math.random().toString(36).slice(2,9);
+}
+function fire(h){const u=url(h);sent.push(u);if(!remote)return;const img=new Image();img.referrerPolicy='no-referrer';img.src=u;}
+function hit(h){
+  if(!remote){sent.push(url(h));return;}
+  if(navigator.onLine===false){const o=get('kg.outbox',[]);o.push(h);put('kg.outbox',o.slice(-150));return;}
+  fire(h);
+}
+function flush(){
+  if(!remote||navigator.onLine===false)return;
+  const o=get('kg.outbox',[]);if(!o.length)return;put('kg.outbox',[]);
+  o.forEach((h,i)=>setTimeout(()=>fire(h),i*250));
+}
+const ev=(what,title)=>hit({p:GAME+'/'+what,t:NAMES[GAME]+': '+title,e:true});
+
+/* ---- time played: seconds while the page is in front and was touched in the last 90 seconds ---- */
+let lastAct=performance.now();
+const act=()=>{lastAct=performance.now();};
+['pointerdown','keydown','touchstart','wheel'].forEach(t=>addEventListener(t,act,{passive:true,capture:true}));
+const TICK=5;
+setInterval(()=>{
+  if(document.hidden||performance.now()-lastAct>90000||GAME==='hub')return;
+  bump('secs',TICK);
+  const P=get('kg.pend',{});P[GAME]=(P[GAME]||0)+TICK;
+  if(P[GAME]>=300){P[GAME]-=300;ev('5min','5 minutes played');}
+  put('kg.pend',P);
+},TICK*1000);
+
+/* ---- this page opening ---- */
+bump('opens',1);
+hit({p:GAME==='hub'?'/':'/'+GAME,t:NAMES[GAME],e:false});
+flush();addEventListener('online',flush);
+
+window.KGU={
+  GAME,remote,sent,
+  // a game began / was won (Blackjack: per hand)
+  game(what){
+    if(what==='start'){bump('games',1);ev('game',GAME==='blackjack'?'hand dealt':'game started');}
+    else if(what==='win'){bump('wins',1);ev('win','won');}
+  },
+  // the last 7 days (today included), per game: days played, seconds, games, wins
+  week(){
+    const U=get('kg.usage',{}),out={},now=new Date();
+    for(let i=0;i<7;i++){
+      const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i),r=U[day(d)]||{};
+      for(const g in r){if(g==='hub')continue;const x=r[g],o=(out[g]=out[g]||{days:0,secs:0,games:0,wins:0});
+        if(x.secs||x.games)o.days++;o.secs+=x.secs||0;o.games+=x.games||0;o.wins+=x.wins||0;}
+    }
+    return out;
+  },
+  NAMES
+};
+})();
+</script>
+
+<script>
 (()=>{
 'use strict';
 /* ================= Blackjack with Vincent ================= */
@@ -343,7 +433,7 @@ async function startRound(){
   if(S.phase!=='bet'||S.busy)return;
   const bet=Math.floor(S.bet);
   if(!(bet>=1)||bet>S.bank){say('That bet is more than you have in front of you.','worried');return;}
-  S.busy=true;CFG.last=bet;S.bank-=bet;bankPill();
+  S.busy=true;CFG.last=bet;S.bank-=bet;bankPill();window.KGU&&KGU.game('start');
   clearLabs();table.querySelectorAll('.card').forEach(e=>e.remove());
   if(S.shoe.length<60){S.shoe=newShoe();say(pick(['Fresh shoe. Six decks, shuffled.','New shoe coming out, everything reshuffled.']),'smile');}
   for(const st of [...ALLSTACKS])if(st!==betStack)st.remove();
@@ -438,7 +528,7 @@ async function finish(){
     h.res=res+(pay>h.bet?' +'+money(pay-h.bet):pay===h.bet?'':' -'+money(h.bet));h.cls=cls;
     h.payout=pay;S.bank+=pay;net+=pay-h.bet;if(pay>h.bet)anyWin=true;if(pay<h.bet)anyLoss=true;if(pay-h.bet>=50000)bigWin=true;
   });
-  CFG.bank=S.bank;CFG.hands++;saveCfg();layout();
+  CFG.bank=S.bank;CFG.hands++;saveCfg();layout();if(net>0)window.KGU&&KGU.game('win');
   const settled=settle();
   const e=net>0,l=net<0;
   if(pbj){burst(120);snd('win');say(pick(['Blackjack! Beautiful. Pays three to two.','Natural twenty-one! The house tips its hat.']),'wow');}

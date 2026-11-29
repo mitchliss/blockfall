@@ -49,6 +49,14 @@ h1 span{display:block;background:linear-gradient(180deg,#fff7ee 30%,#ffc89a);-we
 .mini{transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
 .soon{opacity:.75;border-style:dashed;background:rgba(40,24,42,.5);grid-template-columns:1fr;min-height:88px;text-align:center}
 .soon .txt b{font-size:19px}
+.week{padding:16px 18px;border-radius:22px;border:1px solid var(--line);background:rgba(40,24,42,.62);box-shadow:0 12px 30px rgba(14,4,12,.35)}
+.week h2{margin:0 0 10px;font:700 19px/1.1 var(--display);display:flex;justify-content:space-between;align-items:baseline}
+.week h2 small{font:700 12px var(--ui);color:var(--ink-3);letter-spacing:.06em}
+.week .row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;border-top:1px solid var(--line)}
+.week .row b{font:700 16px var(--display)}.week .row span{color:var(--gold);font-weight:800;font-size:15px;text-align:right}
+.week .row em{grid-column:1/-1;font-style:normal;color:var(--ink-2);font-size:13.5px}
+.week .dots{display:flex;gap:6px;margin:2px 0 4px}.week .dots i{flex:1;height:6px;border-radius:3px;background:rgba(255,232,210,.14)}.week .dots i.on{background:var(--gold)}
+.week .none{margin:0;color:var(--ink-2);font-size:14px}
 footer{margin-top:auto;text-align:center;color:var(--ink-3);font-size:12px;letter-spacing:.06em}
 @media (prefers-reduced-motion:reduce){.tile,.mini{transition:none}}
 </style>
@@ -125,8 +133,99 @@ footer{margin-top:auto;text-align:center;color:var(--ink-3);font-size:12px;lette
     </a>
     <div class="tile soon"><div class="txt"><b>More games soon</b><span>Tell Mitch what you'd like to play next.</span></div></div>
   </div>
-  <footer>No ads · your scores stay on this phone</footer>
+  <section class="week" id="week" aria-label="This week"></section>
+  <footer>No ads · your scores stay on this phone · Mitch sees only anonymous visit counts</footer>
 </main>
+
+<script>
+/* ================= usage: what gets played in Kim's Game Center ================= */
+// Two records, both anonymous.
+//  On the phone: minutes, games and wins per game per day (localStorage kg.usage), shown on the Game Center's
+//  "This week" card. Nothing here leaves the phone.
+//  For Mitch: a visit counter (GoatCounter: no cookies; it tells visitors apart by a hash of the IP address and
+//  browser that it never stores). A page view when a game opens, an event per game started and per win, and an
+//  event per 5 minutes played. Nothing is sent from a test copy, or from a phone opened once with ?nocount
+//  (?nocount=0 turns counting back on). Hits made with no connection wait in kg.outbox and go when it returns.
+(()=>{
+'use strict';
+const CODE='kimsgames',HOST='mitchliss.github.io';
+const NAMES={hub:'Game Center',blockfall:'BlockFall',solitaire:'Solitaire',backgammon:'Backgammon',blackjack:'Blackjack'};
+const file=(location.pathname.split('/').pop()||'index.html').replace(/\.html$/,'');
+const GAME=NAMES[file]?file:'hub';
+const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+const qs=new URLSearchParams(location.search);
+if(qs.has('nocount'))put('kg.nocount',qs.get('nocount')!=='0');
+const remote=location.hostname===HOST&&!get('kg.nocount',false);
+const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+
+/* ---- the phone's own record ---- */
+function bump(field,n){
+  const U=get('kg.usage',{}),d=day(),r=(U[d]=U[d]||{}),g=(r[GAME]=r[GAME]||{opens:0,secs:0,games:0,wins:0});
+  g[field]=(g[field]||0)+n;
+  const keys=Object.keys(U).sort();while(keys.length>70)delete U[keys.shift()];
+  put('kg.usage',U);
+}
+
+/* ---- the visit counter ---- */
+const sent=[];   // every hit composed this page load (read by tests)
+function url(h){
+  return 'https://'+CODE+'.goatcounter.com/count?p='+encodeURIComponent(h.p)+'&t='+encodeURIComponent(h.t)+
+    '&e='+(h.e?'true':'false')+'&s='+encodeURIComponent(screen.width+','+screen.height+','+(window.devicePixelRatio||1))+
+    '&rnd='+Math.random().toString(36).slice(2,9);
+}
+function fire(h){const u=url(h);sent.push(u);if(!remote)return;const img=new Image();img.referrerPolicy='no-referrer';img.src=u;}
+function hit(h){
+  if(!remote){sent.push(url(h));return;}
+  if(navigator.onLine===false){const o=get('kg.outbox',[]);o.push(h);put('kg.outbox',o.slice(-150));return;}
+  fire(h);
+}
+function flush(){
+  if(!remote||navigator.onLine===false)return;
+  const o=get('kg.outbox',[]);if(!o.length)return;put('kg.outbox',[]);
+  o.forEach((h,i)=>setTimeout(()=>fire(h),i*250));
+}
+const ev=(what,title)=>hit({p:GAME+'/'+what,t:NAMES[GAME]+': '+title,e:true});
+
+/* ---- time played: seconds while the page is in front and was touched in the last 90 seconds ---- */
+let lastAct=performance.now();
+const act=()=>{lastAct=performance.now();};
+['pointerdown','keydown','touchstart','wheel'].forEach(t=>addEventListener(t,act,{passive:true,capture:true}));
+const TICK=5;
+setInterval(()=>{
+  if(document.hidden||performance.now()-lastAct>90000||GAME==='hub')return;
+  bump('secs',TICK);
+  const P=get('kg.pend',{});P[GAME]=(P[GAME]||0)+TICK;
+  if(P[GAME]>=300){P[GAME]-=300;ev('5min','5 minutes played');}
+  put('kg.pend',P);
+},TICK*1000);
+
+/* ---- this page opening ---- */
+bump('opens',1);
+hit({p:GAME==='hub'?'/':'/'+GAME,t:NAMES[GAME],e:false});
+flush();addEventListener('online',flush);
+
+window.KGU={
+  GAME,remote,sent,
+  // a game began / was won (Blackjack: per hand)
+  game(what){
+    if(what==='start'){bump('games',1);ev('game',GAME==='blackjack'?'hand dealt':'game started');}
+    else if(what==='win'){bump('wins',1);ev('win','won');}
+  },
+  // the last 7 days (today included), per game: days played, seconds, games, wins
+  week(){
+    const U=get('kg.usage',{}),out={},now=new Date();
+    for(let i=0;i<7;i++){
+      const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i),r=U[day(d)]||{};
+      for(const g in r){if(g==='hub')continue;const x=r[g],o=(out[g]=out[g]||{days:0,secs:0,games:0,wins:0});
+        if(x.secs||x.games)o.days++;o.secs+=x.secs||0;o.games+=x.games||0;o.wins+=x.wins||0;}
+    }
+    return out;
+  },
+  NAMES
+};
+})();
+</script>
 
 <script>
 (()=>{
@@ -376,6 +475,23 @@ function bgDraw(dt){
   $('#bgStat').textContent=bsv?'GAME IN PROGRESS':bs.won?bs.won+(bs.won===1?' WIN':' WINS'):'';
   const bj=store.get('bj.state',null);
   $('#bjStat').textContent=bj&&bj.hands?'BANK $'+Math.round(bj.bank).toLocaleString('en-US'):'';
+  // this week: what she played, from the phone's own record
+  (function week(){
+    const el=$('#week');if(!el||!window.KGU)return;
+    const W=KGU.week(),U=store.get('kg.usage',{}),order=['blockfall','solitaire','backgammon','blackjack'];
+    const tm=s=>{const m=Math.round(s/60);return m<1?'under a minute':m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');};
+    const pl=(n,w)=>n+' '+w+(n===1?'':'s');
+    const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);
+      const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+      const r=U[k]||{};days.push(Object.keys(r).some(g=>g!=='hub'&&(r[g].secs||r[g].games)));}
+    const total=order.reduce((a,g)=>a+((W[g]||{}).secs||0),0);
+    let h='<h2>This week<small>'+(total?tm(total).toUpperCase():'')+'</small></h2><div class="dots" title="Days you played, last 7 days">'+days.map(on=>'<i'+(on?' class="on"':'')+'></i>').join('')+'</div>';
+    const rows=order.filter(g=>W[g]&&(W[g].secs||W[g].games)).map(g=>{const x=W[g],hands=g==='blackjack';
+      const bits=[pl(x.days,'day'),x.games?pl(x.games,hands?'hand':'game'):'',x.wins?pl(x.wins,'win'):''].filter(Boolean).join(' · ');
+      return '<div class="row"><b>'+KGU.NAMES[g]+'</b><span>'+tm(x.secs)+'</span><em>'+bits+'</em></div>';});
+    h+=rows.length?rows.join(''):'<p class="none">Play any game and your week shows up here.</p>';
+    el.innerHTML=h;
+  })();
   bgInit();
   let last=performance.now();
   const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;bgDraw(dt);requestAnimationFrame(loop);};
