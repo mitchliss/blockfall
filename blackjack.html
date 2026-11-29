@@ -21,7 +21,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 .rb{pointer-events:auto;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,232,210,.3);background:rgba(20,12,16,.55);color:var(--ink);display:grid;place-items:center;padding:0;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .rb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
 .bank{pointer-events:none;padding:8px 16px;border-radius:999px;background:rgba(20,12,16,.6);border:1px solid rgba(255,214,138,.5);font:700 20px var(--display);color:var(--gold);font-variant-numeric:tabular-nums;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-#dwrap{position:relative;flex:0 0 35%;min-height:210px}
+#dwrap{position:relative;flex:0 0 42%;min-height:230px}
 #dealer{position:absolute;inset:0;width:100%;height:100%}
 #bubble{position:absolute;left:10px;right:10px;bottom:6px;max-height:40%;overflow:hidden;padding:7px 12px;border-radius:16px;background:rgba(255,248,238,.95);color:#3a2230;font:700 14px/1.3 var(--ui);box-shadow:0 6px 18px rgba(0,0,0,.4);display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
 #bubble .me{color:#8a6a6a;font-weight:600;font-size:13px}
@@ -97,7 +97,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 .stack{display:grid;gap:10px;margin-top:16px}
 @media (prefers-reduced-motion:reduce){.card,.inner{transition:none}}
 </style>
-<script>window.KG_VERSION="v7.8";</script>
+<script>window.KG_VERSION="v7.9";</script>
 <link rel="apple-touch-icon" sizes="180x180" href="icon-v2-180.png">
 <link rel="icon" type="image/png" sizes="180x180" href="icon-v2-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -811,11 +811,11 @@ function drawFace(g,now,w,h){
   const want=vPick(now);
   if(want!==V.cur){const quick=(V.cur||'').split('_')[0]===want.split('_')[0];V.prev=V.cur;V.cur=want;V.fade=0;V.fadeDur=quick?(want.endsWith('_b')||(V.prev||'').endsWith('_b')?.05:.07):.28;}
   V.fade=Math.min(1,V.fade+(now-(V.lastT||now))/1000/V.fadeDur);V.lastT=now;
-  // cover the canvas, keeping her face in view: her eyes sit about 34% down the picture; they go about 52% down the
-  // canvas, so her hair and face show whole above the speech bubble
-  const im=VI[V.cur]||VI.idle,iw=im.width,ih=im.height,sc=Math.max(w/iw,h/ih)*1.12,dw=iw*sc,dh=ih*sc;
+  // cover the canvas with her photo: her face sits about a third of the way down the picture, so it is shown from
+  // just above her hair, with her face and neckline above the speech bubble
+  const im=VI[V.cur]||VI.idle,iw=im.width,ih=im.height,sc=Math.max(w/iw,h/ih),dw=iw*sc,dh=ih*sc;
   const breathe=Math.sin(now/1000*1.5),sway=Math.sin(now/1000*.43);
-  const dx=(w-dw)/2+sway*1.5,dy=Math.min(0,Math.max(h-dh,h*.52-dh*.335))+breathe*1.2;
+  const dx=(w-dw)/2+sway*1.5,dy=Math.min(0,Math.max(h-dh,-dh*.04))+breathe*1.2;
   g.save();g.translate(w/2,h);g.scale(1+breathe*.0035,1+breathe*.0035);g.translate(-w/2,-h);
   if(V.prev&&V.fade<1&&VI[V.prev]){g.drawImage(VI[V.prev],dx,dy,dw,dh);g.globalAlpha=V.fade;}
   g.drawImage(im,dx,dy,dw,dh);g.globalAlpha=1;g.restore();
