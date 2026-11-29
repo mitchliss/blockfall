@@ -46,10 +46,25 @@ body{background:
 #coach small{display:block;margin:0 0 10px;font-size:14px;line-height:1.35;color:#f3dcc0}
 #coach .row{display:grid;gap:8px}
 #coach .btn{padding:13px 4px;font-size:14px}
+#coach .row{align-items:center}
+#coach .btn:not(.go){min-height:58px;display:flex;align-items:center;justify-content:center}
+#coach .btn.go{padding:17px 6px;font-size:17px;background:linear-gradient(180deg,#5cc163,#3a9a42);color:#fff;box-shadow:0 4px 0 #1f5a24,0 0 14px rgba(92,193,99,.45)}
 .btn{padding:13px 10px;border:0;border-radius:14px;background:#fff8ee;color:#4a2a12;font:800 15px var(--ui);cursor:pointer;box-shadow:0 3px 0 rgba(20,8,2,.45);text-align:center;text-decoration:none;display:block}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(20,8,2,.45)}
 .btn.quiet{background:rgba(255,248,238,.14);color:#fff8ee;box-shadow:inset 0 0 0 1.5px rgba(255,248,238,.45)}
-#toast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;padding:10px 18px;border-radius:999px;background:rgba(48,26,12,.92);font:700 17px var(--display);opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+/* Cooper: Karyn's grandson cheers her best moves. The photo is shown exactly as given: whole, unfiltered, its own
+   proportions, inside a white frame (the frame is rounded, the picture is not clipped). */
+#cooper{position:absolute;left:10px;top:8px;z-index:6;display:flex;align-items:flex-start;gap:6px;pointer-events:none;opacity:0;transform:translateY(-30px) scale(.4);transform-origin:20% 0%}
+#cooper .cframe{background:#fffdf8;padding:6px 6px 20px;border-radius:6px;box-shadow:0 10px 26px rgba(20,8,2,.55),0 2px 4px rgba(20,8,2,.4)}
+#cooper img{display:block;width:min(46vw,210px);height:auto}
+#cooper .cbub{margin-top:20px;padding:10px 16px;border-radius:22px;background:#fff8ee;color:#b5472c;font:700 30px/1 var(--display);box-shadow:0 6px 16px rgba(20,8,2,.45);position:relative;transform:scale(0);transform-origin:0% 60%}
+#cooper .cbub::before{content:"";position:absolute;left:-9px;top:16px;border:9px solid transparent;border-right-color:#fff8ee;border-left:0}
+#cooper.pop{animation:cpop 3.2s cubic-bezier(.2,1.5,.4,1) forwards}
+#cooper.pop .cbub{animation:cbub 3.2s ease forwards}
+@keyframes cpop{0%{opacity:0;transform:translateY(-30px) scale(.4)}12%{opacity:1;transform:translateY(0) scale(1.06)}18%{transform:scale(1)}84%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-20px) scale(.85)}}
+@keyframes cbub{0%,14%{transform:scale(0)}22%{transform:scale(1.25) rotate(-6deg)}28%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.08) rotate(2deg)}62%,100%{transform:scale(1) rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){#cooper.pop{animation-duration:3.2s;animation-timing-function:linear}}
+#toast{position:absolute;left:50%;top:27%;transform:translate(-50%,-50%);z-index:4;padding:10px 18px;border-radius:999px;background:rgba(48,26,12,.92);font:700 17px var(--display);opacity:0;transition:opacity .25s;pointer-events:none;width:max-content;max-width:86%;text-align:center;line-height:1.3}
 #toast.show{opacity:1}
 .sheet{position:fixed;inset:0;z-index:20;display:none;background:rgba(30,14,4,.55);overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 16px)}
 .sheet.show{display:flex}
@@ -79,7 +94,7 @@ body{background:
 <div id="app">
   <div class="top">
     <button class="rb" id="menuBtn" type="button" aria-label="Menu" title="New game, players, level, teach mode and sound."><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
-    <button class="rb" id="undoBtn" type="button" aria-label="Undo" title="Take back your last move. You can undo as far back as the start of your turn."><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button class="rb" id="undoBtn" type="button" aria-label="Undo" title="Take back your whole turn: every die you have played since the roll."><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
     <button class="rb" id="hintBtn" type="button" aria-label="Hint" title="Show a good move for this roll."><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></button>
   </div>
   <div class="pills">
@@ -89,6 +104,7 @@ body{background:
   <div id="board">
     <canvas id="cv" aria-label="Backgammon board"></canvas>
     <div id="toast" role="status"></div>
+    <div id="cooper" aria-hidden="true"><div class="cframe"><img src="cooper.jpg" alt="Cooper" width="397" height="358"></div><div class="cbub" id="cooperSay">Yeah!</div></div>
     <div id="coach" hidden><p id="cMsg"></p><small id="cWhy"></small><div class="row" id="cRow"></div></div>
   </div>
   <div class="pills">
@@ -209,7 +225,7 @@ function choose(c,P,dice,level){
 }
 
 /* ---------- game state ---------- */
-let S=null,busy=false,sel=null,opts=null,hintMark=null,anims=[],parts=[];
+let S=null,busy=false,sel=null,opts=null,hintMark=null,anims=[],parts=[],diceBox=null;
 const isAI=P=>CFG.players===1&&P===1;
 function newGame(){
   let a,b;do{a=rollDie();b=rollDie();}while(a===b);
@@ -221,6 +237,7 @@ function save(){if(S&&!S.over)store.set('bgm.save',{v:1,c:S.start?S.start.c:S.c,
 async function beginTurn(keepRoll){
   if(!keepRoll){const a=rollDie(),b=rollDie();S.roll=a===b?[a,a,a,a]:[a,b];S.left=S.roll.slice();snd('roll');diceT=performance.now();}
   S.start={c:clone(S.c),dice:S.roll.slice()};S.hist=[];save();pills();
+  if(!isAI(S.turn)&&S.roll.length===2&&S.roll[0]!==S.roll[1]&&!store.get('bgm.tipDice',false)){store.set('bgm.tipDice',true);setTimeout(()=>toast('Tip: tap a die to use it first'),1300);}
   const P=S.turn;
   if(!nextMoves(S.c,P,S.left).length){busy=true;await wait(700);toast('No move');await wait(1200);busy=false;return endTurn();}
   if(isAI(P)){
@@ -230,13 +247,14 @@ async function beginTurn(keepRoll){
     busy=false;endTurn();
   }
 }
-async function play(m){
+async function play(m,slow){
+  if(slow){hintMark={from:m.from,to:m.to,arrow:performance.now()};await wait(900);hintMark=null;}
   const P=S.turn,nFrom=S.c[P][m.from],a=spot(P,m.from,nFrom-1,nFrom),nTo=m.c[P][m.to],b=m.to?spot(P,m.to,nTo-1,nTo):offSpot(P);
   S.c=m.c;S.left=m.rest;
-  const fly=[{P,x0:a.x,y0:a.y,x1:b.x,y1:b.y,t:0,hide:m.to?[P,m.to]:null}];
-  if(m.hit){const O=1-P,h=spot(O,25-m.to,0,1),nb=m.c[O][25],bb=spot(O,25,nb-1,nb);fly.push({P:O,x0:h.x,y0:h.y,x1:bb.x,y1:bb.y,t:-.15,hide:[O,25]});}
+  const dur=slow?1.05:.28,fly=[{P,x0:a.x,y0:a.y,x1:b.x,y1:b.y,t:0,dur,hide:m.to?[P,m.to]:null}];
+  if(m.hit){const O=1-P,h=spot(O,25-m.to,0,1),nb=m.c[O][25],bb=spot(O,25,nb-1,nb);fly.push({P:O,x0:h.x,y0:h.y,x1:bb.x,y1:bb.y,t:-.15,dur,hide:[O,25]});}
   anims.push(...fly);snd(m.hit?'hit':'move');
-  await wait(300);pills();
+  await wait(slow?1250:300);pills();
   if(S.c[P][0]===15){S.over=true;}
 }
 function endTurn(){
@@ -247,8 +265,9 @@ function gameOver(){
   const P=S.turn;store.del('bgm.save');
   if(CFG.players===1){if(P===0)STATS.won++;else STATS.lost++;store.set('bgm.stats',STATS);}
   $('#ovMsg').textContent=CFG.players===1?(P===0?'You win!':'The computer wins'):(P===0?'White wins!':'Black wins!');
-  if(!(CFG.players===1&&P===1)){confetti(160);snd('win');}
-  setTimeout(()=>sheet('over'),1400);
+  const human=!(CFG.players===1&&P===1);
+  if(human){confetti(160);snd('win');setTimeout(()=>cooper('You won!'),300);}
+  setTimeout(()=>sheet('over'),human?3000:1400);
 }
 
 /* ---------- your move: tap a checker, then tap where it goes ---------- */
@@ -267,22 +286,51 @@ async function runSteps(steps){
   if(S.over)return endTurn();
   if(!S.left.length||!nextMoves(S.c,S.turn,S.left).length)finishHuman();
 }
+function canSwap(){return S&&!S.over&&!busy&&!isAI(S.turn)&&S.left.length===2&&S.roll.length===2&&S.left[0]!==S.left[1];}
+function swapDice(want){   // want: the die value to use first (omitted = swap)
+  if(!canSwap())return false;
+  if(want==null)want=S.left[1];
+  if(S.left[0]!==want){S.left.reverse();S.roll.reverse();}
+  snd('pick');
+  const ok=nextMoves(S.c,S.turn,S.left).some(m=>m.d===want);
+  if(sel!=null){const k=sel;sel=opts=null;tapPoint(k);}   // re-show the choices for the new order
+  toast(ok?'Using the '+want+' first':'The '+want+' can\'t go first this turn: '+whyNot(want));
+  return true;
+}
+// Plain-words reason a die cannot be played (the rules: use both dice if you can; if only one fits, the bigger one).
+function whyNot(d){
+  const P=S.turn,other=S.left.find(x=>x!==d);
+  if(S.c[P][25])return'bring your checker in from the middle first';
+  let any=false;for(let f=25;f>=1;f--)if(S.c[P][f]&&tryMove(S.c,P,f,d)){any=true;break;}
+  if(!any)return'there is nowhere for it to land';
+  if(maxLen(S.c,P,S.left)===1)return'only one die can be played, so it has to be the bigger one';
+  return'it would leave your '+other+' with nowhere to go, and you have to use both dice when you can';
+}
+function firstDieTo(o){for(const [to,st] of o)if(st.length===1&&st[0].d===S.left[0])return to;return null;}
 function tapPoint(idx){
   if(busy||!S||S.over||isAI(S.turn))return;
   const P=S.turn;
   if(opts&&opts.has(idx)){runSteps(opts.get(idx));return;}
+  if(sel!=null&&idx===sel&&opts){   // tapping the chosen checker again moves it by the first die
+    const to=firstDieTo(opts);const st=to!=null?opts.get(to):[...opts.values()].find(v=>v.length===1);if(st){runSteps(st);return;}
+  }
   if(idx<1||!S.c[P][idx]){sel=opts=null;return;}
   const o=optionsFrom(idx);
-  if(!o.size){sel=opts=null;snd('nope');toast(S.c[P][25]&&idx!==25?'Bring your checker in from the middle first':"That checker can't move");return;}
+  if(!o.size){sel=opts=null;snd('nope');
+    let msg=S.c[P][25]&&idx!==25?'Bring your checker in from the middle first':"That checker can't move";
+    if(!(S.c[P][25]&&idx!==25)){const d=[...new Set(S.left)].find(d=>tryMove(S.c,P,idx,d));if(d)msg='Not that one: '+whyNot(d);}
+    toast(msg);return;}
   if(o.size===1){runSteps([...o.values()][0]);return;}
   sel=idx;opts=o;snd('pick');pills();
 }
 async function finishHuman(){
   const P=S.turn,gid=S;busy=true;
-  const st=S.start,best=CFG.teach?choose(st.c,P,st.dice,4):null;
-  const good=!CFG.teach||!best||key(best.c)===key(S.c)||evalPos(S.c,P)>=best.v-.75;
+  const st=S.start,best=choose(st.c,P,st.dice,4);
+  const top=!best||key(best.c)===key(S.c)||evalPos(S.c,P)>=best.v-.75;   // her move is the best one (or as good)
+  const good=!CFG.teach||top;
+  if(top&&nextMoves(st.c,P,st.dice).length>1){cooper();}   // only when there was a real choice to get right
   if(CFG.teach&&good){burst();snd('best');}
-  const U={label:'Undo',value:'undo',quiet:true},F={label:'Finish my turn',value:'finish'},Bt={label:'See better option',value:'better'};
+  const U={label:'Undo',value:'undo',quiet:true},F={label:'Finish my turn',value:'finish',go:true},Bt={label:'See better option',value:'better'};
   for(;;){
     const mineC=S.c,mineLeft=S.left;
     const v=!CFG.teach?await coach('All done?','',[U,F]):good?await coach('Best move!','Nice one. Finish, or undo and try another.',[U,F]):await coach('I see a stronger move.','What would you like to do?',[U,Bt,F]);
@@ -290,17 +338,19 @@ async function finishHuman(){
     if(v==='undo'){undoLast();busy=false;return;}
     if(v!=='better'){busy=false;return endTurn();}
     // show the stronger move
-    const savedHist=S.hist.slice();
-    S.c=clone(st.c);S.left=st.dice.slice();pills();await wait(350);
-    for(const m of best.path){await play(m);await wait(220);if(S!==gid)return;}
-    const use=await coach('Here is my idea.',why(st.c,P,mineC,best.c),[{label:'Use this move',value:'use'},{label:'Keep mine',value:'keep',quiet:true}]);
-    if(S!==gid||use==='cancel')return;
+    const savedHist=S.hist.slice();let use='again';
+    while(use==='again'){   // replay it slowly: the checker lights up, then glides to its new point
+      S.c=clone(st.c);S.left=st.dice.slice();pills();toast('Watch this move');await wait(1100);if(S!==gid)return;
+      for(const m of best.path){await play(m,true);await wait(450);if(S!==gid)return;}
+      use=await coach('Here is my idea.',why(st.c,P,mineC,best.c),[{label:'Show again',value:'again',quiet:true},{label:'Keep mine',value:'keep',quiet:true},{label:'Use this move',value:'use',go:true}]);
+      if(S!==gid||use==='cancel')return;
+    }
     if(use==='use'){busy=false;return endTurn();}
     S.c=mineC;S.left=mineLeft;S.hist=savedHist;S.over=false;pills();   // back to the first prompt
   }
 }
-function undoLast(){
-  const h=S.hist.pop();if(!h)return;
+function undoLast(){   // takes back the whole turn: every die played since the roll
+  const h=S.hist[0];if(!h)return;S.hist=[];
   S.c=h.c;S.left=h.left;sel=opts=hintMark=null;snd('pick');pills();toast('Undone');
 }
 function why(start,P,mine,best){
@@ -311,11 +361,16 @@ function why(start,P,mine,best){
   if(best[P][0]>mine[P][0])return'It takes more checkers off the board.';
   return'It leaves your checkers in a stronger position.';
 }
+// Cooper pops up to cheer a best move (and a win).
+function cooper(word){
+  const el=$('#cooper');if(!el)return;$('#cooperSay').textContent=word||'Yeah!';
+  el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');snd('yeah');
+}
 let coachDone=null;
 function coach(msg,sub,btns){
   $('#cMsg').textContent=msg;$('#cWhy').textContent=sub||'';const row=$('#cRow');row.innerHTML='';
-  row.style.gridTemplateColumns='repeat('+btns.length+',1fr)';
-  btns.forEach(b=>{const e=document.createElement('button');e.type='button';e.className='btn'+(b.quiet?' quiet':'');e.textContent=b.label;
+  row.style.gridTemplateColumns=btns.map(b=>b.go?'1.45fr':'1fr').join(' ');
+  btns.forEach(b=>{const e=document.createElement('button');e.type='button';e.className='btn'+(b.quiet?' quiet':'')+(b.go?' go':'');e.textContent=b.label;
     e.onclick=()=>{const r=coachDone;coachDone=null;$('#coach').hidden=true;if(r)r(b.value);};row.appendChild(e);});
   $('#coach').hidden=false;return new Promise(r=>{coachDone=r;});
 }
@@ -387,14 +442,26 @@ function draw(now,dt){
   const P=S.turn,pulse=.5+.5*Math.sin(now/170);
   const ring=(p,col)=>{ctx.strokeStyle=col;ctx.lineWidth=3;ctx.beginPath();ctx.arc(p.x,p.y,G.d/2+1,0,7);ctx.stroke();};
   if(sel!=null){const n=S.c[P][sel];ring(spot(P,sel,n-1,n),`rgba(255,214,138,${.7+.3*pulse})`);
-    for(const to of opts.keys())if(to>0){const n2=S.c[P][to]+1,p=spot(P,to,n2-1,n2);checker(p.x,p.y,P,.3+.2*pulse);ring(p,`rgba(255,214,138,${.6+.4*pulse})`);}}
+    const prim=firstDieTo(opts);
+    for(const to of opts.keys())if(to>0){const n2=S.c[P][to]+1,p=spot(P,to,n2-1,n2),pr=to===prim;checker(p.x,p.y,P,pr?.45+.2*pulse:.22+.12*pulse);ring(p,pr?`rgba(255,214,138,${.75+.25*pulse})`:`rgba(255,214,138,${.35+.25*pulse})`);}}
   if(hintMark){const n=S.c[P][hintMark.from];if(n)ring(spot(P,hintMark.from,n-1,n),`rgba(120,220,255,${.6+.4*pulse})`);
-    if(hintMark.to>0){const n2=S.c[P][hintMark.to]+1,p=spot(P,hintMark.to,n2-1,n2);checker(p.x,p.y,P,.3+.2*pulse);ring(p,`rgba(120,220,255,${.6+.4*pulse})`);}}
+    if(hintMark.to>0){const n2=S.c[P][hintMark.to]+1,p=spot(P,hintMark.to,n2-1,n2);checker(p.x,p.y,P,.3+.2*pulse);ring(p,`rgba(120,220,255,${.6+.4*pulse})`);}
+    if(hintMark.arrow&&n){   // the coach's demonstration: a curved arrow that draws itself from the checker to its new point
+      const a=spot(P,hintMark.from,n-1,n),n2=hintMark.to>0?S.c[P][hintMark.to]+1:0,b=hintMark.to>0?spot(P,hintMark.to,n2-1,n2):offSpot(P);
+      const k=Math.min(1,(now-hintMark.arrow)/600),mx=(a.x+b.x)/2,my=(a.y+b.y)/2+Math.max(30,Math.abs(b.x-a.x)*.35)*(a.y>G.H/2?-1:1);
+      const qx=t=>(1-t)*(1-t)*a.x+2*(1-t)*t*mx+t*t*b.x,qy=t=>(1-t)*(1-t)*a.y+2*(1-t)*t*my+t*t*b.y;
+      ctx.save();ctx.strokeStyle='rgba(120,220,255,.95)';ctx.lineWidth=4;ctx.lineCap='round';ctx.shadowColor='rgba(0,40,60,.6)';ctx.shadowBlur=6;
+      ctx.beginPath();ctx.moveTo(a.x,a.y);for(let i=1;i<=24;i++){const t=i/24*k;ctx.lineTo(qx(t),qy(t));}ctx.stroke();
+      if(k>=1){const ex=b.x,ey=b.y,ang=Math.atan2(ey-qy(.9),ex-qx(.9)),h=12;ctx.fillStyle='rgba(120,220,255,.95)';ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ex-h*Math.cos(ang-.45),ey-h*Math.sin(ang-.45));ctx.lineTo(ex-h*Math.cos(ang+.45),ey-h*Math.sin(ang+.45));ctx.closePath();ctx.fill();}
+      ctx.restore();}}
   // dice: white's on the right half, black's on the left; played dice fade
   const s=Math.min(G.cw*1.25,46),cx=P===0?6*G.cw+G.bar+3*G.cw:3*G.cw,n=S.roll.length,left=S.left.slice(),tum=Math.max(0,1-(now-diceT)/420);
-  S.roll.forEach((v,i)=>{const k=left.indexOf(v),dim=k<0;if(k>=0)left.splice(k,1);
-    die(cx+(i-(n-1)/2)*s*1.3,G.H/2,s,tum>0?1+Math.floor(Math.random()*6):v,dim,tum*(i%2?5:-5));});
-  for(let i=anims.length-1;i>=0;i--){const a=anims[i];a.t+=dt/.28;if(a.t>=1){anims.splice(i,1);continue;}
+  diceBox={x0:cx-(n/2)*s*1.3-6,x1:cx+(n/2)*s*1.3+6,y0:G.H/2-s*.8,y1:G.H/2+s*.8};
+  const showFirst=canSwap()&&!tum;
+  S.roll.forEach((v,i)=>{const k=left.indexOf(v),dim=k<0;if(k>=0)left.splice(k,1);const x=cx+(i-(n-1)/2)*s*1.3;
+    if(showFirst&&i===0){ctx.save();ctx.shadowColor='rgba(255,214,138,.95)';ctx.shadowBlur=14;ctx.strokeStyle=`rgba(255,214,138,${.7+.3*pulse})`;ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(x-s/2-4,G.H/2-s/2-4,s+8,s+8,s*.22);ctx.stroke();ctx.restore();}
+    die(x,G.H/2,s,tum>0?1+Math.floor(Math.random()*6):v,dim,tum*(i%2?5:-5));});
+  for(let i=anims.length-1;i>=0;i--){const a=anims[i];a.t+=dt/(a.dur||.28);if(a.t>=1){anims.splice(i,1);continue;}
     const k=Math.max(0,a.t),e=1-Math.pow(1-k,3);checker(a.x0+(a.x1-a.x0)*e,a.y0+(a.y1-a.y0)*e-Math.sin(k*Math.PI)*G.d*.5,a.P);}
   for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.t+=dt;if(p.t>=p.life){parts.splice(i,1);continue;}
     p.vy+=520*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;ctx.globalAlpha=Math.min(1,(p.life-p.t)*3);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.col;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();}
@@ -418,13 +485,16 @@ function pills(){
 for(const P of [0,1])$('#n'+P).addEventListener('click',()=>{if(opts&&opts.has(0)&&S.turn===P)tapPoint(0);});
 cv.addEventListener('pointerdown',e=>{
   au();if(!S||busy)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,P=S.turn;
+  if(diceBox&&x>diceBox.x0&&x<diceBox.x1&&y>diceBox.y0&&y<diceBox.y1&&!isAI(P)){
+    if(canSwap()){const i=x<(diceBox.x0+diceBox.x1)/2?0:1;swapDice(S.roll[i]);}
+    pills();return;}
   let w;
   if(x>6*G.cw&&x<6*G.cw+G.bar||(S.c[P][25]&&Math.abs(x-(6*G.cw+G.bar/2))<G.d*.7&&Math.abs(y-G.H/2)<G.d*3))w='bar';
   else{const col=x<6*G.cw?Math.floor(x/G.cw):6+Math.floor((x-6*G.cw-G.bar)/G.cw);w=y<G.H/2?13+Math.min(11,Math.max(0,col)):12-Math.min(11,Math.max(0,col));}
   tapPoint(w==='bar'?25:(P===0?w:25-w));pills();
 });
 let toastT=null;
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1500);}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),Math.max(1500,m.length*60));}
 function sheet(id){document.querySelectorAll('.sheet').forEach(s=>s.classList.toggle('show',s.id===id));}
 function syncMenu(){
   document.querySelectorAll('#sPlayers button').forEach(b=>b.classList.toggle('on',+b.dataset.v===CFG.players));
@@ -458,6 +528,7 @@ function snd(k){
   else if(k==='roll'){for(let i=0;i<7;i++)nz(.04,2600+Math.random()*1500,.22,i*.05);}
   else if(k==='pick')tn(880,.05,.06);
   else if(k==='nope'){tn(220,.08,.1);tn(180,.1,.1,.09);}
+  else if(k==='yeah'){tn(660,.12,.09,.05);tn(880,.12,.09,.15);tn(1175,.28,.1,.25);}
   else if(k==='best')[784,988,1175,1568].forEach((f,i)=>tn(f,.3,.12,i*.08));
   else if(k==='win')[523,659,784,1047,1319].forEach((f,i)=>tn(f,.4,.14,i*.11));
 }
@@ -473,7 +544,7 @@ function boot(){
   else newGame();
   requestAnimationFrame(()=>{layout();requestAnimationFrame(loop);});
 }
-window.__bgm={get S(){return S;},set busy(v){busy=v;},fresh,tryMove,nextMoves,allTurns,evalPos,choose,rollDie,tapPoint,newGame,CFG,why,maxLen};
+window.__bgm={get S(){return S;},swapDice,cooper,get diceBox(){return diceBox;},get opts(){return opts;},get sel(){return sel;},set busy(v){busy=v;},fresh,tryMove,nextMoves,allTurns,evalPos,choose,rollDie,tapPoint,newGame,CFG,why,maxLen};
 boot();
 })();
 </script>

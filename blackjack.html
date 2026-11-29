@@ -376,13 +376,17 @@ function ctl(){
 }
 
 /* ---------- the dealer's voice ---------- */
-const D={mood:'idle',talk:0,timer:null,log:[],open:0,smile:.25,brow:0,eyes:0,gx:0,gy:0,blink:0,nextBlink:2,tx:0};
+const D={mood:'idle',wink:0,quiet:0,talk:0,timer:null,log:[],open:0,smile:.25,brow:0,eyes:0,gx:0,gy:0,blink:0,nextBlink:2,tx:0};
 const MOODS={idle:[.22,0],smile:[.55,.2],happy:[.9,.4],wow:[.7,1],sad:[-.3,-.5],worried:[-.1,.5],think:[.05,.7],joke:[.8,.3]};
 function say(text,mood){
   if(mood)D.mood=mood;else D.mood='smile';
   D.log.push({dealer:true,text,shown:0});if(D.log.length>4)D.log.shift();
   clearInterval(D.timer);let i=0;const line=D.log[D.log.length-1];
-  D.timer=setInterval(()=>{i+=2;line.shown=Math.min(text.length,i);D.talk=1;renderBubble();if(i>=text.length){clearInterval(D.timer);D.talk=0;setTimeout(()=>{if(!D.talk&&D.mood!=='think')D.mood='idle';},1800);}},34);
+  const joke=mood==='joke';if(joke)D.mood='smile';
+  D.timer=setInterval(()=>{i+=2;line.shown=Math.min(text.length,i);D.talk=1;renderBubble();if(i>=text.length){clearInterval(D.timer);D.talk=0;
+    if(joke){D.mood='laugh';setTimeout(()=>{if(D.talk)return;D.wink=performance.now()+700;D.mood='smile';},1500);}
+    D.quiet=performance.now();
+    setTimeout(()=>{if(!D.talk&&D.mood!=='think')D.mood='idle';},joke?3600:1800);}},34);
   renderBubble();
 }
 function renderBubble(){
@@ -474,13 +478,55 @@ function reply(text){
 $('#chat').addEventListener('submit',e=>{e.preventDefault();au();const i=$('#say'),v=i.value.trim();i.value='';if(v)reply(v);});
 
 /* ---------- Vincent's face ---------- */
-const dc=$('#dealer'),dg=dc.getContext('2d');let dpr=1,photo=null;
-{const im=new Image();im.onload=()=>{photo=im;};im.src='dealer.jpg';}
+const dc=$('#dealer'),dg=dc.getContext('2d');let dpr=1;
+// Vincent was modelled and rendered in Blender: one picture per expression, plus a talking and a blinking
+// version of each. The game cross-fades between them; the painted face below is the fallback if they are missing.
+const VFR=['idle','idle_t','idle_b','smile','smile_t','smile_b','happy','happy_t','happy_b','laugh','laugh_t','wow','wow_t','wow_b',
+  'sad','sad_t','sad_b','worried','worried_t','worried_b','think','think_t','think_b','wink'];
+const VI={};let vLoaded=0,vFail=0;
+for(const n of VFR){const im=new Image();im.decoding='async';im.onload=()=>{VI[n]=im;vLoaded++;};im.onerror=()=>{vFail++;};im.src='vincent/'+n+'.webp';}
+const vReady=()=>VI.idle&&VI.idle_t&&VI.smile;
+const MOOD_FR={idle:'idle',smile:'smile',happy:'happy',joke:'smile',laugh:'laugh',wow:'wow',sad:'sad',worried:'worried',think:'think'};
+const V={cur:null,prev:null,fade:1,fadeDur:.2,flap:0,open:false,flapT:0,blinkUntil:0,fidget:0,fidgetMood:null};
+function vPick(now){
+  let m=MOOD_FR[D.mood]||'idle';
+  // a quiet table: now and then a warm smile, or a thoughtful look while the player decides
+  if(D.mood==='idle'&&!D.talk){
+    if(now>V.fidget){V.fidget=now+7000+Math.random()*9000;V.fidgetMood=S.phase==='play'&&Math.random()<.45?'think':'smile';V.fidgetUntil=now+1800+Math.random()*1200;}
+    if(V.fidgetUntil&&now<V.fidgetUntil)m=V.fidgetMood;
+  }
+  if(now<D.wink)return'wink';
+  if(D.talk){   // syllables: open and close the mouth at an uneven, speech-like pace
+    if(now>V.flapT){V.open=!V.open;V.flapT=now+(V.open?90+Math.random()*110:60+Math.random()*90);}
+    const t=m+'_t';return V.open&&VI[t]?t:m;
+  }
+  V.open=false;
+  if(now<V.blinkUntil&&VI[m+'_b'])return m+'_b';
+  return VI[m]?m:'idle';
+}
+function drawVincent(g,now,w,h){
+  if(now>V.nextBlink){V.blinkUntil=now+120;V.nextBlink=now+2200+Math.random()*3800;if(Math.random()<.15)V.nextBlink=now+260;}   // sometimes a double blink
+  const want=vPick(now);
+  if(want!==V.cur){const quick=(V.cur||'').split('_')[0]===want.split('_')[0];V.prev=V.cur;V.cur=want;V.fade=0;V.fadeDur=quick?(want.endsWith('_b')||(V.prev||'').endsWith('_b')?.05:.07):.28;}
+  V.fade=Math.min(1,V.fade+(now-(V.lastT||now))/1000/V.fadeDur);V.lastT=now;
+  // cover the canvas, keeping his face in view (the face sits at about 40% of the picture's height)
+  // zoomed in past "cover" so his face reads at phone size; the face (40% down the picture) sits 37% down the canvas,
+  // above the speech bubble
+  const im=VI[V.cur]||VI.idle,iw=im.width,ih=im.height,sc=Math.max(w/iw,h/ih)*1.32,dw=iw*sc,dh=ih*sc;
+  const breathe=Math.sin(now/1000*1.5),sway=Math.sin(now/1000*.43);
+  const dx=(w-dw)/2+sway*1.5,dy=Math.min(0,Math.max(h-dh,h*.37-dh*.40))+breathe*1.2;
+  g.save();g.translate(w/2,h);g.scale(1+breathe*.0035,1+breathe*.0035);g.translate(-w/2,-h);
+  if(V.prev&&V.fade<1&&VI[V.prev]){g.drawImage(VI[V.prev],dx,dy,dw,dh);g.globalAlpha=V.fade;}
+  g.drawImage(im,dx,dy,dw,dh);g.globalAlpha=1;g.restore();
+}
+V.nextBlink=performance.now()+2500;
 const bokeh=Array.from({length:16},(_,i)=>({x:(i*83%97)/97,y:(i*47%89)/89*.8,r:14+(i*13%22),c:['255,200,120','255,150,110','200,170,255','255,230,180'][i%4],a:.12+(i%5)*.03,s:.3+(i%4)*.1}));
 function drawDealer(now){
   const t=now/1000,w=dc.clientWidth,h=dc.clientHeight;if(!w)return;
   if(dc.width!==Math.round(w*dpr)||dc.height!==Math.round(h*dpr)){dc.width=Math.round(w*dpr);dc.height=Math.round(h*dpr);}
   const g=dg;g.setTransform(dpr,0,0,dpr,0,0);
+  if(vReady()){drawVincent(g,now,w,h);}
+  else{
   // the room behind him
   const bgd=g.createLinearGradient(0,0,0,h);bgd.addColorStop(0,'#33202f');bgd.addColorStop(.6,'#1f1a22');bgd.addColorStop(1,'#10241c');g.fillStyle=bgd;g.fillRect(0,0,w,h);
   for(const b of bokeh){const x=((b.x+Math.sin(t*b.s*.3+b.r)*.02)*w),y=b.y*h*1.1,rg=g.createRadialGradient(x,y,0,x,y,b.r);rg.addColorStop(0,`rgba(${b.c},${b.a*1.6})`);rg.addColorStop(.8,`rgba(${b.c},${b.a})`);rg.addColorStop(1,`rgba(${b.c},0)`);g.fillStyle=rg;g.beginPath();g.arc(x,y,b.r,0,7);g.fill();}
@@ -491,9 +537,9 @@ function drawDealer(now){
   D.gx+=((Math.sin(t*.6)*.6)-D.gx)*.03;D.gy+=((Math.sin(t*.9+1)*.3)-D.gy)*.03;
   const k=Math.min(w/360,h/300)*1.06,breathe=Math.sin(t*1.6)*1.4;
   g.save();g.translate(w/2-180*k,h-300*k+44);g.scale(k*.97,k*.97);
-  if(photo){const s=Math.max(360/photo.width,300/photo.height);g.drawImage(photo,180-photo.width*s/2,150-photo.height*s/2+breathe,photo.width*s,photo.height*s);}
-  else person(g,t,breathe);
+  person(g,t,breathe);
   g.restore();
+  }
   const vg=g.createRadialGradient(w/2,h*.5,h*.3,w/2,h*.5,Math.max(w,h)*.7);vg.addColorStop(0,'rgba(10,4,12,0)');vg.addColorStop(1,'rgba(10,4,12,.5)');g.fillStyle=vg;g.fillRect(0,0,w,h);
   const fd=g.createLinearGradient(0,h*.7,0,h);fd.addColorStop(0,'rgba(11,30,22,0)');fd.addColorStop(1,'rgba(11,30,22,.65)');g.fillStyle=fd;g.fillRect(0,h*.7,w,h*.3);
 }
@@ -606,7 +652,7 @@ function boot(){
   requestAnimationFrame(()=>{layout();requestAnimationFrame(loop);});
   setTimeout(()=>say(CFG.hands?pick([`Welcome back${CFG.name?', '+CFG.name:''}. ${money(S.bank)} in front of you.`,'Back at the table. Place your bet when you are ready.']):'Welcome to my table. I am Vincent. You have $100,000 to play with. Set your bet and press Deal. Say hello if you like.','smile'),600);
 }
-window.__bj={get S(){return S;},CFG,book,tot,isBJ,startRound,act,reply,newShoe,ctl,layout,say};
+window.__bj={get S(){return S;},D,V,VI,CFG,book,tot,isBJ,startRound,act,reply,newShoe,ctl,layout,say};
 boot();
 })();
 </script>
