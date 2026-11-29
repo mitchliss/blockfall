@@ -1,7 +1,7 @@
 // BlockFall offline support. With a connection the game always loads the newest version from the web (and
 // saves it); without one, it opens from the copy saved on the phone. Fonts and the icon are served from the
 // saved copy and refreshed in the background.
-const CACHE='kims-games-v7.10';
+const CACHE='kims-games-v7.11';
 const CORE=['./','index.html','blockfall.html','solitaire.html','backgammon.html','blackjack.html','icon-v2-180.png','icon-v2-512.png','manifest.webmanifest','cooper.jpg',
   ...['golden','aurora','hills','lanterns','starlight'].flatMap(n=>['bg/'+n+'.jpg','bg/'+n+'-d.jpg']),
   ...['idle','smile','happy','wow','sad','worried','think'].flatMap(n=>[n,n+'_t',n+'_b']).concat(['laugh','laugh_t','wink']).map(n=>'lily/'+n+'.webp')];
