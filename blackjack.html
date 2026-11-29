@@ -97,7 +97,7 @@ html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;backgrou
 .stack{display:grid;gap:10px;margin-top:16px}
 @media (prefers-reduced-motion:reduce){.card,.inner{transition:none}}
 </style>
-<script>window.KG_VERSION="v7.9";</script>
+<script>window.KG_VERSION="v7.10";</script>
 <link rel="apple-touch-icon" sizes="180x180" href="icon-v2-180.png">
 <link rel="icon" type="image/png" sizes="180x180" href="icon-v2-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -630,21 +630,28 @@ function clipFor(sent){
   if(CFG.name)sent=sent.replace(new RegExp(',? '+CFG.name.replace(/\W/g,'')+'\\b','g'),'');
   const h=fnv(voKey(sent));return VO_HAVE.has(h)?'lily/vo/'+h+'.mp3':null;
 }
+// a recording, fetched once (the offline worker keeps it) and decoded for Web Audio
 function clipUrl(u){
-  if(!VOX.urls.has(u))VOX.urls.set(u,fetch(u).then(r=>r.ok?r.blob():null).then(b=>b?URL.createObjectURL(b):null).catch(()=>{VOX.urls.delete(u);return null;}));
+  if(!VOX.urls.has(u))VOX.urls.set(u,fetch(u).then(r=>r.ok?r.arrayBuffer():null)
+    .then(ab=>ab&&AC?new Promise((res,rej)=>AC.decodeAudioData(ab,res,rej)):null).catch(()=>{VOX.urls.delete(u);return null;}));
   return VOX.urls.get(u);
 }
-function playClip(url,tok,onStart){
-  return new Promise(res=>{const el=VOX.el;let t=null;
-    const fin=()=>{clearTimeout(t);el.onended=el.onerror=el.onplaying=null;res();};
-    el.onended=el.onerror=fin;el.onplaying=()=>{if(tok!==VOX.tok){fin();return;}onStart(el.duration);clearTimeout(t);t=setTimeout(fin,(isFinite(el.duration)?el.duration*1000:8000)+1500);};
-    el.src=url;const p=el.play();if(p&&p.catch)p.catch(fin);t=setTimeout(fin,4000);});
+// plays one decoded recording through the game's audio (the same one as the cards and chips)
+function playClip(buf,tok,onStart){
+  return new Promise(res=>{
+    if(!AC||tok!==VOX.tok){res();return;}
+    if(AC.state==='suspended')AC.resume().catch(()=>{});
+    const src=AC.createBufferSource(),g=AC.createGain();g.gain.value=1;src.buffer=buf;src.connect(g);g.connect(AC.destination);
+    VOX.src=src;let done=false;const fin=()=>{if(done)return;done=true;if(VOX.src===src)VOX.src=null;res();};
+    src.onended=fin;setTimeout(fin,buf.duration*1000+800);
+    try{src.start();onStart(buf.duration);}catch(e){fin();}
+  });
 }
 // speaks a line; onPart(endIndex,seconds) as each sentence starts, end() when done. False if it cannot speak.
 function speak(text,onPart,end){
-  if(CFG.voice===false||!VOX.unlocked||!VOX.el)return false;
+  if(CFG.voice===false||!VOX.unlocked||!AC)return false;
   const parts=sentences(text);if(!parts.some(clipFor))return false;
-  const tok=++VOX.tok;try{VOX.el.pause();}catch(e){}
+  const tok=++VOX.tok;if(VOX.src)try{VOX.src.stop();}catch(e){}
   (async()=>{let pos=0;
     for(const s of parts){
       const i=text.indexOf(s,pos);pos=(i<0?pos:i)+s.length;
@@ -655,15 +662,21 @@ function speak(text,onPart,end){
     if(tok===VOX.tok)end();})();
   return true;
 }
-function hush(){VOX.tok++;if(VOX.el)try{VOX.el.pause();}catch(e){}}
-// the first tap anywhere: sound is now allowed, so say the greeting that is on screen, then fetch every recording
-addEventListener('pointerdown',()=>{if(VOX.unlocked)return;VOX.unlocked=true;
-  const el=VOX.el=new Audio();el.preload='auto';el.playsInline=true;
-  el.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';const p=el.play();if(p&&p.catch)p.catch(()=>{});
+function hush(){VOX.tok++;if(VOX.src)try{VOX.src.stop();}catch(e){}VOX.src=null;}
+// the first finished tap anywhere: iPhones allow sound only from a completed tap (touch-up or click, not touch-down).
+// Then the greeting on screen is spoken and every recording is fetched in the background.
+// The page asks to play like a media app, so the voice is heard even with the iPhone's silent switch on.
+try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
+function unlockVoice(){
+  au();if(!AC)return;
+  if(AC.state!=='running'){AC.resume().then(unlockVoice).catch(()=>{});return;}
+  if(VOX.unlocked)return;VOX.unlocked=true;
+  try{const b=AC.createBuffer(1,1,22050),s0=AC.createBufferSource();s0.buffer=b;s0.connect(AC.destination);s0.start();}catch(e){}
   const last=D.log[D.log.length-1];
   if(last&&last.dealer&&performance.now()-(last.at||0)<20000&&CFG.voice!==false)setTimeout(()=>{if(D.log[D.log.length-1]===last)say(last.text,last.mood,true);},120);
   (async()=>{for(const h of VO_HAVE){await clipUrl('lily/vo/'+h+'.mp3');await wait(40);}})();
-},{capture:true});
+}
+['touchend','click','keydown'].forEach(t=>addEventListener(t,unlockVoice,{capture:true,passive:true}));
 // lines are written plainly; spoken (and shown) the way people talk
 const NAT=[[/\b([Ww])ill not\b/g,'$1on\'t'],[/\b([Dd])o not\b/g,'$1on\'t'],[/\b([Dd])id not\b/g,'$1idn\'t'],[/\b([Dd])oes not\b/g,'$1oesn\'t'],[/\b([Cc])ould not\b/g,'$1ouldn\'t'],[/\b([Cc])annot\b/g,'$1an\'t'],
   [/\bI am\b/g,'I\'m'],[/\bI will\b/g,'I\'ll'],[/\b([Ll])et us\b/g,'$1et\'s'],[/\b([Yy])ou will\b/g,'$1ou\'ll'],
