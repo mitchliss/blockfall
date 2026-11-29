@@ -64,6 +64,30 @@ body{background:
 @keyframes cpop{0%{opacity:0;transform:translateY(-30px) scale(.4)}12%{opacity:1;transform:translateY(0) scale(1.06)}18%{transform:scale(1)}84%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-20px) scale(.85)}}
 @keyframes cbub{0%,14%{transform:scale(0)}22%{transform:scale(1.25) rotate(-6deg)}28%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.08) rotate(2deg)}62%,100%{transform:scale(1) rotate(-3deg)}}
 @media (prefers-reduced-motion:reduce){#cooper.pop{animation-duration:3.2s;animation-timing-function:linear}}
+/* Bearing off: a big green button where the checker goes, so the choice is never hidden in the name pill */
+.offbtn{position:absolute;left:12%;right:12%;top:calc(50% + 34px);z-index:5;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 10px;border:0;border-radius:16px;
+  background:linear-gradient(180deg,#5cc163,#3a9a42);color:#fff;font:700 19px var(--display);box-shadow:0 4px 0 #1f5a24,0 0 18px rgba(92,193,99,.6);cursor:pointer;animation:offp 1.1s ease-in-out infinite}
+.offbtn.top{top:auto;bottom:calc(50% + 34px)}
+.offbtn svg{transform:rotate(180deg)}.offbtn.top svg{transform:none}
+.offbtn svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.offbtn:active{transform:translateY(2px);box-shadow:0 2px 0 #1f5a24}
+@keyframes offp{50%{box-shadow:0 4px 0 #1f5a24,0 0 30px rgba(120,230,130,.95)}}
+/* The win party: a sunburst behind a bouncing banner, a flash, fireworks and confetti on the canvas */
+#winBanner{position:absolute;left:50%;top:44%;z-index:5;width:0;height:0;pointer-events:none;opacity:0}
+#winBanner.show{opacity:1}
+#winBanner .rays{position:absolute;left:-240px;top:-240px;width:480px;height:480px;border-radius:50%;
+  background:repeating-conic-gradient(rgba(255,214,138,.55) 0 9deg,rgba(255,214,138,0) 9deg 22.5deg);
+  -webkit-mask:radial-gradient(circle,#000 18%,transparent 68%);mask:radial-gradient(circle,#000 18%,transparent 68%);transform:scale(0)}
+#winBanner.show .rays{animation:rays 6s linear forwards}
+@keyframes rays{0%{transform:scale(0) rotate(0)}12%{transform:scale(1.15) rotate(25deg)}100%{transform:scale(1) rotate(200deg)}}
+#winBanner .wtxt{position:absolute;left:0;top:0;transform:translate(-50%,-50%) scale(0);white-space:nowrap;font:700 58px/1 var(--display);color:#fff3c4;
+  text-shadow:0 0 18px rgba(255,190,80,.9),0 4px 0 #a5571c,0 8px 18px rgba(40,14,2,.7);letter-spacing:.02em}
+#winBanner.show .wtxt{animation:wtxt 6s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes wtxt{0%{transform:translate(-50%,-50%) scale(0) rotate(-12deg)}10%{transform:translate(-50%,-50%) scale(1.3) rotate(4deg)}16%{transform:translate(-50%,-50%) scale(1) rotate(-2deg)}
+  30%,50%,70%,90%{transform:translate(-50%,-50%) scale(1.08) rotate(2deg)}40%,60%,80%,100%{transform:translate(-50%,-50%) scale(1) rotate(-2deg)}}
+#flash{position:absolute;inset:-20px;z-index:4;pointer-events:none;background:radial-gradient(circle at 50% 45%,rgba(255,246,214,.95),rgba(255,214,138,.5) 40%,rgba(255,214,138,0) 75%);opacity:0}
+#flash.go{animation:flash 1.2s ease-out}
+@keyframes flash{0%{opacity:0}8%{opacity:1}100%{opacity:0}}
 #toast{position:absolute;left:50%;top:27%;transform:translate(-50%,-50%);z-index:4;padding:10px 18px;border-radius:999px;background:rgba(48,26,12,.92);font:700 17px var(--display);opacity:0;transition:opacity .25s;pointer-events:none;width:max-content;max-width:86%;text-align:center;line-height:1.3}
 #toast.show{opacity:1}
 .sheet{position:fixed;inset:0;z-index:20;display:none;background:rgba(30,14,4,.55);overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 16px)}
@@ -104,7 +128,10 @@ body{background:
   <div id="board">
     <canvas id="cv" aria-label="Backgammon board"></canvas>
     <div id="toast" role="status"></div>
+    <div id="winBanner" aria-hidden="true"><div class="rays"></div><div class="wtxt" id="winTxt">You won!</div></div>
+    <div id="flash" aria-hidden="true"></div>
     <div id="cooper" aria-hidden="true"><div class="cframe"><img src="cooper.jpg" alt="Cooper" width="397" height="358"></div><div class="cbub" id="cooperSay">Yeah!</div></div>
+    <button id="offBtn" class="offbtn" type="button" hidden title="Take the chosen checker off the board. Take off all 15 to win."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v13M6 11l6 6 6-6M5 21h14"/></svg><span>Take this checker off</span></button>
     <div id="coach" hidden><p id="cMsg"></p><small id="cWhy"></small><div class="row" id="cRow"></div></div>
   </div>
   <div class="pills">
@@ -120,6 +147,7 @@ body{background:
     <div class="opt"><span>Level<small>1 is easy, 5 is hard</small></span><div class="seg" id="sLevel"><button type="button" data-v="1" title="Easiest.">1</button><button type="button" data-v="2" title="Easy.">2</button><button type="button" data-v="3" title="Medium.">3</button><button type="button" data-v="4" title="Hard.">4</button><button type="button" data-v="5" title="Hardest.">5</button></div></div>
     <div class="opt"><span>Teach me<small>After your move, offers a better one</small></span><input class="tog" type="checkbox" id="oTeach" title="After each move, the coach tells you if there was a stronger move and lets you switch to it."></div>
     <div class="opt"><span>Sound</span><input class="tog" type="checkbox" id="oSound" title="Dice and checker sounds."></div>
+    <div class="opt"><span>Dice check<small id="diceStat"></small></span><button class="btn quiet" id="mDiceReset" type="button" style="padding:8px 10px;font-size:13px" title="Start the doubles count again from zero.">Reset</button></div>
     <div class="stack">
       <button class="btn" id="mNew" type="button" title="Start a new game.">New game</button>
       <button class="btn quiet" id="mClose" type="button" title="Back to the game.">Back to the game</button>
@@ -143,6 +171,8 @@ const $=s=>document.querySelector(s);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const CFG=Object.assign({players:1,level:2,teach:true,sound:true},store.get('bgm.settings',{}));
 const STATS=Object.assign({won:0,lost:0},store.get('bgm.stats',{}));
+// A running count of every roll and every double, per side, so anyone can check the dice are fair (about 1 in 6).
+const DICE=Object.assign({r0:0,d0:0,r1:0,d1:0},store.get('bgm.dice',{}));
 const saveCfg=()=>store.set('bgm.settings',CFG);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const clone=c=>[c[0].slice(),c[1].slice()];
@@ -228,6 +258,7 @@ function choose(c,P,dice,level){
 let S=null,busy=false,sel=null,opts=null,hintMark=null,anims=[],parts=[],diceBox=null;
 const isAI=P=>CFG.players===1&&P===1;
 function newGame(){
+  $('#winBanner').classList.remove('show');
   let a,b;do{a=rollDie();b=rollDie();}while(a===b);
   S={c:fresh(),turn:a>b?0:1,roll:[a,b],left:[a,b],over:false,start:null,hist:[]};
   sel=opts=hintMark=null;hideCoach();sheet(null);
@@ -235,10 +266,13 @@ function newGame(){
 }
 function save(){if(S&&!S.over)store.set('bgm.save',{v:1,c:S.start?S.start.c:S.c,turn:S.turn,roll:S.roll});else store.del('bgm.save');}
 async function beginTurn(keepRoll){
-  if(!keepRoll){const a=rollDie(),b=rollDie();S.roll=a===b?[a,a,a,a]:[a,b];S.left=S.roll.slice();snd('roll');diceT=performance.now();}
+  if(!keepRoll){const a=rollDie(),b=rollDie();S.roll=a===b?[a,a,a,a]:[a,b];S.left=S.roll.slice();snd('roll');diceT=performance.now();
+    const k=S.turn;DICE['r'+k]++;if(a===b)DICE['d'+k]++;store.set('bgm.dice',DICE);}
   S.start={c:clone(S.c),dice:S.roll.slice()};S.hist=[];save();pills();
   if(!isAI(S.turn)&&S.roll.length===2&&S.roll[0]!==S.roll[1]&&!store.get('bgm.tipDice',false)){store.set('bgm.tipDice',true);setTimeout(()=>toast('Tip: tap a die to use it first'),1300);}
   const P=S.turn;
+  if(!isAI(P)&&canOff(S.c,P)&&!S['offTip'+P]){S['offTip'+P]=true;
+    coach('All your checkers are home!','Now take them off the board. Tap a checker, then tap the green Take off button (a checker that can only come off comes off with one tap). The first to take all 15 off wins.',[{label:'Got it',value:'ok',go:true}]);}
   if(!nextMoves(S.c,P,S.left).length){busy=true;await wait(700);toast('No move');await wait(1200);busy=false;return endTurn();}
   if(isAI(P)){
     busy=true;await wait(650);
@@ -266,8 +300,8 @@ function gameOver(){
   if(CFG.players===1){if(P===0)STATS.won++;else STATS.lost++;store.set('bgm.stats',STATS);}
   $('#ovMsg').textContent=CFG.players===1?(P===0?'You win!':'The computer wins'):(P===0?'White wins!':'Black wins!');
   const human=!(CFG.players===1&&P===1);
-  if(human){confetti(160);snd('win');setTimeout(()=>cooper('You won!'),300);}
-  setTimeout(()=>sheet('over'),human?3000:1400);
+  if(human)party(CFG.players===1?'You won!':(P===0?'White wins!':'Black wins!'));
+  setTimeout(()=>{sheet('over');$('#winBanner').classList.remove('show');},human?5600:1400);
 }
 
 /* ---------- your move: tap a checker, then tap where it goes ---------- */
@@ -442,6 +476,11 @@ function draw(now,dt){
   const P=S.turn,pulse=.5+.5*Math.sin(now/170);
   const ring=(p,col)=>{ctx.strokeStyle=col;ctx.lineWidth=3;ctx.beginPath();ctx.arc(p.x,p.y,G.d/2+1,0,7);ctx.stroke();};
   if(sel!=null){const n=S.c[P][sel];ring(spot(P,sel,n-1,n),`rgba(255,214,138,${.7+.3*pulse})`);
+    if(opts.has(0)){const ob=$('#offBtn'),cr=cv.getBoundingClientRect(),br=ob.getBoundingClientRect(),n=S.c[P][sel],a=spot(P,sel,n-1,n);
+      if(br.width){const bx=Math.min(Math.max(a.x,br.left-cr.left+30),br.right-cr.left-30),by=P===1?br.top-cr.top-4:br.bottom-cr.top+4;
+        ctx.save();ctx.strokeStyle=`rgba(120,230,130,${.65+.35*pulse})`;ctx.lineWidth=4;ctx.setLineDash([7,6]);ctx.lineDashOffset=-now/40;ctx.lineCap='round';
+        ctx.beginPath();ctx.moveTo(a.x,a.y+(P===1?G.d/2:-G.d/2));ctx.lineTo(bx,by);ctx.stroke();ctx.setLineDash([]);
+        const ang=Math.atan2(by-a.y,bx-a.x),h=12;ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx-h*Math.cos(ang-.5),by-h*Math.sin(ang-.5));ctx.lineTo(bx-h*Math.cos(ang+.5),by-h*Math.sin(ang+.5));ctx.closePath();ctx.fill();ctx.restore();}}
     const prim=firstDieTo(opts);
     for(const to of opts.keys())if(to>0){const n2=S.c[P][to]+1,p=spot(P,to,n2-1,n2),pr=to===prim;checker(p.x,p.y,P,pr?.45+.2*pulse:.22+.12*pulse);ring(p,pr?`rgba(255,214,138,${.75+.25*pulse})`:`rgba(255,214,138,${.35+.25*pulse})`);}}
   if(hintMark){const n=S.c[P][hintMark.from];if(n)ring(spot(P,hintMark.from,n-1,n),`rgba(120,220,255,${.6+.4*pulse})`);
@@ -463,12 +502,36 @@ function draw(now,dt){
     die(x,G.H/2,s,tum>0?1+Math.floor(Math.random()*6):v,dim,tum*(i%2?5:-5));});
   for(let i=anims.length-1;i>=0;i--){const a=anims[i];a.t+=dt/(a.dur||.28);if(a.t>=1){anims.splice(i,1);continue;}
     const k=Math.max(0,a.t),e=1-Math.pow(1-k,3);checker(a.x0+(a.x1-a.x0)*e,a.y0+(a.y1-a.y0)*e-Math.sin(k*Math.PI)*G.d*.5,a.P);}
-  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.t+=dt;if(p.t>=p.life){parts.splice(i,1);continue;}
-    p.vy+=520*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;ctx.globalAlpha=Math.min(1,(p.life-p.t)*3);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.col;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();}
+  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.t+=dt;if(p.t<0)continue;if(p.t>=p.life){parts.splice(i,1);continue;}
+    const fade=Math.min(1,(p.life-p.t)*3);
+    if(p.k==='spark'){   // firework sparks: glowing, with a short trail
+      const ox=p.x,oy=p.y;p.vx*=1-1.6*dt;p.vy=p.vy*(1-1.6*dt)+170*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+      ctx.globalCompositeOperation='lighter';ctx.globalAlpha=fade*(.75+.25*Math.sin(p.t*40+i));ctx.strokeStyle=p.col;ctx.lineWidth=p.w;ctx.lineCap='round';
+      ctx.beginPath();ctx.moveTo(ox-(p.x-ox)*2,oy-(p.y-oy)*2);ctx.lineTo(p.x,p.y);ctx.stroke();ctx.globalCompositeOperation='source-over';continue;}
+    if(p.k==='ring'){const k=p.t/p.life;ctx.globalAlpha=(1-k)*.8;ctx.strokeStyle=p.col;ctx.lineWidth=3*(1-k)+1;ctx.beginPath();ctx.arc(p.x,p.y,p.r*Math.pow(k,.5),0,7);ctx.stroke();continue;}
+    if(p.k==='conf'){   // confetti that flutters down instead of dropping
+      p.vy+=(150-p.vy)*Math.min(1,dt*1.5);if(p.vy<150)p.vy+=380*dt;p.x+=(p.vx+Math.sin(p.t*p.f+p.ph)*55)*dt;p.vx*=1-dt*1.2;p.y+=p.vy*dt;p.rot+=p.vr*dt;
+      ctx.globalAlpha=fade;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.scale(1,Math.cos(p.t*p.f*1.3+p.ph));ctx.fillStyle=p.col;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();continue;}
+    p.vy+=520*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;ctx.globalAlpha=fade;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.col;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();}
   ctx.globalAlpha=1;
 }
 const COLS=['#ffd68a','#ff9a8a','#9fe6c0','#c8b6ff','#fff3d0','#9fd8ff'];
 function burst(){for(let i=0;i<60;i++){const a=Math.random()*6.283,v=120+Math.random()*320;parts.push({x:G.W/2,y:G.H/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v-200,t:0,life:1.1+Math.random()*.5,w:5+Math.random()*4,h:7+Math.random()*5,col:COLS[i%6],rot:Math.random()*6,vr:(Math.random()-.5)*14});}}
+const PARTY=['#ffd68a','#ff7b7b','#7be0a0','#b59cff','#fff3d0','#7cc8ff','#ff9ad5','#ffb347'];
+function rainConfetti(n,delay){for(let i=0;i<n;i++)parts.push({k:'conf',x:Math.random()*G.W,y:-10-Math.random()*G.H*.25,vx:(Math.random()-.5)*40,vy:60+Math.random()*80,t:-(delay||0)-Math.random()*.6,life:5+Math.random()*2,w:6+Math.random()*5,h:9+Math.random()*6,col:PARTY[i%PARTY.length],rot:Math.random()*6,vr:(Math.random()-.5)*8,f:4+Math.random()*5,ph:Math.random()*6});}
+function cannon(left,n,delay){for(let i=0;i<n;i++){const a=(left?-60:-120)*Math.PI/180+(Math.random()-.5)*.6,v=500+Math.random()*450;
+  parts.push({k:'conf',x:left?0:G.W,y:G.H,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:-(delay||0)-Math.random()*.15,life:5+Math.random()*1.5,w:6+Math.random()*5,h:9+Math.random()*6,col:PARTY[i%PARTY.length],rot:Math.random()*6,vr:(Math.random()-.5)*12,f:4+Math.random()*5,ph:Math.random()*6});}}
+function firework(x,y,delay){const col=PARTY[Math.floor(Math.random()*PARTY.length)],col2=PARTY[Math.floor(Math.random()*PARTY.length)],n=70;
+  for(let i=0;i<n;i++){const a=i/n*6.283+Math.random()*.1,v=(150+Math.random()*190)*(i%3?1:.6);parts.push({k:'spark',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:-delay,life:1.2+Math.random()*.7,w:2+Math.random()*1.6,col:i%4?col:col2});}
+  parts.push({k:'ring',x,y,r:130,t:-delay,life:.6,col:'rgba(255,240,200,1)'});
+  setTimeout(()=>snd('pop'),delay*1000);}
+function party(word){
+  const wb=$('#winBanner');$('#winTxt').textContent=word;wb.classList.remove('show');void wb.offsetWidth;wb.classList.add('show');
+  const fl=$('#flash');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');
+  snd('party');cannon(true,140,0.05);cannon(false,140,0.2);rainConfetti(150,0.3);rainConfetti(150,1.6);rainConfetti(150,3.0);
+  for(let i=0;i<10;i++)firework(G.W*(.15+Math.random()*.7),G.H*(.12+Math.random()*.5),.25+i*.42);
+  setTimeout(()=>cooper(word),500);
+}
 function confetti(n){for(let i=0;i<n;i++)parts.push({x:Math.random()*G.W,y:-20-Math.random()*G.H*.4,vx:(Math.random()-.5)*60,vy:40+Math.random()*120,t:0,life:3+Math.random()*1.5,w:6+Math.random()*4,h:9+Math.random()*5,col:COLS[i%6],rot:Math.random()*6,vr:(Math.random()-.5)*10});}
 
 /* ---------- pills, menu, taps ---------- */
@@ -478,11 +541,13 @@ function pills(){
   $('#undoBtn').style.opacity=(S.hist&&S.hist.length&&!isAI(S.turn))?1:.4;
   $('#nm0').textContent=two?'White':'You';$('#nm1').textContent=two?'Black':'Computer';
   $('#i1').textContent=two?'':CFG.level;$('#i1').className='ic'+(two?'':' lv');
-  for(const P of [0,1]){$('#p'+P).textContent=pips(P);$('#o'+P).textContent=S.c[P][0]?S.c[P][0]+' home':'';
+  for(const P of [0,1]){$('#p'+P).textContent=pips(P);$('#o'+P).textContent=S.c[P][0]?'\u2713 '+S.c[P][0]+' off':'';
     const go=!!(opts&&opts.has(0)&&S.turn===P),el=$('#n'+P);el.classList.toggle('turn',S.turn===P&&!S.over&&!go);el.classList.toggle('go',go);el.disabled=!go;
     el.title=go?'Tap to take this checker off the board.':'';}
+  const off=!!(opts&&opts.has(0)&&!isAI(S.turn)),ob=$('#offBtn');ob.hidden=!off;ob.classList.toggle('top',S.turn===1);
 }
 for(const P of [0,1])$('#n'+P).addEventListener('click',()=>{if(opts&&opts.has(0)&&S.turn===P)tapPoint(0);});
+$('#offBtn').addEventListener('click',()=>{au();if(opts&&opts.has(0)){tapPoint(0);pills();}});
 cv.addEventListener('pointerdown',e=>{
   au();if(!S||busy)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,P=S.turn;
   if(diceBox&&x>diceBox.x0&&x<diceBox.x1&&y>diceBox.y0&&y<diceBox.y1&&!isAI(P)){
@@ -501,9 +566,15 @@ function syncMenu(){
   document.querySelectorAll('#sLevel button').forEach(b=>b.classList.toggle('on',+b.dataset.v===CFG.level));
   $('#oTeach').checked=CFG.teach;$('#oSound').checked=CFG.sound;
 }
-$('#menuBtn').addEventListener('click',()=>{au();syncMenu();sheet('menu');});
+function diceStat(){
+  const two=CFG.players===2,nm=[two?'White':'You',two?'Black':'Computer'];
+  const line=k=>{const r=DICE['r'+k],d=DICE['d'+k];return nm[k]+': '+d+(d===1?' double':' doubles')+' in '+r+(r===1?' roll':' rolls')+(r?' ('+Math.round(d/r*100)+'%)':'');};
+  $('#diceStat').textContent=line(0)+' · '+line(1)+'. Fair dice give about 17% (1 in 6).';
+}
+$('#menuBtn').addEventListener('click',()=>{au();syncMenu();diceStat();sheet('menu');});
 $('#mClose').addEventListener('click',()=>sheet(null));
-$('#mNew').addEventListener('click',newGame);$('#ovNew').addEventListener('click',newGame);
+$('#mNew').addEventListener('click',newGame);
+$('#mDiceReset').addEventListener('click',()=>{DICE.r0=DICE.d0=DICE.r1=DICE.d1=0;store.set('bgm.dice',DICE);diceStat();});$('#ovNew').addEventListener('click',newGame);
 $('#hintBtn').addEventListener('click',()=>{au();hint();});
 $('#undoBtn').addEventListener('click',()=>{
   au();
@@ -520,7 +591,7 @@ $('#oSound').addEventListener('change',e=>{CFG.sound=e.target.checked;saveCfg();
 let AC=null,NB=null;
 function au(){if(AC){if(AC.state==='suspended')AC.resume().catch(()=>{});return;}try{AC=new(window.AudioContext||window.webkitAudioContext)();const n=AC.sampleRate,b=AC.createBuffer(1,n,n),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;NB=b;}catch(e){AC=null;}}
 function nz(dur,ff,vol,at){const t=AC.currentTime+(at||0),s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NB;f.type='bandpass';f.frequency.value=ff;f.Q.value=1.2;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(AC.destination);s.start(t,Math.random()*.5);s.stop(t+dur+.02);}
-function tn(f,dur,vol,at){const t=AC.currentTime+(at||0),o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+.02);}
+function tn(f,dur,vol,at,type){const t=AC.currentTime+(at||0),o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+.02);}
 function snd(k){
   if(!AC||!CFG.sound)return;
   if(k==='move'){nz(.05,1900,.35);tn(240,.06,.12);}
@@ -529,6 +600,8 @@ function snd(k){
   else if(k==='pick')tn(880,.05,.06);
   else if(k==='nope'){tn(220,.08,.1);tn(180,.1,.1,.09);}
   else if(k==='yeah'){tn(660,.12,.09,.05);tn(880,.12,.09,.15);tn(1175,.28,.1,.25);}
+  else if(k==='pop'){nz(.25,500+Math.random()*400,.35);nz(.6,5200,.08,.05);for(let i=0;i<5;i++)nz(.03,6000+Math.random()*3000,.05,.12+i*.06+Math.random()*.05);}
+  else if(k==='party'){[523,659,784,1047,784,1047,1319,1568].forEach((f,i)=>{tn(f,.22,.11,i*.12,'triangle');tn(f*2,.18,.03,i*.12);});[1047,1319,1568,2093].forEach(f=>tn(f,1.3,.07,1.05,'triangle'));}
   else if(k==='best')[784,988,1175,1568].forEach((f,i)=>tn(f,.3,.12,i*.08));
   else if(k==='win')[523,659,784,1047,1319].forEach((f,i)=>tn(f,.4,.14,i*.11));
 }
@@ -544,7 +617,7 @@ function boot(){
   else newGame();
   requestAnimationFrame(()=>{layout();requestAnimationFrame(loop);});
 }
-window.__bgm={get S(){return S;},swapDice,cooper,get diceBox(){return diceBox;},get opts(){return opts;},get sel(){return sel;},set busy(v){busy=v;},fresh,tryMove,nextMoves,allTurns,evalPos,choose,rollDie,tapPoint,newGame,CFG,why,maxLen};
+window.__bgm={party,get S(){return S;},swapDice,cooper,beginTurn,pills,get diceBox(){return diceBox;},get opts(){return opts;},get sel(){return sel;},set busy(v){busy=v;},fresh,tryMove,nextMoves,allTurns,evalPos,choose,rollDie,tapPoint,newGame,CFG,why,maxLen};
 boot();
 })();
 </script>
