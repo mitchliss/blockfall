@@ -3,11 +3,11 @@
 
 The bank lives in kimmion-bank/*.txt. Each prompt is a line starting with "# ", then six lines "1:" to "6:",
 one per depth, most common answers first:
-    # Name a fruit
+    # Name a fruit @food
     1: apple; banana; orange
     ...
     6: mangosteen; cherimoya; salak|snake fruit
-Answers are split by ";". Other ways of writing the same answer go after "|" (the first is the one shown).
+The word after "@" is the themed pack. Answers are split by ";". Other ways of writing the same answer go after "|" (the first is the one shown).
 An answer written twice in one prompt keeps its first (more common) depth.
 
 Run:  python3 tools/build_kimmion_bank.py
@@ -31,7 +31,12 @@ def load():
             if not line:
                 continue
             if line.startswith('# '):
-                cur = [line[2:].strip(), []]
+                head = line[2:].strip()
+                tag = ''
+                m = re.search(r'\s@([a-z]+)$', head)
+                if m:
+                    tag, head = m.group(1), head[:m.start()].strip()
+                cur = [head, [], tag]
                 prompts.append(cur)
                 continue
             m = re.match(r'([1-6]):\s*(.*)$', line)
@@ -42,7 +47,7 @@ def load():
 
 def main():
     prompts, out, seen_p, dropped = load(), [], set(), 0
-    for text, tiers in prompts:
+    for text, tiers, tag in prompts:
         if len(tiers) != 6:
             sys.exit(f'"{text}" has {len(tiers)} depth lines, needs 6')
         if text in seen_p:
@@ -62,7 +67,7 @@ def main():
                 seen |= keys
                 keep.append('|'.join(forms))
             clean.append(';'.join(keep))
-        out.append([text, clean])
+        out.append([text, clean, tag])
     data = json.dumps(out, ensure_ascii=False, separators=(',', ':')).replace('],[', '],\n[')
     page = os.path.join(ROOT, 'kimmion.html')
     html = open(page, encoding='utf8').read()
@@ -71,7 +76,7 @@ def main():
     if k != 1:
         sys.exit('kimmion.html: BANK markers not found')
     open(page, 'w', encoding='utf8').write(new)
-    n = sum(len(t.split(';')) for _, ts in out for t in ts if t)
+    n = sum(len(t.split(';')) for _, ts, _t in out for t in ts if t)
     print(f'{len(out)} prompts, {n} answers ({dropped} repeats dropped) written to kimmion.html')
 
 main()

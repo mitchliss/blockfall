@@ -1,4 +1,4 @@
-# Name a U.S. president
+# Name a U.S. president @history
 1: george washington|washington; abraham lincoln|lincoln; barack obama|obama; john f. kennedy|jfk|kennedy
 2: thomas jefferson|jefferson; ronald reagan|reagan; theodore roosevelt|teddy roosevelt; franklin roosevelt|fdr|franklin d. roosevelt; bill clinton|clinton; george w. bush
 3: richard nixon|nixon; jimmy carter|carter; john adams; george h. w. bush; dwight eisenhower|eisenhower|ike; harry truman|truman
@@ -6,7 +6,7 @@
 5: james monroe|monroe; john quincy adams; herbert hoover|hoover; calvin coolidge|coolidge; william mckinley|mckinley; william howard taft|taft
 6: chester arthur; millard fillmore; franklin pierce; james buchanan; rutherford b. hayes|hayes; james garfield|garfield; benjamin harrison; william henry harrison; john tyler|tyler; zachary taylor; james k. polk|polk; martin van buren|van buren; grover cleveland|cleveland; warren harding|harding; andrew johnson
 
-# Name a famous scientist
+# Name a famous scientist @science
 1: albert einstein|einstein; isaac newton|newton; marie curie|curie
 2: charles darwin|darwin; galileo; thomas edison|edison; nikola tesla|tesla; stephen hawking|hawking
 3: louis pasteur|pasteur; gregor mendel|mendel; copernicus; benjamin franklin; alexander fleming|fleming; carl sagan|sagan
@@ -14,7 +14,7 @@
 5: richard feynman|feynman; max planck|planck; werner heisenberg|heisenberg; erwin schrodinger|schrodinger; edwin hubble|hubble; dmitri mendeleev|mendeleev; robert oppenheimer|oppenheimer; ada lovelace|lovelace; alan turing|turing
 6: james clerk maxwell|maxwell; enrico fermi|fermi; lise meitner|meitner; emmy noether|noether; paul dirac|dirac; antoine lavoisier|lavoisier; robert hooke|hooke; tycho brahe|brahe; barbara mcclintock|mcclintock; chien-shiung wu; srinivasa ramanujan|ramanujan; carl linnaeus|linnaeus; alfred wegener|wegener; james watson; francis crick; lord kelvin|kelvin; ernest rutherford|rutherford; henrietta leavitt|leavitt; vera rubin
 
-# Name a famous painter
+# Name a famous painter @arts
 1: picasso|pablo picasso; van gogh|vincent van gogh; leonardo da vinci|da vinci|leonardo; michelangelo
 2: monet|claude monet; rembrandt; salvador dali|dali; andy warhol|warhol; frida kahlo|frida
 3: georgia o'keeffe|o'keeffe; jackson pollock|pollock; renoir; matisse; raphael; norman rockwell|rockwell; bob ross
@@ -22,7 +22,7 @@
 5: kandinsky; seurat; manet; rothko; goya; el greco; titian; turner; whistler; basquiat; chagall; mondrian
 6: bosch|hieronymus bosch; bruegel|brueghel; durer|albrecht durer; velázquez|velazquez; artemisia gentileschi|gentileschi; caspar david friedrich|friedrich; toulouse-lautrec; modigliani; egon schiele|schiele; paul klee|klee; joan miro|miro; jan van eyck|van eyck; tintoretto; sargent|john singer sargent; winslow homer|homer; hokusai; mary cassatt|cassatt; berthe morisot|morisot; hilma af klint; tamara de lempicka|lempicka
 
-# Name a famous composer
+# Name a famous composer @arts
 1: mozart; beethoven; bach
 2: chopin; tchaikovsky; vivaldi; handel; brahms
 3: debussy; strauss; wagner; schubert; haydn; verdi; puccini
@@ -30,7 +30,7 @@
 5: ravel; grieg; sibelius; prokofiev; shostakovich; berlioz; elgar; holst; satie; bernstein
 6: monteverdi; palestrina; purcell; telemann; scarlatti; rameau; gluck; rossini; bellini; donizetti; bizet; saint-saens; faure; mussorgsky; borodin; rimsky-korsakov; janacek; bartok; schoenberg; berg; webern; messiaen; ligeti; philip glass; steve reich; arvo part; hildegard of bingen; clara schumann
 
-# Name a Shakespeare play
+# Name a Shakespeare play @arts
 1: romeo and juliet; hamlet; macbeth
 2: othello; king lear; a midsummer night's dream|midsummer night's dream; julius caesar
 3: the tempest|tempest; much ado about nothing; the merchant of venice|merchant of venice; twelfth night; the taming of the shrew|taming of the shrew
@@ -38,7 +38,7 @@
 5: the winter's tale|winter's tale; richard ii; henry iv; coriolanus; the merry wives of windsor|merry wives of windsor; measure for measure; all's well that ends well
 6: titus andronicus; timon of athens; troilus and cressida; pericles; cymbeline; love's labour's lost; the two gentlemen of verona|two gentlemen of verona; king john; henry vi; henry viii; the two noble kinsmen; edward iii
 
-# Name a famous author
+# Name a famous author @arts
 1: shakespeare|william shakespeare; mark twain|twain; stephen king; j.k. rowling|jk rowling|rowling; charles dickens|dickens
 2: jane austen|austen; ernest hemingway|hemingway; dr. seuss|dr seuss; edgar allan poe|poe; f. scott fitzgerald|fitzgerald; tolkien|j.r.r. tolkien
 3: george orwell|orwell; john steinbeck|steinbeck; harper lee; maya angelou; agatha christie; toni morrison; leo tolstoy|tolstoy; c.s. lewis
@@ -46,7 +46,7 @@
 5: fyodor dostoevsky|dostoevsky; franz kafka|kafka; james joyce|joyce; oscar wilde|wilde; jack london; ray bradbury|bradbury; margaret atwood|atwood; gabriel garcia marquez|garcia marquez
 6: italo calvino|calvino; jorge luis borges|borges; vladimir nabokov|nabokov; thomas pynchon|pynchon; w.g. sebald|sebald; clarice lispector|lispector; chinua achebe|achebe; haruki murakami|murakami; zora neale hurston|hurston; flannery o'connor; willa cather|cather; edith wharton|wharton; george eliot; thomas hardy; anton chekhov|chekhov; ivan turgenev|turgenev; marcel proust|proust; umberto eco|eco; kazuo ishiguro|ishiguro; ursula k. le guin|le guin
 
-# Name a Greek god or goddess
+# Name a Greek god or goddess @arts
 1: zeus; poseidon; hades; athena; aphrodite
 2: apollo; ares; hermes; hera; artemis; hercules
 3: dionysus; demeter; hephaestus; persephone; nike; eros; cronus|kronos
@@ -54,7 +54,7 @@
 5: hypnos; thanatos; nyx; iris; tyche; morpheus; asclepius; rhea; themis; atlas; prometheus
 6: hebe; ganymede; eileithyia; mnemosyne; tethys; oceanus; hyperion; theia; phoebe; coeus; crius; erebus; chaos; tartarus; aether; hemera; pontus; boreas; zephyrus; notus; eurus; triton; proteus; nereus; metis; leto; dione; harmonia; aristaeus
 
-# Name a planet, moon, or other body in our solar system
+# Name a planet, moon, or other body in our solar system @science
 1: earth; mars; jupiter; saturn; the moon|moon; sun
 2: venus; mercury; neptune; uranus; pluto
 3: titan; europa; io; ganymede; ceres; halley's comet
@@ -62,7 +62,7 @@
 5: eris; makemake; haumea; vesta; pallas; oberon; titania; miranda; mimas; iapetus; kuiper belt
 6: sedna; quaoar; orcus; gonggong; arrokoth; hyperion; rhea; dione; tethys; phoebe; ariel; umbriel; nereid; proteus; amalthea; himalia; hygiea; bennu; ryugu; oort cloud; psyche
 
-# Name a constellation
+# Name a constellation @science
 1: big dipper; orion; little dipper
 2: ursa major; ursa minor; cassiopeia; leo; scorpio|scorpius
 3: gemini; taurus; aries; pisces; virgo; sagittarius; cancer; libra; aquarius; capricorn|capricornus
@@ -70,7 +70,7 @@
 5: canis major; canis minor; aquila; bootes; cepheus; centaurus; corona borealis; ophiuchus; auriga
 6: monoceros; camelopardalis; cassiopeia; vulpecula; sagitta; delphinus; lepus; columba; eridanus; carina; vela; puppis; pyxis; antlia; sculptor; fornax; caelum; horologium; reticulum; dorado; pictor; volans; chamaeleon; musca; triangulum; lacerta; lynx; coma berenices; serpens; scutum
 
-# Name a chemical element
+# Name a chemical element @science
 1: oxygen; hydrogen; carbon; gold; iron
 2: helium; nitrogen; silver; copper; sodium; calcium
 3: aluminum|aluminium; lead; zinc; potassium; chlorine; neon; mercury; uranium; platinum
@@ -78,7 +78,7 @@
 5: argon; cobalt; chromium; plutonium; radium; tungsten; manganese; boron; krypton; xenon; radon; bromine; arsenic
 6: beryllium; scandium; vanadium; gallium; germanium; selenium; rubidium; strontium; yttrium; zirconium; niobium; molybdenum; technetium; ruthenium; rhodium; palladium; cadmium; indium; antimony; tellurium; cesium|caesium; barium; lanthanum; cerium; neodymium; europium; gadolinium; hafnium; tantalum; rhenium; osmium; iridium; thallium; bismuth; polonium; astatine; francium; actinium; thorium; americium; einsteinium; nobelium; oganesson
 
-# Name a part of the human body
+# Name a part of the human body @science
 1: arm; leg; head; hand; foot; heart
 2: eye; nose; mouth; ear; finger; brain; knee; stomach
 3: elbow; shoulder; neck; lungs|lung; liver; kidney; toe; ankle; wrist; chin
@@ -86,7 +86,7 @@
 5: gallbladder; appendix; tibia; patella|kneecap; clavicle|collarbone; earlobe; diaphragm; thyroid; larynx; esophagus; trachea; sternum
 6: uvula; philtrum; hyoid; coccyx|tailbone; scapula; cochlea; pinna; septum; lunula; frenulum; glabella; canthus; tragus; popliteal fossa|popliteus; xiphoid process|xiphoid; stapes; incus; malleus; vomer; hallux; pinky; cuticle; cerebellum; medulla
 
-# Name a bone in the human body
+# Name a bone in the human body @science
 1: skull; femur; rib|ribs; spine
 2: tibia; fibula; humerus; pelvis; jaw|jawbone; kneecap|patella
 3: collarbone|clavicle; sternum; radius; ulna; vertebrae|vertebra; shoulder blade|scapula
@@ -94,7 +94,7 @@
 5: maxilla; zygomatic|cheekbone; hyoid; stapes|stirrup; incus|anvil; malleus|hammer; calcaneus|heel bone; talus
 6: scaphoid; lunate; triquetrum; pisiform; trapezium; trapezoid; capitate; hamate; navicular; cuboid; cuneiform; vomer; ethmoid; sphenoid; lacrimal; palatine; occipital; parietal; temporal; frontal; ilium; ischium; pubis; atlas; axis; sesamoid
 
-# Name a famous inventor or invention
+# Name a famous inventor or invention @science
 1: light bulb; telephone; airplane; wheel; internet
 2: printing press; television|tv; computer; car|automobile; electricity
 3: radio; steam engine; telegraph; camera; microwave; refrigerator
@@ -102,7 +102,7 @@
 5: velcro; post-it note; bifocals; lightning rod; barometer; thermometer; transistor; laser; jet engine
 6: astrolabe; abacus; cuneiform; spinning jenny; flying shuttle; seed drill; difference engine; jacquard loom; stethoscope; ophthalmoscope; theremin; kinetoscope; zipper; safety pin; bessemer process; dynamite; vulcanized rubber; slinky; kevlar; teflon; super glue
 
-# Name a famous explorer
+# Name a famous explorer @history
 1: christopher columbus|columbus; lewis and clark|lewis|clark; marco polo; neil armstrong
 2: ferdinand magellan|magellan; vasco da gama|da gama; amelia earhart|earhart; leif erikson
 3: hernan cortes|cortes; francisco pizarro|pizarro; james cook|captain cook; jacques cousteau|cousteau; sacagawea; ponce de leon
@@ -110,7 +110,7 @@
 5: john cabot|cabot; jacques cartier|cartier; samuel de champlain|champlain; robert peary|peary; matthew henson; david livingstone|livingstone; zheng he; ibn battuta
 6: abel tasman|tasman; vitus bering|bering; robert falcon scott|scott; fridtjof nansen|nansen; mary kingsley; gertrude bell; isabella bird; alexander von humboldt|humboldt; john wesley powell; zebulon pike; jedediah smith; william clark; bartolomeu dias|dias; amerigo vespucci|vespucci; giovanni da verrazzano|verrazzano; mungo park; richard burton; john hanning speke|speke; xuanzang; erik the red; pytheas
 
-# Name an ancient civilization
+# Name an ancient civilization @history
 1: egyptians|egypt|ancient egypt; romans|rome|ancient rome; greeks|greece|ancient greece; maya|mayans
 2: aztecs|aztec; incas|inca; chinese|ancient china; mesopotamia
 3: persians|persia; vikings; babylonians|babylon; sumerians|sumer; phoenicians; celts
@@ -118,7 +118,7 @@
 5: mycenaeans; nubia|nubians|kush; byzantines|byzantine empire; akkadians|akkad; khmer; mongols; ottomans
 6: zapotec; toltec; moche; nazca|nasca; chavin; tiwanaku; wari; norte chico|caral; aksum|axum; elamites; urartu; scythians; sogdians; nabataeans; hyksos; hurrians; mitanni; dilmun; jomon; shang; zhou; olmec; puebloans|anasazi; mississippians|cahokia; garamantes; great zimbabwe
 
-# Name a famous battle or war
+# Name a famous battle or war @history
 1: civil war; world war ii|ww2|world war 2; world war i|ww1|world war 1; revolutionary war|american revolution
 2: gettysburg; d-day|normandy; pearl harbor; vietnam war|vietnam; korean war
 3: waterloo; alamo; battle of the bulge; little bighorn; iwo jima; trojan war; hastings
@@ -126,7 +126,7 @@
 5: thermopylae; marathon; agincourt; trafalgar; okinawa; guadalcanal; verdun; the somme|somme; gallipoli; normandy; saratoga
 6: cannae; zama; actium; tours; lepanto; plassey; austerlitz; borodino; sedan; tannenberg; jutland; ypres; passchendaele; el alamein; kursk; leyte gulf; dien bien phu; chancellorsville; shiloh; vicksburg; fredericksburg; bosworth; bannockburn; culloden; salamis; issus; gaugamela; manzikert; ain jalut
 
-# Name something associated with ancient Egypt
+# Name something associated with ancient Egypt @history
 1: pyramids|pyramid; mummy|mummies; pharaoh; sphinx; nile
 2: king tut|tutankhamun; cleopatra; hieroglyphics|hieroglyphs; tomb; sarcophagus
 3: papyrus; scarab; ankh; rosetta stone; valley of the kings; giza; ra

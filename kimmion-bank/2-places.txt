@@ -1,4 +1,4 @@
-# Name a country in Europe
+# Name a country in Europe @places
 1: france; germany; italy; spain; england|uk|united kingdom|britain
 2: portugal; greece; ireland; switzerland; netherlands|holland; sweden; poland; norway
 3: belgium; austria; denmark; finland; russia; ukraine; scotland; iceland; czech republic|czechia
@@ -6,7 +6,7 @@
 5: slovenia; estonia; latvia; lithuania; belarus; bosnia|bosnia and herzegovina; albania; luxembourg; malta; cyprus
 6: monaco; liechtenstein; andorra; san marino; vatican city|vatican|holy see; moldova; montenegro; north macedonia|macedonia; kosovo; faroe islands; gibraltar
 
-# Name a country in Africa
+# Name a country in Africa @places
 1: egypt; south africa; nigeria; kenya
 2: morocco; ethiopia; ghana; madagascar
 3: algeria; tanzania; zimbabwe; uganda; libya; tunisia; sudan; somalia; rwanda
@@ -14,7 +14,7 @@
 5: ivory coast|cote d'ivoire; niger; chad; malawi; liberia; sierra leone; burkina faso; guinea; benin; togo; south sudan; gabon
 6: eswatini|swaziland; lesotho; djibouti; eritrea; comoros; seychelles; mauritius; cape verde|cabo verde; sao tome and principe|sao tome; equatorial guinea; gambia; guinea-bissau; burundi; central african republic; mauritania; western sahara; republic of the congo
 
-# Name a country in Asia
+# Name a country in Asia @places
 1: china; japan; india; korea|south korea
 2: thailand; vietnam; philippines; indonesia; north korea; pakistan
 3: malaysia; singapore; nepal; israel; saudi arabia; iran; iraq; afghanistan; cambodia
@@ -22,7 +22,7 @@
 5: bhutan; maldives; uzbekistan; kuwait; oman; yemen; bahrain; turkmenistan; kyrgyzstan; tajikistan; armenia; georgia; azerbaijan
 6: brunei; east timor|timor-leste; cyprus; turkey; russia; palestine; macau; hong kong
 
-# Name a U.S. state
+# Name a U.S. state @places
 1: california; texas; florida; new york
 2: illinois; ohio; georgia; arizona; washington; colorado; hawaii; alaska
 3: nevada; michigan; pennsylvania; massachusetts; new jersey; virginia; north carolina; tennessee; oregon; louisiana
@@ -30,7 +30,7 @@
 5: iowa; nebraska; arkansas; mississippi; new mexico; idaho; montana; connecticut; new hampshire; vermont; west virginia
 6: delaware; rhode island; wyoming; north dakota; south dakota
 
-# Name a U.S. state capital
+# Name a U.S. state capital @places
 1: sacramento; austin; albany; boston; atlanta
 2: denver; phoenix; honolulu; nashville; tallahassee; springfield
 3: richmond; columbus; indianapolis; salt lake city; raleigh; sacramento; baton rouge; oklahoma city
@@ -38,7 +38,7 @@
 5: santa fe; boise; carson city; cheyenne; helena; bismarck; pierre; lincoln; topeka; des moines; little rock
 6: juneau; montpelier; augusta; concord; dover; frankfort; jefferson city; jackson; charleston; columbia; st. paul|saint paul
 
-# Name a world capital city
+# Name a world capital city @places
 1: london; paris; tokyo; washington|washington dc; rome
 2: berlin; madrid; moscow; beijing; ottawa; mexico city; cairo
 3: canberra; athens; dublin; lisbon; amsterdam; seoul; new delhi|delhi; bangkok; buenos aires; vienna
@@ -46,7 +46,7 @@
 5: reykjavik; bern; kyiv|kiev; bucharest; manila; jakarta; hanoi; tehran; riyadh; santiago; bogota; brasilia; wellington; ankara
 6: ulaanbaatar; thimphu; ouagadougou; tegucigalpa; ashgabat; nuku'alofa; funafuti; vaduz; valletta; tbilisi; yerevan; baku; antananarivo; windhoek; gaborone; asuncion; montevideo; paramaribo; bishkek; dushanbe; nay pyi taw|naypyidaw; male; port moresby; suva
 
-# Name a city in Italy
+# Name a city in Italy @places
 1: rome; venice; florence; milan
 2: naples; pisa; sicily; verona; tuscany
 3: bologna; turin; genoa; siena; palermo; amalfi; capri
@@ -54,7 +54,7 @@
 5: parma; modena; ravenna; perugia; bergamo; padua|padova; catania; taormina; orvieto; san gimignano
 6: matera; lecce; mantua|mantova; ferrara; urbino; cortona; montepulciano; alberobello; ragusa; syracuse|siracusa; cagliari; aosta; bolzano; trento; ancona; spoleto; noto; vicenza; cremona; pienza
 
-# Name a famous river
+# Name a famous river @places
 1: nile; amazon; mississippi; thames
 2: colorado; danube; seine; rio grande; ganges; hudson
 3: yangtze; missouri; rhine; ohio; volga; tigris; euphrates; jordan
@@ -62,7 +62,7 @@
 5: niger; orinoco; murray; yukon; loire; elbe; shannon; snake; tennessee; arno
 6: ob; yenisei; lena; amur; irrawaddy; brahmaputra; parana; okavango; limpopo; dnieper; vistula; oder; douro; ebro; tagus; po; rhone; liffey; mackenzie; fraser; tigris
 
-# Name a mountain or mountain range
+# Name a mountain or mountain range @places
 1: everest|mount everest; rockies|rocky mountains; alps; himalayas
 2: kilimanjaro; andes; appalachians; mount fuji|fuji; matterhorn
 3: k2; denali|mckinley; mont blanc; mount rushmore; mount rainier; sierra nevada; pyrenees
@@ -70,7 +70,7 @@
 5: kangchenjunga; elbrus; mount vesuvius|vesuvius; etna; carpathians; dolomites; mount sinai; table mountain; pikes peak; mount washington; grand teton
 6: annapurna; nanga parbat; lhotse; makalu; cho oyu; matterhorn; eiger; jungfrau; zugspitze; ben nevis; snowdon; mount ararat; mount kosciuszko; puncak jaya; vinson massif; mauna kea; cotopaxi; chimborazo; fitz roy; tian shan; hindu kush; karakoram; drakensberg; ruwenzori
 
-# Name an island
+# Name an island @places
 1: hawaii; ireland; jamaica; greenland; madagascar
 2: cuba; iceland; puerto rico; bali; sicily; japan; manhattan; australia
 3: tahiti; fiji; maui; crete; sardinia; corsica; aruba; bermuda; long island; new zealand
@@ -78,7 +78,7 @@
 5: borneo; sumatra; java; tasmania; zanzibar; malta; cyprus; st. lucia; bora bora; easter island; isle of skye; sri lanka; taiwan
 6: kauai; lanai; molokai; rhodes; corfu; madeira; azores; svalbard; reunion; mauritius; seychelles; socotra; lord howe; pitcairn; tristan da cunha; mackinac; orcas; hokkaido; okinawa; jeju; palawan; lombok; komodo; guernsey; jersey; iona; skye; lindisfarne; herm; sark
 
-# Name something you'd see in Paris
+# Name something you'd see in Paris @places
 1: eiffel tower; louvre; arc de triomphe; notre dame
 2: seine; mona lisa; champs-elysees; sacre-coeur|sacre coeur; moulin rouge
 3: montmartre; versailles; musee d'orsay|orsay; pompidou|centre pompidou; croissants|croissant; cafes|cafe
@@ -86,7 +86,7 @@
 5: sainte-chapelle; place de la concorde; opera garnier|palais garnier; marais; shakespeare and company; pere lachaise; bateaux mouches; galeries lafayette
 6: musee rodin|rodin museum; orangerie; canal saint-martin; promenade plantee|coulee verte; bouquinistes; la defense; grande arche; palais royal; buttes chaumont; conciergerie; place des vosges; wallace fountain; vendome column; metro entrance|art nouveau metro; love locks; hotel de ville; deux magots; cafe de flore
 
-# Name a famous landmark in the United States
+# Name a famous landmark in the United States @places
 1: statue of liberty; grand canyon; mount rushmore; golden gate bridge
 2: white house; empire state building; hollywood sign; times square; lincoln memorial
 3: space needle; gateway arch; niagara falls; yellowstone; washington monument; alcatraz; las vegas strip
@@ -94,7 +94,7 @@
 5: willis tower|sears tower; french quarter; alamo; graceland; independence hall; monument valley; yosemite; the bean|cloud gate
 6: devil's tower|devils tower; crazy horse memorial; carhenge; cadillac ranch; biltmore; hearst castle; taos pueblo; mesa verde; arches; bryce canyon; antelope canyon; delicate arch; coit tower; flatiron building; chrysler building; mackinac bridge; fenway park; wrigley field; corn palace; winchester mystery house; stone mountain
 
-# Name a famous building or structure in the world
+# Name a famous building or structure in the world @places
 1: eiffel tower; great wall of china|great wall; pyramids|great pyramid; taj mahal; colosseum
 2: big ben; leaning tower of pisa; sydney opera house; statue of liberty; burj khalifa
 3: stonehenge; parthenon; machu picchu; christ the redeemer; kremlin; buckingham palace; sagrada familia
@@ -102,7 +102,7 @@
 5: chichen itza; neuschwanstein; alhambra; versailles; petronas towers; cn tower; golden temple; westminster abbey; brandenburg gate
 6: borobudur; potala palace; kinkaku-ji|golden pavilion; mont saint-michel; meteora; shwedagon; bagan; prambanan; lalibela; great mosque of djenne|djenne; abu simbel; persepolis; hallstatt; palace of westminster; atomium; guggenheim bilbao; burj al arab; marina bay sands; space needle; sky tower; taipei 101; shard
 
-# Name a national park
+# Name a national park @places
 1: yellowstone; yosemite; grand canyon; zion
 2: glacier; grand teton; great smoky mountains|smokies; everglades; rocky mountain; acadia
 3: arches; bryce canyon; joshua tree; olympic; sequoia; denali; mount rainier
@@ -110,7 +110,7 @@
 5: capitol reef; mesa verde; carlsbad caverns; petrified forest; saguaro; white sands; kings canyon; great sand dunes; banff; jasper
 6: isle royale; voyageurs; dry tortugas; congaree; gates of the arctic; kobuk valley; lassen volcanic; great basin; north cascades; pinnacles; wind cave; theodore roosevelt; black canyon of the gunnison; guadalupe mountains; biscayne; channel islands; haleakala; new river gorge; cuyahoga valley; indiana dunes; torres del paine; kruger; serengeti; fiordland
 
-# Name a desert
+# Name a desert @places
 1: sahara; mojave; gobi
 2: kalahari; sonoran; death valley; arabian
 3: atacama; antarctica|antarctic; great basin; chihuahuan; namib
@@ -118,7 +118,7 @@
 5: taklamakan; karakum; kyzylkum; simpson; patagonian; syrian; rub' al khali|empty quarter; arctic
 6: dasht-e kavir; dasht-e lut|lut; gibson; tanami; great sandy; danakil; ordos; badain jaran; colorado desert; owyhee; red desert; black rock; white desert; wadi rum; registan
 
-# Name a famous ship
+# Name a famous ship @history
 1: titanic; mayflower; santa maria
 2: lusitania; queen mary; noah's ark|ark; uss constitution|old ironsides
 3: bismarck; niña|nina; pinta; uss arizona; endeavour; black pearl; enterprise

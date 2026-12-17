@@ -1,4 +1,4 @@
-# Name a fruit
+# Name a fruit @food
 1: apple; banana; orange; strawberry; grape
 2: mango; pineapple; watermelon; peach; pear; cherry; blueberry
 3: kiwi|kiwifruit; papaya; plum; raspberry; cantaloupe; grapefruit; lemon; lime; pomegranate; apricot
@@ -6,7 +6,7 @@
 5: dragon fruit|pitaya; starfruit|carambola; kumquat; quince; gooseberry; date; mulberry; boysenberry; elderberry; jackfruit; plantain; durian; rambutan; loquat
 6: mangosteen; cherimoya; salak|snake fruit; jabuticaba; feijoa; soursop|guanabana; tamarillo; pawpaw; medlar; ugli fruit|ugli; longan; sapodilla; lucuma; yuzu; bael; ackee
 
-# Name a vegetable
+# Name a vegetable @food
 1: carrot; broccoli; potato; lettuce; tomato; corn
 2: spinach; onion; cucumber; celery; pea; green bean; pepper|bell pepper; cauliflower
 3: zucchini|courgette; cabbage; asparagus; kale; mushroom; sweet potato; eggplant|aubergine; garlic; beet|beetroot
@@ -14,7 +14,7 @@
 5: rutabaga|swede; kohlrabi; fennel; endive; jicama; chard|swiss chard; collard greens|collards; watercress; daikon; celeriac; scallion|green onion; butternut squash
 6: salsify; romanesco; sunchoke|jerusalem artichoke; cardoon; fiddlehead; samphire; burdock; lotus root; mizuna; tatsoi; chayote; ramp|ramps; oca; kai lan|gai lan|chinese broccoli; malanga; taro
 
-# Name a type of cheese
+# Name a type of cheese @food
 1: cheddar; mozzarella; swiss; parmesan
 2: brie; gouda; feta; provolone; american; pepper jack; colby
 3: blue cheese|blue; cream cheese; ricotta; swiss; camembert; havarti; monterey jack; muenster; goat cheese|chevre
@@ -22,7 +22,7 @@
 5: emmental|emmentaler; fontina; burrata; comte; jarlsberg; paneer; taleggio; pecorino; queso fresco; boursin; limburger; port salut
 6: epoisses; raclette; reblochon; wensleydale; red leicester; caciocavallo; mimolette; tete de moine; cotija; oaxaca; leerdammer; gjetost|brunost; casu marzu; morbier; humboldt fog; stracchino; scamorza; appenzeller; idiazabal; vacherin
 
-# Name a breakfast food
+# Name a breakfast food @food
 1: eggs|egg; pancakes|pancake; bacon; cereal; toast; waffles|waffle
 2: oatmeal; sausage; french toast; bagel; yogurt; omelette|omelet; hash browns
 3: muffin; croissant; grits; biscuits and gravy|biscuits; granola; donut|doughnut; english muffin; smoothie
@@ -30,7 +30,7 @@
 5: shakshuka; huevos rancheros; chilaquiles; congee; kedgeree; danish; corned beef hash; avocado toast; muesli; blintz|blintzes
 6: full english|full breakfast; dosa; idli; poha; menemen; ful medames; kaya toast; natto; lox; bubble and squeak; black pudding; migas; johnnycake; khachapuri; khao tom; tamagoyaki; arepa; gallo pinto; masala chai; youtiao
 
-# Name a dessert
+# Name a dessert @food
 1: cake; ice cream; cookie|cookies; pie; brownie|brownies
 2: cheesecake; cupcake; pudding; apple pie; donut|doughnut; chocolate cake
 3: tiramisu; cobbler; creme brulee; sundae; mousse; jello|jell-o|gelatin; banana split; fudge; key lime pie
@@ -38,7 +38,7 @@
 5: pavlova; profiterole|profiteroles; tres leches; sticky toffee pudding; bread pudding; baked alaska; churros|churro; sorbet; rice pudding; madeleine; crumble; zeppole
 6: kulfi; gulab jamun; mochi; halva|halwa; knafeh|kunafa|kanafeh; clafoutis; mille-feuille|napoleon; sachertorte; kouign-amann; spotted dick; eton mess; semifreddo; zabaglione; dango; bingsu; basbousa; malva pudding; kheer; affogato; brigadeiro; croquembouche
 
-# Name a type of bread
+# Name a type of bread @food
 1: white bread|white; wheat|whole wheat; sourdough; rye
 2: bagel; baguette; croissant; pita; cornbread; brioche
 3: ciabatta; focaccia; naan; tortilla; pumpernickel; challah; english muffin; multigrain
@@ -46,7 +46,7 @@
 5: chapati|roti; injera; matzo|matzah; lavash; pretzel; zwieback; babka; stollen; panettone; potato bread
 6: paratha; puri; bhatura; focaccia di recco; bazlama; pandesal; pan de muerto; kulich; colomba; barmbrack; pain de mie; fougasse; ekmek; tsoureki; khubz; bammy; pao de queijo; arepa; crumpet; bialy; anadama
 
-# Name a pizza topping
+# Name a pizza topping @food
 1: pepperoni; cheese; sausage; mushrooms|mushroom
 2: onion|onions; olives|black olives; peppers|green peppers; ham; pineapple; bacon
 3: spinach; tomato|tomatoes; chicken; jalapeno|jalapenos; anchovies|anchovy; basil
@@ -54,7 +54,7 @@
 5: prosciutto; arugula; sun-dried tomatoes; capers; eggplant; broccoli; red pepper flakes; hot honey; pesto; canadian bacon
 6: soppressata; nduja; calabrian chili; truffle; fig; pear; gorgonzola; clams; potato; corn; egg; mortadella; burrata; kale; capicola|gabagool; pistachio; shrimp; kimchi
 
-# Name a spice or herb
+# Name a spice or herb @food
 1: salt; pepper|black pepper; cinnamon; garlic; oregano; basil
 2: paprika; cumin; parsley; rosemary; thyme; ginger; nutmeg; chili powder
 3: dill; sage; turmeric; cilantro|coriander; mint; cayenne; bay leaf|bay leaves; cloves|clove; curry powder
@@ -62,7 +62,7 @@
 5: sumac; fenugreek; za'atar|zaatar; garam masala; lemongrass; caraway; mace; juniper; anise; savory; five spice; herbes de provence
 6: asafoetida|hing; grains of paradise; nigella|kalonji; epazote; ajwain; galangal; long pepper; annatto|achiote; mahlab; sichuan pepper|szechuan pepper; amchur; lovage; chervil; borage; pandan; shiso; culantro; kokum; urfa biber; aleppo pepper
 
-# Name a cocktail
+# Name a cocktail @food
 1: margarita; martini; mojito; pina colada
 2: cosmopolitan; old fashioned; manhattan; bloody mary; daiquiri; mimosa
 3: long island iced tea; whiskey sour; moscow mule; mai tai; negroni; tom collins; gin and tonic; screwdriver
@@ -70,7 +70,7 @@
 5: french 75; sazerac; gimlet; hurricane; dark and stormy; mudslide; rob roy; espresso martini; boulevardier; grasshopper
 6: aviation; last word; corpse reviver; ramos gin fizz; vieux carre; hanky panky; bees knees; jungle bird; pisco sour; penicillin; paper plane; clover club; bramble; zombie; singapore sling; black russian; brandy alexander; tom and jerry; gibson; caesar
 
-# Name a kind of nut
+# Name a kind of nut @food
 1: peanut; almond; cashew; walnut
 2: pecan; pistachio; hazelnut|filbert; macadamia
 3: brazil nut; pine nut|pignoli; chestnut; coconut
@@ -78,7 +78,7 @@
 5: candlenut; tiger nut; pili nut; ginkgo nut; marcona almond
 6: baru nut; bunya nut; mongongo; sacha inchi; shea nut; betel nut|areca nut; heartnut; monkey puzzle nut; cashew apple; jack nut; kluwak|pangium
 
-# Name a sandwich
+# Name a sandwich @food
 1: grilled cheese; ham sandwich|ham; peanut butter and jelly|pb&j|pbj; blt; turkey sandwich|turkey
 2: club sandwich|club; reuben; tuna melt|tuna; cheesesteak|philly cheesesteak; sub|submarine; hamburger
 3: panini; french dip; egg salad; chicken salad; meatball sub; patty melt; sloppy joe; hoagie
@@ -86,7 +86,7 @@
 5: cucumber sandwich; pastrami on rye|pastrami; lobster roll; caprese; falafel; fried bologna|bologna; pimento cheese; torta
 6: chip butty; bauru; francesinha; tramezzino; smorrebrod; zapiekanka; pambazo; chivito; jibarito; horseshoe; loose meat|maid-rite; hot brown; bocadillo; katsu sando; vada pav; beef on weck; spiedie; dagwood
 
-# Name a breakfast cereal
+# Name a breakfast cereal @food
 1: cheerios; frosted flakes; corn flakes; froot loops|fruit loops
 2: lucky charms; cinnamon toast crunch; rice krispies; cap'n crunch|captain crunch; raisin bran
 3: special k; cocoa puffs; honey nut cheerios; frosted mini-wheats|mini wheats; apple jacks; trix; fruity pebbles
@@ -94,7 +94,7 @@
 5: count chocula; reese's puffs; cookie crisp; total; honeycomb; smacks|honey smacks; crunch berries; boo berry; franken berry; shredded wheat
 6: product 19; quisp; king vitaman; mr. t cereal; urkel-os; ooops! all berries; waffle crisp; oreo o's; c-3pos; post toasties; maypo; wheatena; weetabix; alpha-bits; quaker oats squares; banana nut crunch; french toast crunch
 
-# Name a candy bar
+# Name a candy bar @food
 1: snickers; kit kat; hershey's|hershey bar; reese's|reese's peanut butter cups
 2: milky way; twix; butterfinger; 3 musketeers|three musketeers; m&ms
 3: almond joy; mounds; baby ruth; crunch|nestle crunch; 100 grand; payday
@@ -102,7 +102,7 @@
 5: toblerone; mars bar; aero; caramello; symphony; 5th avenue; charleston chew; snickers almond
 6: clark bar; idaho spud; goo goo cluster; abba-zaba; big hunk; cherry mash; chick-o-stick; valomilk; chunky; sky bar; bit-o-honey; wunderbar; flake; crunchie; boost; star bar; marathon
 
-# Name an animal found in Africa
+# Name an animal found in Africa @animals
 1: lion; elephant; giraffe; zebra
 2: hippo|hippopotamus; rhino|rhinoceros; cheetah; gorilla; leopard
 3: hyena; crocodile; chimpanzee; ostrich; meerkat; warthog; wildebeest|gnu
@@ -110,7 +110,7 @@
 5: okapi; aardvark; bonobo; impala; kudu; springbok; mandrill; serval; vulture; secretary bird
 6: aye-aye; fossa; pangolin; dik-dik; klipspringer; gerenuk; caracal; shoebill; honey badger|ratel; bongo; sitatunga; dassie|rock hyrax; bushbaby|galago; okapi; gelada; hartebeest; bat-eared fox; aardwolf; nyala
 
-# Name a breed of dog
+# Name a breed of dog @animals
 1: labrador|lab|labrador retriever; golden retriever; german shepherd; poodle; bulldog
 2: beagle; chihuahua; pug; husky|siberian husky; rottweiler; dachshund; boxer
 3: corgi; shih tzu; yorkie|yorkshire terrier; great dane; border collie; pit bull; doberman; dalmatian
@@ -118,7 +118,7 @@
 5: shiba inu; akita; newfoundland; vizsla; weimaraner; whippet; bichon frise; cavalier king charles spaniel; havanese; samoyed; mastiff; bloodhound
 6: xoloitzcuintli|xolo; komondor; puli; basenji; lagotto romagnolo; otterhound; bergamasco; azawakh; catahoula; mudi; leonberger; borzoi; saluki; kooikerhondje; schipperke; affenpinscher; dandie dinmont; norwegian lundehund; tibetan mastiff; plott hound; chinook
 
-# Name a breed of cat
+# Name a breed of cat @animals
 1: siamese; persian; maine coon; tabby
 2: sphynx; bengal; ragdoll; calico
 3: british shorthair; russian blue; scottish fold; abyssinian; himalayan
@@ -126,7 +126,7 @@
 5: devon rex; cornish rex; manx; turkish angora; siberian; tonkinese; bombay; ragamuffin
 6: chartreux; korat; ocicat; egyptian mau; somali; lykoi; laperm; selkirk rex; singapura; havana brown; turkish van; balinese; snowshoe; peterbald; toyger; khao manee; nebelung; pixie-bob; sokoke
 
-# Name a bird
+# Name a bird @animals
 1: eagle; robin; pigeon; crow; parrot; owl
 2: sparrow; blue jay; cardinal; hawk; penguin; flamingo; duck; seagull|gull
 3: hummingbird; ostrich; peacock; swan; pelican; woodpecker; goose; chicken; turkey; dove; falcon
@@ -134,7 +134,7 @@
 5: albatross; puffin; kiwi; cockatoo; egret; ibis; condor; oriole; nightingale; starling; wren; macaw; osprey
 6: hoatzin; shoebill; kakapo; quetzal; cassowary; hoopoe; lyrebird; frigatebird; bowerbird; kea; potoo; secretary bird; oilbird; bee-eater; tanager; grebe; loon; dipper; nuthatch; sandpiper; gannet; booby
 
-# Name an animal that lives in the ocean
+# Name an animal that lives in the ocean @animals
 1: shark; whale; dolphin; fish; octopus
 2: jellyfish; sea turtle|turtle; crab; starfish|sea star; seal; squid; lobster
 3: stingray|ray; clownfish; seahorse; orca|killer whale; sea lion; eel; walrus; shrimp
@@ -142,7 +142,7 @@
 5: anglerfish; beluga; hammerhead; marlin; moray eel; nautilus; sea cucumber; krill; cuttlefish; dugong; grouper; sunfish|mola
 6: blobfish; vampire squid; oarfish; sea pig; frilled shark; goblin shark; leafy sea dragon|sea dragon; nudibranch; sea butterfly|pteropod; siphonophore; gulper eel; coelacanth; mantis shrimp; lamprey; hagfish; isopod|giant isopod; dumbo octopus; barreleye; sea spider; tardigrade
 
-# Name an insect
+# Name an insect @animals
 1: ant; bee; butterfly; fly; mosquito
 2: ladybug|ladybird; beetle; grasshopper; cricket; cockroach|roach; dragonfly; moth
 3: wasp; firefly|lightning bug; termite; flea; caterpillar; hornet; praying mantis|mantis
@@ -150,7 +150,7 @@
 5: silverfish; weevil; katydid; damselfly; mayfly; dung beetle; june bug; stink bug; horsefly; yellowjacket
 6: caddisfly; lacewing; scorpionfly; antlion; mole cricket; thrips; leafhopper; treehopper; botfly; stonefly; dobsonfly; hercules beetle; bombardier beetle; atlas moth; luna moth; jewel beetle; froghopper; snakefly; webspinner; zorapteran
 
-# Name a reptile
+# Name a reptile @animals
 1: snake; lizard; turtle; alligator; crocodile
 2: iguana; chameleon; gecko; tortoise; python; rattlesnake; cobra
 3: komodo dragon; boa|boa constrictor; anaconda; bearded dragon; gila monster; viper; garter snake
@@ -158,7 +158,7 @@
 5: tuatara; horned lizard|horny toad; basilisk; frilled lizard; box turtle; snapping turtle; anole; leatherback; coral snake; adder
 6: thorny devil; blind snake; amphisbaena|worm lizard; matamata; mata mata; boomslang; taipan; flying snake; tegu; chuckwalla; uromastyx; glass lizard; slow worm; gecko; caecilian; mugger; tuatara; gopher tortoise; galapagos tortoise
 
-# Name a baby animal name
+# Name a baby animal name @animals
 1: puppy; kitten; calf; foal
 2: cub; chick; duckling; lamb; piglet; joey
 3: tadpole; fawn; kid; colt; filly; owlet; gosling; bunny|kit
@@ -166,7 +166,7 @@
 5: cria; squab; elver; fry; fingerling; poult; nymph; maggot
 6: spat; spiderling; eyas; squeaker; cheeper; parr; smolt; alevin; puggle; chit; shoat; hoglet; nestling; fledgling; codling; keet; froglet; infant
 
-# Name a dinosaur or prehistoric reptile
+# Name a dinosaur or prehistoric reptile @animals
 1: t-rex|tyrannosaurus|tyrannosaurus rex; triceratops; velociraptor|raptor; stegosaurus
 2: brontosaurus; pterodactyl; brachiosaurus; diplodocus; spinosaurus
 3: ankylosaurus; allosaurus; parasaurolophus; pteranodon; iguanodon; apatosaurus
@@ -174,7 +174,7 @@
 5: therizinosaurus; deinonychus; oviraptor; protoceratops; gallimimus; baryonyx; argentinosaurus; quetzalcoatlus; maiasaura; troodon
 6: microraptor; amargasaurus; dreadnoughtus; nigersaurus; kosmoceratops; styracosaurus; edmontosaurus; coelophysis; herrerasaurus; eoraptor; mamenchisaurus; yutyrannus; masiakasaurus; sinosauropteryx; ichthyosaur; dimetrodon; kentrosaurus; utahraptor; carcharodontosaurus; ouranosaurus
 
-# Name an animal with stripes
+# Name an animal with stripes @animals
 1: zebra; tiger; skunk; bee
 2: raccoon; chipmunk; bumblebee; clownfish; wasp
 3: okapi; striped hyena|hyena; badger; lemur|ring-tailed lemur; tabby cat; zebra fish; coral snake
@@ -182,7 +182,7 @@
 5: banded mongoose; zebra duiker; tiger shark; tiger moth; striped skunk; kingsnake; potato beetle; angelfish; sea krait
 6: aardwolf; quagga; zebra spider; tiger salamander; banded krait; zebra finch; striped possum; tenrec; tiger barb; ribbon seal; okapi; zebra mussel; moorish idol; harlequin shrimp; nyala; striped marlin
 
-# Name a mammal that can fly or glide
+# Name a mammal that can fly or glide @animals
 1: bat; flying squirrel
 2: fruit bat; vampire bat; sugar glider
 3: flying fox; colugo|flying lemur
@@ -190,7 +190,7 @@
 5: scaly-tailed squirrel; anomalure; horseshoe bat; free-tailed bat
 6: bumblebee bat; ghost bat; pipistrelle; hoary bat; mahogany glider; squirrel glider; yellow-bellied glider; leaf-nosed bat; noctule; vesper bat
 
-# Name a farm animal
+# Name a farm animal @animals
 1: cow; pig; chicken; horse; sheep
 2: goat; duck; turkey; donkey; rooster
 3: goose; llama; alpaca; mule; rabbit; bull; ox

@@ -1,0 +1,383 @@
+# Peanut butter and ___ @food
+1: jelly; jam; bananas|banana; chocolate
+2: honey; bread; crackers; celery; apples|apple
+3: marshmallow|fluff|marshmallow fluff; pretzels|pretzel; nutella; bacon; pickles|pickle
+4: oatmeal; toast; raisins; ice cream; cookies; mayonnaise|mayo
+5: sriracha; cheese; potato chips|chips; sardines; onion; pancakes; graham crackers
+6: lettuce; cucumber; kimchi; chutney; tomato; hot sauce; sauerkraut; cream cheese; lime pickle; sambal; miso; tahini; carrots; radish
+
+# Salt and ___ @words
+1: pepper; vinegar
+2: water; sugar; light
+3: lime; spice; earth
+4: vinegar chips; ice; sea; caramel
+5: lemon; garlic; sand; flour; salt and pepper shrimp
+6: battery; brine; salt and smoke; rock; minerals; smoke; mortar; sanctuary; ash; cumin; marsh; clay; savor; tide
+
+# Name something that comes in pairs @everyday
+1: shoes; socks; eyes; ears; gloves
+2: earrings; hands; feet; twins; chopsticks; dice; lungs
+3: pants; scissors; glasses; mittens; boots; kidneys; skis; drumsticks
+4: salt and pepper shakers; headphones; oars; wings; cymbals; speakers; dumbbells; nostrils
+5: castanets; crutches; contact lenses; maracas; knitting needles; bookends; cufflinks; tweezers
+6: binoculars; snowshoes; ovaries; hemispheres; tonsils; adrenal glands; galoshes; paddles; stilts; dueling pistols; horseshoe crabs; homologous chromosomes; parentheses; quotation marks; antennae; testes
+
+# Name a fruit that starts with P @food
+1: peach; pear; pineapple; plum
+2: papaya; pomegranate; persimmon; passion fruit|passionfruit
+3: plantain; prune; pumpkin; pomelo
+4: pawpaw; pitaya; physalis; pluot
+5: prickly pear; pepino; pequi; pulasan
+6: pitanga; peanut butter fruit; ponkan; pommerac; pear apple; pandanus; pili; persian lime; peento; pineberry; pulque; purple mangosteen
+
+# Name a word that rhymes with moon @words
+1: spoon; soon; noon; tune; june
+2: balloon; raccoon; cartoon; baboon; dune; loon
+3: monsoon; lagoon; cocoon; macaroon; swoon; prune; boon
+4: platoon; harpoon; typhoon; maroon; buffoon; saloon; croon; spittoon
+5: honeymoon; afternoon; bassoon; pontoon; lampoon; festoon; dragoon; doubloon
+6: rigadoon; rune; tribune; commune; immune; opportune; jejune; strewn; hewn; picayune; poltroon; quadroon; simoon; sardoon; tycoon; cocoon; triune
+
+# Name a word that ends in -ology @words
+1: biology; psychology; technology; geology
+2: zoology; sociology; theology; astrology; archaeology|archeology
+3: anthropology; ecology; mythology; meteorology; cardiology; neurology; dermatology
+4: criminology; radiology; oncology; pathology; entomology; ornithology; paleontology; mineralogy
+5: etymology; ichthyology; herpetology; seismology; cosmology; numerology; virology; immunology; toxicology
+6: oology; speleology; dendrology; myrmecology; vexillology; campanology; oenology; deltiology; cryptozoology; eschatology; phrenology; limnology; mycology; graphology; cetology; nephrology; selenology; malacology; tegestology; glaciology
+
+# Name a palindrome @words
+1: racecar; mom; dad; level; kayak
+2: noon; radar; wow; madam; civic; eye; pop
+3: refer; rotor; stats; tenet; nun; did; peep; sis
+4: redder; deified; reviver; solos; sagas; repaper; pup; gag; toot
+5: rotator; malayalam; minim; madam im adam; never odd or even; a man a plan a canal panama; taco cat
+6: tattarrattat; detartrated; aibohphobia; racecar; was it a car or a cat i saw; step on no pets; rats live on no evil star; able was i ere i saw elba; murdrum; seles; ecce; tut tut
+
+# Name a word with no letter E @words
+1: cat; dog; car; book; sun; hat; fish
+2: apple; banana; tiger; pizza; water; music
+3: computer; window; rainbow; giraffe; chocolate; avocado; umbrella
+4: mountain; elephant; bicycle; strawberry; dragon; holiday; carnival
+5: lipogram; gadsby; hydrangea; xylophone; harmonica; vanilla; avalanche; flamingo
+6: rhythm; syzygy; crwth; nymph; strength; sphinx; zugzwang; quixotic; diphthong; cwm; fjord; kayak; gypsy; lynx; abracadabra; onomatopoia; marshmallow; quandary
+
+# Name a word that starts with Q @words
+1: queen; quiet; quick; quiz; question
+2: quilt; quarter; quack; quit; quote; quest
+3: quail; quarrel; quality; quantity; quartz; quiche; quirky
+4: quarry; quench; quaint; quiver; quinoa; quarantine; quasar; quibble
+5: quagmire; quandary; quixotic; quorum; quintessential; quintuplet; quill; quokka
+6: qwerty; quetzal; quidnunc; quincunx; quodlibet; quotidian; querulous; quisling; quahog; quango; quatrain; quaff; quiescent; quinine; quoin; quire; quoit; quokka
+
+# Name an onomatopoeia @words
+1: boom; bang; buzz; meow; woof
+2: pop; splash; crash; moo; oink; ding dong; tick tock
+3: sizzle; whoosh; boing; zap; hiss; achoo; knock knock
+4: clang; thud; crunch; splat; whir; vroom; beep; honk
+5: kerplunk; ka-ching; thwack; zing; plop; ribbit; cock-a-doodle-doo; clatter
+6: susurrus; tintinnabulation; plink; bloop; glug; sproing; skronk; whomp; frou-frou; brouhaha; thrum; crepitation; brrr; tsk; hubbub; fizz; gargle; ululation
+
+# Name a word that means happy @words
+1: glad; joyful; cheerful; content
+2: delighted; ecstatic; elated; thrilled; merry
+3: jolly; upbeat; pleased; blissful; overjoyed; chipper
+4: jubilant; euphoric; gleeful; sunny; buoyant; carefree
+5: exuberant; jovial; blithe; rapturous; tickled pink; on cloud nine; chuffed
+6: gruntled; gay; felicitous; beatific; elysian; sanguine; exultant; mirthful; gladsome; insouciant; perky; sprightly; rhapsodic; halcyon; contented
+
+# Name a two-word phrase that starts with Hot @words
+1: hot dog; hot chocolate; hot sauce; hot tub
+2: hot air; hot potato; hot spot; hot rod; hot water
+3: hot cross bun; hot wings; hot pink; hot shot; hot seat; hot topic
+4: hot flash; hot pot; hot plate; hot spring; hot head|hothead; hot cake|hotcakes
+5: hot toddy; hot button; hot streak; hot mess; hot take; hot wire; hot bed|hotbed
+6: hot pocket; hot wheels; hot lips; hot desk; hot sauce; hot stuff; hot pursuit; hot brown; hot zone; hot coals; hot yoga; hot comb; hot glue; hot list; hot key|hotkey; hot line|hotline; hot box
+
+# Name something you'd find in a junk drawer @everyday
+1: batteries; rubber bands; tape; pens; scissors
+2: keys; takeout menus|menus; paper clips; twist ties; screwdriver; matches; flashlight
+3: birthday candles; coupons; old phone charger|chargers; sticky notes; safety pins; lighter; tape measure
+4: soy sauce packets; thumbtacks; super glue; zip ties; string; allen wrench; chopsticks; receipts
+5: warranty cards; picture hanging hooks; shoelaces; spare buttons; nail clippers; pencil stub; magnet; dice
+6: mystery key; furniture pads; sewing kit; birthday card; foreign coins; casino chip; spork; ikea tool; corks; bread tags; washer; wishbone; tiny screwdriver; packet of seeds; marbles; harmonica; expired gift card
+
+# Name something you'd find at a wedding @everyday
+1: cake; bride; groom; rings; flowers
+2: dress; veil; bouquet; dj|band; champagne; tuxedo
+3: bridesmaids; groomsmen; first dance; toast; garter; officiant; vows
+4: photographer; centerpieces; flower girl; ring bearer; guest book; aisle; seating chart
+5: chuppah; arch; sparklers; open bar; favors; photo booth; something blue; rice
+6: hora; ketubah; broom; money dance; unity candle; tossed bouquet; cocktail hour; mariachi; ceilidh; baraat; henna; jumping the broom; sake ceremony; doves; chair lift; mezuzah; ring warming; cigar bar
+
+# Name something that's cold @everyday
+1: ice; snow; ice cream; freezer; refrigerator
+2: winter; popsicle; antarctica; iceberg; snowman; north pole
+3: glacier; ice cube; frost; hail; slushie; igloo; icicle
+4: dry ice; frozen yogurt; sorbet; liquid nitrogen; gazpacho; ice rink; cold brew
+5: absolute zero; permafrost; pluto; cryogenics; the tundra; ice pack; vichyssoise
+6: boomerang nebula; outer space; cosmic background|cosmic microwave background; vostok station; dead of night; a cold shoulder; cold fusion; cold case; chilled monkey brains; cold war; frostbite; sleet; brain freeze; yakutsk; oymyakon; cucumber
+
+# Name a famous musician or band @screen
+1: the beatles|beatles; elvis|elvis presley; michael jackson; taylor swift; madonna
+2: queen; the rolling stones|rolling stones; beyonce; frank sinatra; prince; bruce springsteen|springsteen
+3: led zeppelin; aretha franklin; stevie wonder; bob dylan; elton john; whitney houston; u2
+4: pink floyd; the eagles|eagles; fleetwood mac; abba; nirvana; david bowie; johnny cash; dolly parton
+5: joni mitchell; nina simone; the kinks|kinks; talking heads; radiohead; steely dan; billie holiday; earth wind and fire
+6: captain beefheart; nick drake; cocteau twins; big star; the zombies|zombies; sun ra; the velvet underground|velvet underground; can; kraftwerk; sister rosetta tharpe; robert johnson; townes van zandt; os mutantes; fela kuti; the replacements|replacements; wilco; sufjan stevens
+
+# Name a famous movie director @screen
+1: steven spielberg|spielberg; alfred hitchcock|hitchcock; martin scorsese|scorsese; quentin tarantino|tarantino
+2: james cameron; francis ford coppola|coppola; stanley kubrick|kubrick; george lucas; christopher nolan|nolan
+3: ridley scott; tim burton; woody allen; clint eastwood; ron howard; peter jackson; spike lee
+4: wes anderson; david lynch; orson welles; akira kurosawa|kurosawa; billy wilder; sofia coppola; greta gerwig; guillermo del toro|del toro
+5: ingmar bergman|bergman; federico fellini|fellini; hayao miyazaki|miyazaki; frank capra; john ford; jordan peele; kathryn bigelow; the coen brothers|coen brothers|coens
+6: andrei tarkovsky|tarkovsky; yasujiro ozu|ozu; agnes varda|varda; jean-luc godard|godard; francois truffaut|truffaut; satyajit ray; wong kar-wai; chantal akerman; luis bunuel|bunuel; werner herzog|herzog; abbas kiarostami; bong joon-ho; preston sturges; ernst lubitsch|lubitsch; douglas sirk; robert altman; elaine may; ida lupino
+
+# Name a movie that won Best Picture @screen
+1: titanic; the godfather|godfather; forrest gump; gone with the wind
+2: casablanca; schindler's list; gladiator; the sound of music|sound of music; rocky
+3: braveheart; the silence of the lambs|silence of the lambs; return of the king|the lord of the rings; ben-hur|ben hur; chicago; parasite
+4: one flew over the cuckoo's nest; annie hall; the departed; slumdog millionaire; argo; oppenheimer; everything everywhere all at once
+5: west side story; my fair lady; lawrence of arabia; amadeus; dances with wolves; unforgiven; american beauty; the king's speech
+6: wings; sunrise; it happened one night; how green was my valley; mrs. miniver; marty; the apartment; tom jones; midnight cowboy; the french connection; the sting; ordinary people; terms of endearment; the last emperor; driving miss daisy; the english patient; crash; the artist; spotlight; moonlight; nomadland; coda; anora; the hurt locker
+
+# Name a TV show set in a hospital @screen
+1: grey's anatomy; er; scrubs; house
+2: m*a*s*h|mash; chicago med; the good doctor|good doctor; general hospital
+3: st. elsewhere; private practice; nip/tuck; new amsterdam; the resident
+4: chicago hope; doogie howser; code black; the knick; call the midwife
+5: ben casey; dr. kildare; trapper john; the mindy project; the pitt; holby city; casualty
+6: scrubs; medical center; marcus welby; emergency!; city of angels; hawthorne; three rivers; hopkins; kingdom hospital; green wing; getting on; the night shift; saving hope; the bay; monday mornings; diagnosis murder
+
+# Name a Broadway or movie song @screen
+1: let it go; somewhere over the rainbow|over the rainbow; memory; tomorrow; my heart will go on
+2: defying gravity; the sound of music; do-re-mi|do re mi; a whole new world; circle of life; hakuna matata
+3: singin' in the rain|singing in the rain; i dreamed a dream; send in the clowns; the music of the night; summertime; all that jazz
+4: maria; seasons of love; my favorite things; supercalifragilisticexpialidocious; on my own; climb every mountain
+5: wait for it; the wizard and i; ol' man river; some enchanted evening; if i were a rich man; sunrise sunset; edelweiss
+6: being alive; losing my mind; not while i'm around; send in the clowns; the rain in spain; i could have danced all night; bring him home; one day more; the impossible dream; cabaret; mein herr; razzle dazzle; my shot; satisfied; you'll be back; dancing through life; wheels of a dream; finishing the hat
+
+# Name a famous painting of a woman @arts
+1: mona lisa; girl with a pearl earring; whistler's mother
+2: the birth of venus|birth of venus; american gothic; the kiss
+3: madame x; christina's world; the scream; olympia; las meninas
+4: portrait of adele bloch-bauer|woman in gold; the arnolfini portrait; venus of urbino; lady with an ermine; the milkmaid
+5: the girl with a red hat; ophelia; the lady of shalott; madame recamier; marilyn diptych; les demoiselles d'avignon
+6: portrait of madame matisse; the swing; la grande odalisque; woman with a parasol; the blue dancers; dora maar au chat; frida's self-portrait with thorn necklace; weeping woman; liberty leading the people; judith slaying holofernes; the morning walk; mrs. siddons; the dream; jeanne hebuterne
+
+# Name a Roman emperor @history
+1: julius caesar|caesar; nero; augustus
+2: caligula; marcus aurelius; constantine; commodus
+3: hadrian; claudius; tiberius; trajan; vespasian
+4: titus; domitian; diocletian; caracalla; septimius severus
+5: elagabalus; galba; otho; vitellius; nerva; antoninus pius
+6: aurelian; valerian; gallienus; probus; maximian; theodosius; justinian; julian; valens; gratian; romulus augustulus; pertinax; macrinus; geta; maximinus thrax; philip the arab; decius; carus; jovian; honorius
+
+# Name a queen (real or fictional) @history
+1: queen elizabeth|elizabeth ii; cleopatra; queen victoria|victoria; marie antoinette
+2: elizabeth i; the queen of hearts; elsa; queen latifah; mary queen of scots
+3: catherine the great; nefertiti; isabella; anne boleyn; the evil queen; queen of sheba
+4: esther; boudicca; eleanor of aquitaine; cersei; the snow queen; queen bee
+5: hatshepsut; liliuokalani; zenobia; amanirenas; tamar; queen mab; titania; jadis
+6: nzinga; wu zetian; seondeok; theodora; empress matilda; christina of sweden; maria theresa; hippolyta; dido; gorgo; ranavalona; tomyris; olga of kiev; razia sultana; lakshmibai; jindo; amina of zazzau
+
+# Name something invented before 1900 @history
+1: light bulb; telephone; printing press; wheel; steam engine
+2: camera; telegraph; car|automobile; bicycle; typewriter
+3: sewing machine; dynamite; phonograph; cotton gin; vaccine; elevator
+4: stethoscope; matches; pencil; eyeglasses; thermometer; morse code
+5: safety pin; stapler; refrigerator; dishwasher; zipper; escalator; jeans
+6: braille; mechanical calculator; difference engine; slide rule; daguerreotype; kaleidoscope; stethoscope; aspirin; anesthesia; dishwasher; tin can; jukebox; ferris wheel; roller coaster; coca-cola; paper bag machine; traffic light; vending machine
+
+# Name a famous woman in history @history
+1: cleopatra; joan of arc; rosa parks; marie curie; amelia earhart
+2: harriet tubman; florence nightingale; eleanor roosevelt; susan b. anthony; helen keller; queen elizabeth
+3: anne frank; frida kahlo; mother teresa; sacagawea; jane austen; ada lovelace; princess diana
+4: margaret thatcher; indira gandhi; golda meir; clara barton; amelia bloomer; catherine the great
+5: sojourner truth; hypatia; boudicca; elizabeth cady stanton; mary wollstonecraft; ida b. wells; rachel carson
+6: hildegard of bingen; murasaki shikibu; wangari maathai; fannie lou hamer; nellie bly; grace hopper; katherine johnson; dorothy hodgkin; mary seacole; noor inayat khan; nzinga; emmeline pankhurst; jane addams; bessie coleman; mary anning; hedy lamarr; sappho; lise meitner
+
+# Name a famous painter's color (a pigment or paint color) @arts
+1: red; blue; yellow; white; black
+2: ultramarine; crimson; cobalt blue; burnt sienna; titanium white
+3: cadmium red; cadmium yellow; yellow ochre; raw umber; vermilion; prussian blue
+4: alizarin crimson; viridian; cerulean blue; payne's grey; burnt umber; sap green
+5: lamp black; ivory black; naples yellow; indian yellow; lead white; phthalo blue; quinacridone
+6: mummy brown; tyrian purple; scheele's green; emerald green; lapis lazuli; smalt; orpiment; realgar; verdigris; gamboge; carmine; madder lake; dragon's blood; indigo; bone black; vantablack; yinmn blue; han purple; egyptian blue
+
+# Name a sport you can do in winter @games
+1: skiing; snowboarding; ice skating; hockey
+2: sledding; curling; figure skating; bobsled
+3: snowshoeing; luge; speed skating; cross-country skiing; biathlon
+4: ski jumping; skeleton; ice fishing; snowmobiling; ice climbing
+5: dog sledding; snow kiting; broomball; bandy; ski mountaineering; nordic combined
+6: skijoring; snowkiting; ice yachting|iceboating; snow polo; snow golf; kicksled; ice speedway; snow volleyball; fat biking; ice swimming; snow rugby; shinny; ringette; telemark skiing; splitboarding
+
+# Name a word you can make from the letters in PLANET @words
+1: plan; plane; plant; pet; net; ten; tan
+2: pan; pen; ant; lane; late; tape; peat
+3: lent; pant; pale; neat; leap; plea; pale
+4: plate; petal; panel; leant; pleat; lean
+5: lapel; penal; plat; tael; nape; pate
+6: alp; eta; tel; ate; eat; tea; nap; pea; tap; apt; lap; pal; nae; nep; tap; lept; enta; plena
+
+# Name something you'd find at a baseball game @games
+1: hot dog; peanuts; bat; ball; glove; popcorn
+2: pitcher; umpire; mascot; scoreboard; dugout; catcher; cracker jack
+3: home plate; bases; seventh inning stretch; foul ball; beer; organ; jumbotron
+4: rosin bag; batting helmet; bullpen; wave; kiss cam; foam finger; nachos; sunflower seeds
+5: rally cap; on-deck circle; pine tar; chalk lines; garlic fries; scorecard; seat cushion
+6: rain delay; tarp; grounds crew; infield fly; batting donut; eye black; pitch clock; radar gun; cotton candy vendor; bobblehead night; ballhawk; bleacher bum; ivy; manual scoreboard; take me out to the ball game
+
+# Name a chess term @games
+1: checkmate; king; queen; check; pawn
+2: rook; bishop; knight; castle|castling; stalemate
+3: en passant; gambit; opening; endgame; promotion; fork
+4: pin; skewer; sicilian; queen's gambit; grandmaster; zugzwang
+5: fianchetto; discovered check; j'adoube; ruy lopez; zwischenzug; blunder; tempo
+6: smothered mate; fool's mate; scholar's mate; lucena position; philidor position; poisoned pawn; isolani; outpost; opposition; prophylaxis; desperado; windmill; triangulation; caro-kann; nimzo-indian; berlin wall; hedgehog; perpetual check
+
+# Name a game played at a party @games
+1: charades; twister; musical chairs; truth or dare; pictionary
+2: spin the bottle; pin the tail on the donkey; telephone; hide and seek; beer pong
+3: cards against humanity; apples to apples; heads up; never have i ever; two truths and a lie; mafia
+4: werewolf; sardines; scavenger hunt; limbo; flip cup; kings cup; would you rather
+5: murder mystery; codenames; celebrity; the hat game; wink murder; balderdash; trivia
+6: fishbowl; wink murder; sardines; bunco; mahjong; assassin; empire; botticelli; hot potato; telestrations; hearts; ghost; contact; salad bowl; the resistance; secret hitler; one night ultimate werewolf; just one
+
+# Name a Chicago neighborhood @chicago
+1: lincoln park; wicker park; the loop|loop; river north; lakeview
+2: gold coast; wrigleyville; old town; bucktown; hyde park; streeterville
+3: pilsen; logan square; andersonville; chinatown; west loop; south loop; bronzeville
+4: ukrainian village; boystown|northalsted; rogers park; uptown; edgewater; bridgeport; little italy
+5: ravenswood; lincoln square; roscoe village; humboldt park; avondale; west town; printer's row
+6: beverly; mount greenwood; hegewisch; pullman; edison park; norwood park; jefferson park; portage park; albany park; north center; irving park; sauganash; back of the yards; canaryville; mckinley park; austin; garfield park; chatham; kenwood; south shore; ukrainian village; jackson park highlands
+
+# Name a Chicago landmark or attraction @chicago
+1: the bean|cloud gate; navy pier; willis tower|sears tower; wrigley field; millennium park
+2: art institute; field museum; shedd aquarium; lake michigan; magnificent mile; buckingham fountain
+3: museum of science and industry; lincoln park zoo; john hancock center|875 north michigan; soldier field; the riverwalk; adler planetarium
+4: tribune tower; chicago theatre; wrigley building; water tower; marina city; united center; union station
+5: crown fountain; the rookery; robie house; garfield park conservatory; maggie daley park; the 606; picasso sculpture
+6: aqua tower; monadnock building; reliance building; pullman historic district; jay pritzker pavilion; lurie garden; promontory point; baha'i temple; montrose harbor; the green mill; second city; the berghoff; graceland cemetery; flamingo sculpture; calumet harbor; the cultural center; tiffany dome; 360 chicago
+
+# Name a Chicago food @chicago
+1: deep dish pizza|deep dish; chicago-style hot dog|hot dog; italian beef
+2: garrett popcorn|garrett's; giardiniera; tavern-style pizza|thin crust; polish sausage|maxwell street polish
+3: jibarito; rainbow cone; italian ice; chicago mix; jim shoe
+4: gyros; pierogi; mother-in-law; flaming saganaki; tamales; paczki
+5: italian sub; tamale boat; atomic cake; malort; frango mints; vienna beef; portillo's chocolate cake
+6: green river soda; turtle cake; hot doug's encased meats; shrimp de jonghe; chicken vesuvio; the big baby; mild sauce|harold's chicken; puffy tacos; breaded steak sandwich; pizza puff; sweet steak; tamale-in-a-bun; jays potato chips; eli's cheesecake; twinkie
+
+# Name a famous Chicagoan (real or fictional) @chicago
+1: michael jordan; oprah winfrey|oprah; barack obama|obama; al capone
+2: michelle obama; walt disney; ernest hemingway; ferris bueller
+3: hillary clinton; harrison ford; bill murray; kanye west; mr. t; the blues brothers
+4: frank lloyd wright; jane addams; mayor daley|richard j. daley; ida b. wells; harold washington; ernie banks
+5: raymond chandler; carl sandburg; gwendolyn brooks; studs terkel; muddy waters; benny goodman; bob newhart
+6: daniel burnham; louis sullivan; mies van der rohe; saul bellow; shel silverstein; lorraine hansberry; ray bradbury; jean baptiste point du sable; robert taylor; mahalia jackson; quincy jones; sam cooke; chance the rapper; nat king cole; ronald reagan; edgar rice burroughs; enrico fermi; ludwig mies; bernie mac
+
+# Name a Chicago sports team or legend @chicago
+1: bulls; cubs; bears; white sox; blackhawks
+2: michael jordan; walter payton; ernie banks; scottie pippen; ditka|mike ditka
+3: fire; sky; dick butkus; stan mikita; bobby hull; ryne sandberg
+4: dennis rodman; derrick rose; frank thomas; ron santo; gale sayers; patrick kane; jonathan toews
+5: harry caray; jerry sloan; ozzie guillen; mark buehrle; mike singletary; brian urlacher; steve bartman
+6: red grange; sid luckman; george halas; luke appling; shoeless joe jackson; minnie minoso; bobby thigpen; tony esposito; glenn hall; pierre pilote; cap anson; tinker to evers to chance; fergie jenkins; andre dawson; candace parker; artis gilmore; norm van lier
+
+# Name something that's purple @everyday
+1: grapes; eggplant; plum; barney; lavender
+2: violet; amethyst; lilac; purple heart; prince
+3: grape jelly; beets; cabbage|red cabbage; blackberries; plums; wisteria
+4: ube; purple rain; the minnesota vikings|vikings; lakers jersey; grimace; taro bubble tea
+5: tyrian purple; royal robes; purple sweet potato; lupin; acai; jacaranda; heather
+6: purple martin; purple finch; vexillum; sea urchin; violet sea snail; mauveine; byzantine robes; bishop's vestments; lilac-breasted roller; purple loosestrife; purple dead-nettle; kohlrabi; purple carrot; mangosteen; ube halaya; amethyst geode
+
+# Name something that's red and edible @food
+1: apple; strawberry; tomato; cherry; raspberry
+2: watermelon; red pepper; ketchup; beet; cranberry; red velvet cake
+3: pomegranate; radish; chili pepper; salsa; lobster; jello; salmon
+4: red onion; kidney beans; red grapes; paprika; cayenne; tuna; licorice
+5: lingonberry; red currant; goji berry; dragon fruit; blood orange; sumac; rhubarb
+6: red lentils; adzuki beans; sriracha; harissa; gochujang; nduja; chorizo; red snapper; red mullet; cochineal; hibiscus; prickly pear; maraschino cherry; red bean paste; tomato aspic; borscht; red quinoa
+
+# Name something that has a shell @animals
+1: turtle; egg; snail; crab; nut
+2: lobster; clam; oyster; tortoise; shrimp; armadillo
+3: peanut; mussel; scallop; taco; coconut; hermit crab
+4: beetle; conch; sea urchin; barnacle; pistachio
+5: nautilus; cowrie; abalone; whelk; limpet; chiton; pecan
+6: ammonite; brachiopod; trilobite; horseshoe crab; glyptodont; pangolin; geoduck; razor clam; cockle; argonaut; periwinkle; turban snail; tusk shell; walnut; artillery shell; seed pod; acorn barnacle
+
+# Name a famous cat (real or fictional) @animals
+1: garfield; the cat in the hat|cat in the hat; tom; hello kitty; puss in boots
+2: sylvester; felix; grumpy cat; the cheshire cat|cheshire cat; simba
+3: salem; tigger; scratchy; snowball; puss; meowth; heathcliff
+4: crookshanks; mrs. norris; duchess; figaro; jonesy; mr. bigglesworth; azrael
+5: macavity; mr. mistoffelees; pete; top cat; snagglepuss; stimpy; snowbell
+6: larry; socks; unsinkable sam; mrs. chippy; choupette; orangey; nora; f. d. c. willard; maru; lil bub; keyboard cat; bob the street cat; hodge; jellicle cats; greebo; church; sassy; aristocats' thomas o'malley|thomas o'malley
+
+# Name a famous fictional wizard or witch @screen
+1: harry potter; gandalf; merlin; dumbledore; hermione
+2: the wicked witch of the west|wicked witch; glinda; sabrina; voldemort; ron weasley
+3: elphaba; snape; saruman; mickey mouse (sorcerer's apprentice)|sorcerer's apprentice; doctor strange; samantha
+4: hagrid; maleficent; the white witch; rincewind; howl; willow; raven
+5: prospero; morgan le fay; circe; baba yaga; jafar; ursula; ged|sparrowhawk; mister mxyzptlk
+6: tim the enchanter; zatanna; elminster; raistlin; allanon; belgarath; harry dresden; jonathan strange; mr norrell; granny weatherwax; nanny ogg; schmendrick; mim; gargamel; witch hazel; kiki
+
+# Name a fairy tale @arts
+1: cinderella; snow white; little red riding hood; sleeping beauty; goldilocks
+2: hansel and gretel; jack and the beanstalk; rapunzel; the three little pigs; beauty and the beast
+3: the little mermaid; rumpelstiltskin; the frog prince; the ugly duckling; pinocchio; puss in boots
+4: the princess and the pea; the emperor's new clothes; thumbelina; the gingerbread man; the elves and the shoemaker
+5: the snow queen; the twelve dancing princesses; the steadfast tin soldier; bluebeard; the pied piper; the musicians of bremen
+6: the juniper tree; east of the sun and west of the moon; vasilisa the beautiful; the six swans; the goose girl; tom thumb; the red shoes; the nightingale; the little match girl; king thrushbeard; snow-white and rose-red; donkeyskin; the fisherman and his wife; the robber bridegroom; the white cat; momotaro; urashima taro; the firebird
+
+# Name a famous painting museum @arts
+1: the louvre|louvre; the met|metropolitan museum of art; moma|museum of modern art; the art institute of chicago|art institute
+2: the uffizi|uffizi; the prado|prado; the guggenheim|guggenheim; the national gallery; tate modern
+3: the rijksmuseum|rijksmuseum; musee d'orsay|orsay; the getty|getty; the hermitage|hermitage; van gogh museum
+4: the vatican museums|vatican museums; the whitney; the smithsonian; the frick; lacma; tate britain
+5: the norton simon; the isabella stewart gardner museum|gardner museum; the barnes; the kunsthistorisches|kunsthistorisches museum; the pompidou|centre pompidou; the orangerie
+6: the mauritshuis|mauritshuis; the alte pinakothek; the courtauld; the borghese|galleria borghese; the accademia; the belvedere; museo reina sofia|reina sofia; louisiana museum; mona hobart; the broad; crystal bridges; the menil; the kimbell; the nelson-atkins; dia beacon; the hirshhorn; the de young; naoshima
+
+# Name an animal that hibernates @animals
+1: bear; groundhog; bat; squirrel
+2: chipmunk; hedgehog; frog; turtle; snake
+3: skunk; raccoon; ladybug; dormouse; marmot; bee
+4: badger; snail; prairie dog; ground squirrel; lizard; toad
+5: woodchuck; lemur; echidna; poorwill; garter snake; box turtle; mourning cloak butterfly
+6: fat-tailed dwarf lemur; common poorwill; wood frog; arctic ground squirrel; jumping mouse; hazel dormouse; little brown bat; painted turtle; queen bumblebee; monito del monte; pygmy possum; tenrec; alpine marmot; desert tortoise; spadefoot toad
+
+# Name something a doctor carries @everyday
+1: stethoscope; clipboard; thermometer; pen
+2: bag|doctor's bag; badge; pager; phone; tongue depressor
+3: otoscope; reflex hammer; penlight; gloves; scrubs; lab coat
+4: blood pressure cuff; prescription pad; syringe; hand sanitizer; mask; tablet
+5: pulse oximeter; ophthalmoscope; tuning fork; ultrasound; ekg; coffee
+6: tourniquet; trauma shears; scalpel; caduceus; sphygmomanometer; head mirror; snacks; spare batteries; sharpie; tape; alcohol swabs; granola bar; a sense of humor; dictaphone; reading glasses; lanyard
+
+# Name a Chicago street @chicago
+1: michigan avenue|michigan ave; state street; lake shore drive|lsd; wacker drive
+2: clark street; halsted street; division street; rush street; wabash avenue
+3: lasalle street; north avenue; addison street; belmont avenue; fullerton avenue; ashland avenue; western avenue
+4: milwaukee avenue; armitage avenue; damen avenue; madison street; roosevelt road; randolph street; dearborn street
+5: cicero avenue; pulaski road; diversey parkway; lawrence avenue; irving park road; ogden avenue; archer avenue; cermak road
+6: devon avenue; touhy avenue; howard street; kedzie avenue; harlem avenue; halsted; 63rd street; 95th street; stony island avenue; king drive|martin luther king drive; pershing road; garfield boulevard; logan boulevard; sheridan road; broadway; lincoln avenue; elston avenue; grand avenue; chicago avenue
+
+# Name a Chicago museum @chicago
+1: art institute|art institute of chicago; field museum; museum of science and industry|msi; shedd aquarium
+2: adler planetarium; museum of contemporary art|mca; chicago history museum
+3: peggy notebaert nature museum|nature museum; dusable museum|dusable black history museum; national museum of mexican art
+4: oriental institute|institute for the study of ancient cultures; driehaus museum; museum of broadcast communications; american writers museum
+5: museum of contemporary photography; smart museum; national hellenic museum; swedish american museum; chicago architecture center
+6: international museum of surgical science; leather archives and museum; national veterans art museum; museum of ice cream; polish museum of america; ukrainian national museum; intuit; chicago sports museum; garfield park conservatory; frank lloyd wright home and studio; glessner house; clarke house; jane addams hull-house museum|hull house
+
+# Name a Chicago suburb @chicago
+1: evanston; naperville; oak park; schaumburg
+2: wilmette; skokie; aurora; joliet; highland park; arlington heights
+3: winnetka; glencoe; northbrook; glenview; lake forest; elgin; oak brook
+4: deerfield; palatine; downers grove; wheaton; hinsdale; park ridge; des plaines; orland park
+5: kenilworth; lincolnwood; buffalo grove; libertyville; lombard; elmhurst; western springs; la grange
+6: riverside; berwyn; cicero; blue island; south holland; homewood; flossmoor; lake bluff; barrington; inverness; bannockburn; mettawa; forest park; river forest; burr ridge; oak lawn; tinley park; harvey; calumet city; lansing
