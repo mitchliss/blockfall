@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kimmion</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#06142a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+<style>
+/* Layout: one column over a living ocean that gets darker the deeper the dive goes.
+   Home: name, Lily's greeting, today's dive, unlimited, stats. Play: top bar, seven depth dots, Lily, the prompt with
+   its timer, then the answer box (or what the answer was worth). Results: total depth, one row per prompt, share. */
+:root{--ink:#f2fbff;--ink-2:#bfe1ee;--ink-3:#7fa6ba;--gold:#ffd36e;--line:rgba(190,235,255,.2);--card:rgba(6,24,48,.62);
+  --display:"Fredoka","Avenir Next",system-ui,sans-serif;--ui:"Nunito","Avenir Next",system-ui,-apple-system,sans-serif;color-scheme:dark;
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--appH:100%}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#06142a;color:var(--ink);font-family:var(--ui);-webkit-text-size-adjust:100%}
+body{-webkit-user-select:none;user-select:none}
+#sea{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#app{position:fixed;left:0;right:0;top:0;height:var(--appH);z-index:1;max-width:540px;margin:0 auto;display:flex;flex-direction:column;
+  padding:calc(var(--sat) + 10px) max(14px,env(safe-area-inset-right,0px)) calc(var(--sab) + 12px) max(14px,env(safe-area-inset-left,0px))}
+html.kb #app{padding-bottom:10px}
+button{font:inherit;color:inherit}
+.screen{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;margin:0 -14px;padding:0 14px}
+.btn{display:block;width:100%;border:0;border-radius:18px;padding:15px 18px;font:700 19px/1.1 var(--display);letter-spacing:.01em;cursor:pointer;text-align:center;text-decoration:none;
+  background:linear-gradient(180deg,#ffe39a,#ffb84a);color:#3a2408;box-shadow:0 10px 24px rgba(0,8,20,.45),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.sea{background:linear-gradient(180deg,#5fd6f0,#2a8fc8);color:#04223a}
+.btn.quiet{background:rgba(190,235,255,.1);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn small{display:block;font:700 13px var(--ui);opacity:.75;margin-top:4px;letter-spacing:.02em}
+.btn:disabled{opacity:.45}
+.ib{width:44px;height:44px;flex:0 0 44px;border-radius:50%;border:1px solid var(--line);background:rgba(4,18,36,.55);display:grid;place-items:center;padding:0;cursor:pointer;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-decoration:none;color:var(--ink)}
+.ib svg{width:22px;height:22px;fill:currentColor}
+.ib.ln svg{fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.ib:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* ---------- Lily ---------- */
+.lily{display:flex;gap:10px;align-items:flex-end}
+.face{position:relative;flex:0 0 var(--fs,62px);width:var(--fs,62px);height:var(--fs,62px);border-radius:50%;overflow:hidden;border:2px solid rgba(255,211,110,.8);
+  box-shadow:0 6px 18px rgba(0,8,20,.5);background:#2a1a24}
+.face i{position:absolute;inset:0;background-repeat:no-repeat;transition:opacity .18s}
+.bubble{position:relative;flex:1;min-width:0;padding:9px 13px;border-radius:16px 16px 16px 4px;background:rgba(242,251,255,.95);color:#10283a;font:700 15px/1.32 var(--ui);
+  box-shadow:0 6px 18px rgba(0,8,20,.4);min-height:42px}
+.bubble b{font:700 11px var(--display);letter-spacing:.1em;color:#b4485e;margin-right:6px}
+.lily.off{display:none}
+
+/* ---------- home ---------- */
+.logo{text-align:center;margin-top:6px}
+.logo h1{margin:0;font:700 clamp(46px,15vw,64px)/1 var(--display);letter-spacing:.01em;
+  background:linear-gradient(180deg,#f4fdff 20%,#8fe3ff 60%,#3fa9e0);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 18px rgba(0,10,30,.6))}
+.logo p{margin:6px 0 0;color:var(--ink-2);font-weight:800;font-size:15px}
+.card{border-radius:24px;border:1px solid var(--line);background:var(--card);padding:16px;box-shadow:0 14px 34px rgba(0,6,18,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.daily h2{margin:0 0 4px;font:700 22px/1.1 var(--display);display:flex;justify-content:space-between;align-items:baseline}
+.daily h2 small{font:800 12px var(--ui);color:var(--ink-3);letter-spacing:.08em}
+.daily p{margin:0 0 12px;color:var(--ink-2);font-size:14.5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats div{padding:10px 4px;border-radius:16px;background:rgba(190,235,255,.07)}
+.stats b{display:block;font:700 22px/1.1 var(--display);color:var(--gold);font-variant-numeric:tabular-nums}
+.stats span{font-size:11.5px;font-weight:800;letter-spacing:.07em;color:var(--ink-3)}
+.homebar{display:flex;justify-content:space-between;align-items:center}
+.link{background:none;border:0;color:var(--ink-2);font:800 14px var(--ui);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px}
+
+/* ---------- play ---------- */
+.top{display:flex;align-items:center;gap:10px}
+.top .mid{flex:1;text-align:center;min-width:0}
+.top .mid b{display:block;font:700 16px/1.1 var(--display);letter-spacing:.04em}
+.top .mid span{font:800 12px var(--ui);color:var(--ink-3);letter-spacing:.08em}
+.depth{min-width:92px;padding:8px 12px;border-radius:999px;background:rgba(4,18,36,.6);border:1px solid rgba(255,211,110,.45);color:var(--gold);
+  font:700 17px var(--display);text-align:center;font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:6px}
+.dots i{flex:1;height:7px;border-radius:4px;background:rgba(190,235,255,.16);transition:background .3s}
+.dots i.cur{background:rgba(190,235,255,.5);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.ask{display:flex;flex-direction:column;gap:12px}
+.prompt{position:relative;overflow:hidden;padding:20px 18px 22px}
+.prompt .n{font:800 12px var(--ui);letter-spacing:.12em;color:var(--ink-3)}
+.prompt h2{margin:6px 0 0;font:700 clamp(25px,7.6vw,33px)/1.15 var(--display);text-wrap:balance}
+.timer{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(190,235,255,.1)}
+.timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#3fd1a8,#5fd6f0);transform-origin:left;transition:background .3s}
+.timer.low i{background:linear-gradient(90deg,#ff6b6b,#ffb84a)}
+.secs{position:absolute;right:14px;top:14px;font:700 18px var(--display);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.secs.low{color:#ff8a7a}
+form.answer{display:flex;gap:8px}
+#guess{flex:1;min-width:0;border-radius:16px;border:2px solid rgba(190,235,255,.35);background:rgba(242,251,255,.96);color:#0b2236;font:700 19px var(--ui);padding:13px 14px;
+  -webkit-user-select:text;user-select:text;outline:none}
+#guess:focus{border-color:var(--gold)}
+#guess::placeholder{color:#7a93a3;font-weight:700}
+form.answer .btn{width:auto;flex:0 0 auto;padding:13px 18px}
+.under{display:flex;justify-content:space-between;align-items:center;color:var(--ink-3);font-size:13px;font-weight:700}
+.honor{text-align:center}
+.honor p{margin:0 0 12px;font-size:16px;color:var(--ink-2)}
+.honor p q{color:var(--ink);font-weight:800}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.reveal{text-align:center;padding:18px 16px}
+.chip{display:inline-block;padding:6px 14px;border-radius:999px;font:700 15px var(--display);letter-spacing:.04em;color:#06142a}
+.reveal .said{margin:10px 0 2px;font:700 24px/1.15 var(--display);text-wrap:balance}
+.reveal .pts{font:700 18px var(--display);color:var(--gold)}
+.finds{margin:12px 0 0;text-align:left;font-size:14px;color:var(--ink-2);display:grid;gap:6px}
+.finds div{padding:8px 12px;border-radius:12px;background:rgba(190,235,255,.07)}
+.finds em{font-style:normal;font-weight:800;font-size:11.5px;letter-spacing:.07em;display:block;margin-bottom:2px}
+.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+html.kb .lily .bubble{font-size:13.5px;padding:6px 11px;min-height:0}
+html.kb .lily{--fs:44px}
+html.kb .prompt{padding:14px 16px 16px}
+html.kb .prompt h2{font-size:clamp(21px,6.4vw,27px)}
+
+/* ---------- results ---------- */
+.total{text-align:center;padding:18px 16px}
+.total .big{font:700 clamp(48px,15vw,64px)/1 var(--display);color:var(--gold);font-variant-numeric:tabular-nums;text-shadow:0 6px 24px rgba(255,190,80,.3)}
+.total .rank{margin-top:6px;font:700 20px var(--display)}
+.total .sub{margin-top:4px;color:var(--ink-3);font-weight:800;font-size:13px;letter-spacing:.05em}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.row q{quotes:none;font-weight:800;font-size:15px;color:var(--ink)}
+.row small{grid-column:1/2;color:var(--ink-3);font-size:12.5px;font-weight:700}
+.row .m{grid-row:1/3;grid-column:2;text-align:right}
+.row .m b{display:block;font:700 17px var(--display);color:var(--gold)}
+.row .m span{font:800 10.5px var(--ui);letter-spacing:.06em}
+.next{text-align:center;color:var(--ink-3);font-weight:800;font-size:13px}
+
+/* ---------- sheets ---------- */
+.sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(2,8,18,.66);padding:calc(var(--sat) + 20px) 12px 0}
+.sheet .pane{width:100%;max-width:520px;max-height:100%;overflow-y:auto;border-radius:26px 26px 0 0;background:linear-gradient(180deg,#0c2846,#071a30);border:1px solid var(--line);border-bottom:0;
+  padding:20px 18px calc(var(--sab) + 20px);box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+.sheet h2{margin:0 0 12px;font:700 24px var(--display)}
+.sheet h3{margin:18px 0 8px;font:700 17px var(--display)}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-weight:800;font-size:16px}
+.opt small{display:block;font-weight:700;font-size:13px;color:var(--ink-3);margin-top:2px}
+.tog{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:52px;height:30px;border-radius:999px;background:rgba(190,235,255,.2);position:relative;cursor:pointer;transition:background .2s}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.tog:checked{background:#3fd1a8}.tog:checked::after{transform:translateX(22px)}
+.help p{margin:0 0 10px;color:var(--ink-2);font-size:15px;line-height:1.45}
+.tiers{display:grid;gap:6px;margin:6px 0 4px}
+.tiers div{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;border-radius:12px;background:rgba(190,235,255,.07);font-weight:800;font-size:14px}
+.tiers i{width:12px;height:12px;border-radius:50%;display:inline-block;margin-right:8px;vertical-align:-1px}
+#toast{position:fixed;left:50%;bottom:calc(var(--sab) + 28px);transform:translate(-50%,20px);opacity:0;z-index:40;padding:10px 18px;border-radius:999px;background:rgba(242,251,255,.96);color:#0b2236;
+  font:800 14px var(--ui);transition:opacity .25s,transform .25s;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.pop,.dots i.cur{animation:none}.btn,.face i{transition:none}}
+</style>
+<script>window.KG_VERSION="v7.13";</script>
+<link rel="apple-touch-icon" sizes="180x180" href="icon-v2-180.png">
+<link rel="icon" type="image/png" sizes="180x180" href="icon-v2-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kim's Games">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<script>if("serviceWorker" in navigator){const t0=Date.now();let done=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!done&&Date.now()-t0<20000){done=true;location.reload();}});addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));}</script>
+</head>
+<body>
+<canvas id="sea" aria-hidden="true"></canvas>
+<div id="app">
+
+  <!-- ===== home ===== -->
+  <section class="screen" id="sHome">
+    <div class="homebar">
+      <a class="ib" href="./" title="Back to Kim's Game Center." aria-label="Game Center"><svg viewBox="0 0 24 24"><path d="M12 3.2 2.5 11h2.8v9h5.2v-5.6h3v5.6h5.2v-9h2.8z"/></svg></a>
+      <button class="ib ln" id="menuBtn" type="button" title="Timer, sound, Lily, your stats and how to play." aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+    <div class="scroll" style="flex:1;display:flex;flex-direction:column;gap:14px">
+      <div class="logo"><h1>Kimmion</h1><p>Name the answer nobody else thinks of.</p></div>
+      <div class="lily" id="homeLily"><div class="face"><i></i><i></i></div><div class="bubble"><b>LILY</b><span></span></div></div>
+      <div class="card daily">
+        <h2><span id="dTitle">Today's dive</span><small id="dDate"></small></h2>
+        <p id="dNote">Seven prompts, the same for everyone today. Rare answers sink you deeper.</p>
+        <button class="btn" id="dBtn" type="button" title="Start today's seven prompts.">Start today's dive</button>
+      </div>
+      <button class="btn sea" id="fBtn" type="button" title="Seven fresh prompts, as many times as you like.">Unlimited dive<small>Seven fresh prompts, any time</small></button>
+      <div class="stats" id="homeStats"></div>
+      <div style="text-align:center"><button class="link" id="howBtn" type="button" title="The rules, and what each depth is worth.">How to play</button></div>
+    </div>
+  </section>
+
+  <!-- ===== play ===== -->
+  <section class="screen" id="sPlay" hidden>
+    <div class="top">
+      <button class="ib ln" id="quitBtn" type="button" title="Back to the Kimmion menu. Your dive is saved." aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="mid"><b id="pTitle">DIVE #1</b><span id="pStep">PROMPT 1 OF 7</span></div>
+      <div class="depth" id="pDepth">0 m</div>
+    </div>
+    <div class="dots" id="pDots"></div>
+    <div class="lily" id="playLily"><div class="face"><i></i><i></i></div><div class="bubble"><b>LILY</b><span></span></div></div>
+    <div class="card prompt" id="pCard">
+      <span class="n" id="pNum">PROMPT 1</span><span class="secs" id="pSecs">25</span>
+      <h2 id="pText">Name a fruit</h2>
+      <div class="timer" id="pTimer"><i></i></div>
+    </div>
+    <div class="ask" id="pAsk">
+      <form class="answer" id="aForm" autocomplete="off">
+        <input id="guess" type="text" enterkeyhint="go" autocomplete="off" autocapitalize="none" spellcheck="true" maxlength="60" placeholder="Your answer" aria-label="Your answer">
+        <button class="btn" id="aGo" type="submit" title="Lock in this answer.">Dive</button>
+      </form>
+      <div class="under"><span id="pHint">The rarer the answer, the deeper you go.</span><button class="link" id="passBtn" type="button" title="Skip this prompt. It scores nothing.">Pass</button></div>
+    </div>
+    <div class="card honor" id="pHonor" hidden>
+      <p><q id="hWord"></q> isn't on Lily's chart. Is it a real answer?</p>
+      <div class="two">
+        <button class="btn sea" id="hYes" type="button" title="It's a real answer. It counts as Uncharted waters (500 m).">It counts</button>
+        <button class="btn quiet" id="hNo" type="button" title="Try a different answer.">Try again</button>
+      </div>
+    </div>
+    <div class="card reveal" id="pReveal" hidden>
+      <span class="chip" id="rChip">Reef</span>
+      <div class="said" id="rSaid"></div>
+      <div class="pts" id="rPts"></div>
+      <div class="finds" id="rFinds"></div>
+      <button class="btn" id="rNext" type="button" style="margin-top:14px">Next prompt</button>
+    </div>
+  </section>
+
+  <!-- ===== results ===== -->
+  <section class="screen" id="sDone" hidden>
+    <div class="top">
+      <button class="ib ln" id="doneBack" type="button" title="Back to the Kimmion menu." aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="mid"><b id="tTitle">DIVE #1</b><span>FINISHED</span></div>
+      <span style="width:44px"></span>
+    </div>
+    <div class="scroll" style="flex:1;display:flex;flex-direction:column;gap:12px;padding-bottom:6px">
+      <div class="card total"><div class="big" id="tBig">0 m</div><div class="rank" id="tRank"></div><div class="sub" id="tSub"></div></div>
+      <div class="lily" id="doneLily"><div class="face"><i></i><i></i></div><div class="bubble"><b>LILY</b><span></span></div></div>
+      <div class="rows" id="tRows"></div>
+      <button class="btn" id="tShare" type="button" title="Copy or send your dive card. It shows the depths, not the answers.">Share my dive</button>
+      <button class="btn sea" id="tAgain" type="button" title="Seven fresh prompts.">Unlimited dive</button>
+      <a class="btn quiet" href="./" title="Back to Kim's Game Center.">Game Center</a>
+      <div class="next" id="tNext"></div>
+    </div>
+  </section>
+</div>
+
+<section class="sheet" id="menu" hidden aria-label="Menu">
+  <div class="pane">
+    <h2>Kimmion</h2>
+    <div class="opt"><span>Timer<small>25 seconds per prompt. Off: take your time.</small></span><input class="tog" type="checkbox" id="oTimer" title="25 seconds per prompt. Turn off for a relaxed dive."></div>
+    <div class="opt"><span>Lily hosts<small>She reacts to every answer</small></span><input class="tog" type="checkbox" id="oLily" title="Lily reacts to every answer."></div>
+    <div class="opt"><span>Sounds<small>Bubbles and chimes</small></span><input class="tog" type="checkbox" id="oSound" title="Bubbles and chimes."></div>
+    <h3>Your stats</h3>
+    <div class="stats" id="menuStats"></div>
+    <div class="tiers" id="tierCounts" style="margin-top:10px"></div>
+    <button class="btn quiet" id="mClose" type="button" style="margin-top:16px">Back</button>
+  </div>
+</section>
+
+<section class="sheet" id="how" hidden aria-label="How to play">
+  <div class="pane help">
+    <h2>How to play</h2>
+    <p>Each dive has seven prompts, like <b>Name a fruit</b>. Type one answer for each.</p>
+    <p>Any right answer counts, but the less obvious it is, the deeper you sink. <i>Apple</i> barely gets you wet. <i>Mangosteen</i> takes you to the bottom.</p>
+    <p>You get 25 seconds per prompt, or no clock at all if you turn the timer off in the menu. Spelling doesn't have to be perfect.</p>
+    <p>If Lily doesn't know your answer, you can tell her it counts. Honest answers only.</p>
+    <div class="tiers" id="howTiers"></div>
+    <p style="margin-top:10px">Today's dive is the same for everyone and changes at midnight. Unlimited dives are fresh prompts whenever you like.</p>
+    <button class="btn" id="hClose" type="button" style="margin-top:8px">Got it</button>
+  </div>
+</section>
+<div id="toast" role="status"></div>
+
+<script>
+/* ================= usage: what gets played in Kim's Game Center ================= */
+// Two records, both anonymous.
+//  On the phone: minutes, games and wins per game per day (localStorage kg.usage), shown on the Game Center's
+//  "This week" card. Nothing here leaves the phone.
+//  For Mitch: a visit counter (GoatCounter: no cookies; it tells visitors apart by a hash of the IP address and
+//  browser that it never stores). A page view when a game opens, an event per game started and per win, and an
+//  event per 5 minutes played. Nothing is sent from a test copy, or from a phone opened once with ?nocount
+//  (?nocount=0 turns counting back on). Hits made with no connection wait in kg.outbox and go when it returns.
+(()=>{
+'use strict';
+const CODE='kimsgames',HOST='mitchliss.github.io';
+const NAMES={hub:'Game Center',blockfall:'BlockFall',solitaire:'Solitaire',backgammon:'Backgammon',blackjack:'Blackjack',kimmion:'Kimmion'};
+const file=(location.pathname.split('/').pop()||'index.html').replace(/\.html$/,'');
+const GAME=NAMES[file]?file:'hub';
+const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+const qs=new URLSearchParams(location.search);
+if(qs.has('nocount'))put('kg.nocount',qs.get('nocount')!=='0');
+const remote=location.hostname===HOST&&!get('kg.nocount',false);
+const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+
+/* ---- the phone's own record ---- */
+function bump(field,n){
+  const U=get('kg.usage',{}),d=day(),r=(U[d]=U[d]||{}),g=(r[GAME]=r[GAME]||{opens:0,secs:0,games:0,wins:0});
+  g[field]=(g[field]||0)+n;
+  const keys=Object.keys(U).sort();while(keys.length>70)delete U[keys.shift()];
+  put('kg.usage',U);
+}
+
+/* ---- the visit counter ---- */
+const sent=[];   // every hit composed this page load (read by tests)
+function url(h){
+  return 'https://'+CODE+'.goatcounter.com/count?p='+encodeURIComponent(h.p)+'&t='+encodeURIComponent(h.t)+
+    '&e='+(h.e?'true':'false')+'&s='+encodeURIComponent(screen.width+','+screen.height+','+(window.devicePixelRatio||1))+
+    '&rnd='+Math.random().toString(36).slice(2,9);
+}
+function fire(h){const u=url(h);sent.push(u);if(!remote)return;const img=new Image();img.referrerPolicy='no-referrer';img.src=u;}
+function hit(h){
+  if(!remote){sent.push(url(h));return;}
+  if(navigator.onLine===false){const o=get('kg.outbox',[]);o.push(h);put('kg.outbox',o.slice(-150));return;}
+  fire(h);
+}
+function flush(){
+  if(!remote||navigator.onLine===false)return;
+  const o=get('kg.outbox',[]);if(!o.length)return;put('kg.outbox',[]);
+  o.forEach((h,i)=>setTimeout(()=>fire(h),i*250));
+}
+const ev=(what,title)=>hit({p:GAME+'/'+what,t:NAMES[GAME]+': '+title,e:true});
+
+/* ---- time played: seconds while the page is in front and was touched in the last 90 seconds ---- */
+let lastAct=performance.now();
+const act=()=>{lastAct=performance.now();};
+['pointerdown','keydown','touchstart','wheel'].forEach(t=>addEventListener(t,act,{passive:true,capture:true}));
+const TICK=5;
+setInterval(()=>{
+  if(document.hidden||performance.now()-lastAct>90000||GAME==='hub')return;
+  bump('secs',TICK);
+  const P=get('kg.pend',{});P[GAME]=(P[GAME]||0)+TICK;
+  if(P[GAME]>=300){P[GAME]-=300;ev('5min','5 minutes played');}
+  put('kg.pend',P);
+},TICK*1000);
+
+/* ---- this page opening ---- */
+bump('opens',1);
+hit({p:GAME==='hub'?'/':'/'+GAME,t:NAMES[GAME],e:false});
+flush();addEventListener('online',flush);
+
+window.KGU={
+  GAME,remote,sent,
+  // a game began / was won (Blackjack: per hand)
+  game(what){
+    if(what==='start'){bump('games',1);ev('game',GAME==='blackjack'?'hand dealt':'game started');}
+    else if(what==='win'){bump('wins',1);ev('win','won');}
+  },
+  // the last 7 days (today included), per game: days played, seconds, games, wins
+  week(){
+    const U=get('kg.usage',{}),out={},now=new Date();
+    for(let i=0;i<7;i++){
+      const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i),r=U[day(d)]||{};
+      for(const g in r){if(g==='hub')continue;const x=r[g],o=(out[g]=out[g]||{days:0,secs:0,games:0,wins:0});
+        if(x.secs||x.games)o.days++;o.secs+=x.secs||0;o.games+=x.games||0;o.wins+=x.wins||0;}
+    }
+    return out;
+  },
+  NAMES
+};
+})();
+</script>
+
+<script>
+/* ================= the answer bank ================= */
+/*BANK-START*/
+window.KIMMION_BANK=[["Name a fruit",["apple;banana;orange;strawberry;grape","mango;pineapple;watermelon;peach;pear;cherry;blueberry","kiwi|kiwifruit;papaya;plum;raspberry;cantaloupe;grapefruit;lemon;lime;pomegranate;apricot","fig;guava;nectarine;passion fruit|passionfruit;lychee|litchi;tangerine;clementine;blackberry;honeydew;coconut;cranberry;persimmon","dragon fruit|pitaya;starfruit|carambola;kumquat;quince;gooseberry;date;mulberry;boysenberry;elderberry;jackfruit;plantain;durian;rambutan;loquat","mangosteen;cherimoya;salak|snake fruit;jabuticaba;feijoa;soursop|guanabana;tamarillo;pawpaw;medlar;ugli fruit|ugli;longan;sapodilla;lucuma;yuzu;bael;ackee"]],
+["Name a vegetable",["carrot;broccoli;potato;lettuce;tomato;corn","spinach;onion;cucumber;celery;pea;green bean;pepper|bell pepper;cauliflower","zucchini|courgette;cabbage;asparagus;kale;mushroom;sweet potato;eggplant|aubergine;garlic;beet|beetroot","brussels sprout;radish;artichoke;leek;squash;turnip;okra;pumpkin;bok choy;arugula|rocket;parsnip;shallot","rutabaga|swede;kohlrabi;fennel;endive;jicama;chard|swiss chard;collard greens|collards;watercress;daikon;celeriac;scallion|green onion;butternut squash","salsify;romanesco;sunchoke|jerusalem artichoke;cardoon;fiddlehead;samphire;burdock;lotus root;mizuna;tatsoi;chayote;ramp|ramps;oca;kai lan|gai lan|chinese broccoli;malanga;taro"]],
+["Name a type of cheese",["cheddar;mozzarella;swiss;parmesan","brie;gouda;feta;provolone;american;pepper jack;colby","blue cheese|blue;cream cheese;ricotta;camembert;havarti;monterey jack;muenster;goat cheese|chevre","gruyere;manchego;gorgonzola;roquefort;stilton;mascarpone;edam;asiago;cottage cheese;romano|pecorino romano;halloumi","emmental|emmentaler;fontina;burrata;comte;jarlsberg;paneer;taleggio;pecorino;queso fresco;boursin;limburger;port salut","epoisses;raclette;reblochon;wensleydale;red leicester;caciocavallo;mimolette;tete de moine;cotija;oaxaca;leerdammer;gjetost|brunost;casu marzu;morbier;humboldt fog;stracchino;scamorza;appenzeller;idiazabal;vacherin"]],
+["Name a breakfast food",["eggs|egg;pancakes|pancake;bacon;cereal;toast;waffles|waffle","oatmeal;sausage;french toast;bagel;yogurt;omelette|omelet;hash browns","muffin;croissant;grits;biscuits and gravy|biscuits;granola;donut|doughnut;english muffin;smoothie","eggs benedict;breakfast burrito;quiche;scrambled eggs;crepes|crepe;frittata;scone;cinnamon roll;porridge","shakshuka;huevos rancheros;chilaquiles;congee;kedgeree;danish;corned beef hash;avocado toast;muesli;blintz|blintzes","full english|full breakfast;dosa;idli;poha;menemen;ful medames;kaya toast;natto;lox;bubble and squeak;black pudding;migas;johnnycake;khachapuri;khao tom;tamagoyaki;arepa;gallo pinto;masala chai;youtiao"]],
+["Name a dessert",["cake;ice cream;cookie|cookies;pie;brownie|brownies","cheesecake;cupcake;pudding;apple pie;donut|doughnut;chocolate cake","tiramisu;cobbler;creme brulee;sundae;mousse;jello|jell-o|gelatin;banana split;fudge;key lime pie","baklava;cannoli;flan;eclair;macaron;panna cotta;strudel;trifle;carrot cake;red velvet cake;souffle;gelato","pavlova;profiterole|profiteroles;tres leches;sticky toffee pudding;bread pudding;baked alaska;churros|churro;sorbet;rice pudding;madeleine;crumble;zeppole","kulfi;gulab jamun;mochi;halva|halwa;knafeh|kunafa|kanafeh;clafoutis;mille-feuille|napoleon;sachertorte;kouign-amann;spotted dick;eton mess;semifreddo;zabaglione;dango;bingsu;basbousa;malva pudding;kheer;affogato;brigadeiro;croquembouche"]],
+["Name a type of bread",["white bread|white;wheat|whole wheat;sourdough;rye","bagel;baguette;croissant;pita;cornbread;brioche","ciabatta;focaccia;naan;tortilla;pumpernickel;challah;english muffin;multigrain","rolls|dinner roll;banana bread;biscuit;flatbread;soda bread;garlic bread;french bread;italian bread;zucchini bread","chapati|roti;injera;matzo|matzah;lavash;pretzel;zwieback;babka;stollen;panettone;potato bread","paratha;puri;bhatura;focaccia di recco;bazlama;pandesal;pan de muerto;kulich;colomba;barmbrack;pain de mie;fougasse;ekmek;tsoureki;khubz;bammy;pao de queijo;arepa;crumpet;bialy;anadama"]],
+["Name a pizza topping",["pepperoni;cheese;sausage;mushrooms|mushroom","onion|onions;olives|black olives;peppers|green peppers;ham;pineapple;bacon","spinach;tomato|tomatoes;chicken;jalapeno|jalapenos;anchovies|anchovy;basil","meatball|meatballs;artichoke;garlic;feta;ricotta;salami;extra cheese;buffalo chicken;bbq chicken","prosciutto;arugula;sun-dried tomatoes;capers;eggplant;broccoli;red pepper flakes;hot honey;pesto;canadian bacon","soppressata;nduja;calabrian chili;truffle;fig;pear;gorgonzola;clams;potato;corn;egg;mortadella;burrata;kale;capicola|gabagool;pistachio;shrimp;kimchi"]],
+["Name a spice or herb",["salt;pepper|black pepper;cinnamon;garlic;oregano;basil","paprika;cumin;parsley;rosemary;thyme;ginger;nutmeg;chili powder","dill;sage;turmeric;cilantro|coriander;mint;cayenne;bay leaf|bay leaves;cloves|clove;curry powder","cardamom;allspice;tarragon;chives;marjoram;saffron;star anise;fennel seed;mustard seed;onion powder","sumac;fenugreek;za'atar|zaatar;garam masala;lemongrass;caraway;mace;juniper;anise;savory;five spice;herbes de provence","asafoetida|hing;grains of paradise;nigella|kalonji;epazote;ajwain;galangal;long pepper;annatto|achiote;mahlab;sichuan pepper|szechuan pepper;amchur;lovage;chervil;borage;pandan;shiso;culantro;kokum;urfa biber;aleppo pepper"]],
+["Name a cocktail",["margarita;martini;mojito;pina colada","cosmopolitan;old fashioned;manhattan;bloody mary;daiquiri;mimosa","long island iced tea;whiskey sour;moscow mule;mai tai;negroni;tom collins;gin and tonic;screwdriver","sex on the beach;white russian;aperol spritz;mint julep;sidecar;bellini;paloma;caipirinha;tequila sunrise","french 75;sazerac;gimlet;hurricane;dark and stormy;mudslide;rob roy;espresso martini;boulevardier;grasshopper","aviation;last word;corpse reviver;ramos gin fizz;vieux carre;hanky panky;bees knees;jungle bird;pisco sour;penicillin;paper plane;clover club;bramble;zombie;singapore sling;black russian;brandy alexander;tom and jerry;gibson;caesar"]],
+["Name a kind of nut",["peanut;almond;cashew;walnut","pecan;pistachio;hazelnut|filbert;macadamia","brazil nut;pine nut|pignoli;chestnut;coconut","acorn;beechnut;hickory nut;butternut;kola nut|cola nut","candlenut;tiger nut;pili nut;ginkgo nut;marcona almond","baru nut;bunya nut;mongongo;sacha inchi;shea nut;betel nut|areca nut;heartnut;monkey puzzle nut;cashew apple;jack nut;kluwak|pangium"]],
+["Name a sandwich",["grilled cheese;ham sandwich|ham;peanut butter and jelly|pb&j|pbj;blt;turkey sandwich|turkey","club sandwich|club;reuben;tuna melt|tuna;cheesesteak|philly cheesesteak;sub|submarine;hamburger","panini;french dip;egg salad;chicken salad;meatball sub;patty melt;sloppy joe;hoagie","cuban|cubano;po' boy|po boy|poboy;monte cristo;muffuletta;italian beef;croque monsieur;banh mi;gyro","cucumber sandwich;pastrami on rye|pastrami;lobster roll;caprese;falafel;fried bologna|bologna;pimento cheese;torta","chip butty;bauru;francesinha;tramezzino;smorrebrod;zapiekanka;pambazo;chivito;jibarito;horseshoe;loose meat|maid-rite;hot brown;bocadillo;katsu sando;vada pav;beef on weck;spiedie;dagwood"]],
+["Name a breakfast cereal",["cheerios;frosted flakes;corn flakes;froot loops|fruit loops","lucky charms;cinnamon toast crunch;rice krispies;cap'n crunch|captain crunch;raisin bran","special k;cocoa puffs;honey nut cheerios;frosted mini-wheats|mini wheats;apple jacks;trix;fruity pebbles","kix;life;golden grahams;honey bunches of oats;corn pops;chex;grape-nuts|grape nuts;cocoa krispies;wheaties","count chocula;reese's puffs;cookie crisp;total;honeycomb;smacks|honey smacks;crunch berries;boo berry;franken berry;shredded wheat","product 19;quisp;king vitaman;mr. t cereal;urkel-os;ooops! all berries;waffle crisp;oreo o's;c-3pos;post toasties;maypo;wheatena;weetabix;alpha-bits;quaker oats squares;banana nut crunch;french toast crunch"]],
+["Name a candy bar",["snickers;kit kat;hershey's|hershey bar;reese's|reese's peanut butter cups","milky way;twix;butterfinger;3 musketeers|three musketeers;m&ms","almond joy;mounds;baby ruth;crunch|nestle crunch;100 grand;payday","heath;mr. goodbar;skor;whatchamacallit;krackel;zero;oh henry;take 5","toblerone;mars bar;aero;caramello;symphony;5th avenue;charleston chew;snickers almond","clark bar;idaho spud;goo goo cluster;abba-zaba;big hunk;cherry mash;chick-o-stick;valomilk;chunky;sky bar;bit-o-honey;wunderbar;flake;crunchie;boost;star bar;marathon"]],
+["Name an animal found in Africa",["lion;elephant;giraffe;zebra","hippo|hippopotamus;rhino|rhinoceros;cheetah;gorilla;leopard","hyena;crocodile;chimpanzee;ostrich;meerkat;warthog;wildebeest|gnu","antelope;gazelle;baboon;lemur;buffalo|cape buffalo;jackal;flamingo;mongoose","okapi;aardvark;bonobo;impala;kudu;springbok;mandrill;serval;vulture;secretary bird","aye-aye;fossa;pangolin;dik-dik;klipspringer;gerenuk;caracal;shoebill;honey badger|ratel;bongo;sitatunga;dassie|rock hyrax;bushbaby|galago;gelada;hartebeest;bat-eared fox;aardwolf;nyala"]],
+["Name a breed of dog",["labrador|lab|labrador retriever;golden retriever;german shepherd;poodle;bulldog","beagle;chihuahua;pug;husky|siberian husky;rottweiler;dachshund;boxer","corgi;shih tzu;yorkie|yorkshire terrier;great dane;border collie;pit bull;doberman;dalmatian","cocker spaniel;maltese;french bulldog;bernese mountain dog;australian shepherd;schnauzer;saint bernard;greyhound;pomeranian;basset hound","shiba inu;akita;newfoundland;vizsla;weimaraner;whippet;bichon frise;cavalier king charles spaniel;havanese;samoyed;mastiff;bloodhound","xoloitzcuintli|xolo;komondor;puli;basenji;lagotto romagnolo;otterhound;bergamasco;azawakh;catahoula;mudi;leonberger;borzoi;saluki;kooikerhondje;schipperke;affenpinscher;dandie dinmont;norwegian lundehund;tibetan mastiff;plott hound;chinook"]],
+["Name a breed of cat",["siamese;persian;maine coon;tabby","sphynx;bengal;ragdoll;calico","british shorthair;russian blue;scottish fold;abyssinian;himalayan","burmese;birman;norwegian forest cat;american shorthair;savannah;exotic shorthair;tuxedo","devon rex;cornish rex;manx;turkish angora;siberian;tonkinese;bombay;ragamuffin","chartreux;korat;ocicat;egyptian mau;somali;lykoi;laperm;selkirk rex;singapura;havana brown;turkish van;balinese;snowshoe;peterbald;toyger;khao manee;nebelung;pixie-bob;sokoke"]],
+["Name a bird",["eagle;robin;pigeon;crow;parrot;owl","sparrow;blue jay;cardinal;hawk;penguin;flamingo;duck;seagull|gull","hummingbird;ostrich;peacock;swan;pelican;woodpecker;goose;chicken;turkey;dove;falcon","toucan;vulture;heron;crane;stork;emu;canary;finch;raven;magpie;kingfisher;parakeet|budgie","albatross;puffin;kiwi;cockatoo;egret;ibis;condor;oriole;nightingale;starling;wren;macaw;osprey","hoatzin;shoebill;kakapo;quetzal;cassowary;hoopoe;lyrebird;frigatebird;bowerbird;kea;potoo;secretary bird;oilbird;bee-eater;tanager;grebe;loon;dipper;nuthatch;sandpiper;gannet;booby"]],
+["Name an animal that lives in the ocean",["shark;whale;dolphin;fish;octopus","jellyfish;sea turtle|turtle;crab;starfish|sea star;seal;squid;lobster","stingray|ray;clownfish;seahorse;orca|killer whale;sea lion;eel;walrus;shrimp","manta ray;manatee;narwhal;sea urchin;barracuda;tuna;swordfish;coral;anemone|sea anemone;pufferfish;otter|sea otter","anglerfish;beluga;hammerhead;marlin;moray eel;nautilus;sea cucumber;krill;cuttlefish;dugong;grouper;sunfish|mola","blobfish;vampire squid;oarfish;sea pig;frilled shark;goblin shark;leafy sea dragon|sea dragon;nudibranch;sea butterfly|pteropod;siphonophore;gulper eel;coelacanth;mantis shrimp;lamprey;hagfish;isopod|giant isopod;dumbo octopus;barreleye;sea spider;tardigrade"]],
+["Name an insect",["ant;bee;butterfly;fly;mosquito","ladybug|ladybird;beetle;grasshopper;cricket;cockroach|roach;dragonfly;moth","wasp;firefly|lightning bug;termite;flea;caterpillar;hornet;praying mantis|mantis","stick insect|walking stick;cicada;gnat;louse|lice;earwig;aphid;locust;bumblebee","silverfish;weevil;katydid;damselfly;mayfly;dung beetle;june bug;stink bug;horsefly;yellowjacket","caddisfly;lacewing;scorpionfly;antlion;mole cricket;thrips;leafhopper;treehopper;botfly;stonefly;dobsonfly;hercules beetle;bombardier beetle;atlas moth;luna moth;jewel beetle;froghopper;snakefly;webspinner;zorapteran"]],
+["Name a reptile",["snake;lizard;turtle;alligator;crocodile","iguana;chameleon;gecko;tortoise;python;rattlesnake;cobra","komodo dragon;boa|boa constrictor;anaconda;bearded dragon;gila monster;viper;garter snake","monitor lizard;skink;caiman;gharial;sea turtle;king cobra;black mamba;copperhead;cottonmouth|water moccasin","tuatara;horned lizard|horny toad;basilisk;frilled lizard;box turtle;snapping turtle;anole;leatherback;coral snake;adder","thorny devil;blind snake;amphisbaena|worm lizard;matamata;mata mata;boomslang;taipan;flying snake;tegu;chuckwalla;uromastyx;glass lizard;slow worm;caecilian;mugger;gopher tortoise;galapagos tortoise"]],
+["Name a baby animal name",["puppy;kitten;calf;foal","cub;chick;duckling;lamb;piglet;joey","tadpole;fawn;kid;colt;filly;owlet;gosling;bunny|kit","cygnet;eaglet;hatchling;larva;pup;whelp;caterpillar;leveret","cria;squab;elver;fry;fingerling;poult;nymph;maggot","spat;spiderling;eyas;squeaker;cheeper;parr;smolt;alevin;puggle;chit;shoat;hoglet;nestling;fledgling;codling;keet;froglet;infant"]],
+["Name a dinosaur or prehistoric reptile",["t-rex|tyrannosaurus|tyrannosaurus rex;triceratops;velociraptor|raptor;stegosaurus","brontosaurus;pterodactyl;brachiosaurus;diplodocus;spinosaurus","ankylosaurus;allosaurus;parasaurolophus;pteranodon;iguanodon;apatosaurus","dilophosaurus;pachycephalosaurus;mosasaurus;plesiosaur|plesiosaurus;archaeopteryx;compsognathus;giganotosaurus;carnotaurus","therizinosaurus;deinonychus;oviraptor;protoceratops;gallimimus;baryonyx;argentinosaurus;quetzalcoatlus;maiasaura;troodon","microraptor;amargasaurus;dreadnoughtus;nigersaurus;kosmoceratops;styracosaurus;edmontosaurus;coelophysis;herrerasaurus;eoraptor;mamenchisaurus;yutyrannus;masiakasaurus;sinosauropteryx;ichthyosaur;dimetrodon;kentrosaurus;utahraptor;carcharodontosaurus;ouranosaurus"]],
+["Name an animal with stripes",["zebra;tiger;skunk;bee","raccoon;chipmunk;bumblebee;clownfish;wasp","okapi;striped hyena|hyena;badger;lemur|ring-tailed lemur;tabby cat;zebra fish;coral snake","bongo;kudu;numbat;tasmanian tiger|thylacine;zebra shark;garter snake;striped bass;sergeant major","banded mongoose;zebra duiker;tiger shark;tiger moth;striped skunk;kingsnake;potato beetle;angelfish;sea krait","aardwolf;quagga;zebra spider;tiger salamander;banded krait;zebra finch;striped possum;tenrec;tiger barb;ribbon seal;zebra mussel;moorish idol;harlequin shrimp;nyala;striped marlin"]],
+["Name a mammal that can fly or glide",["bat;flying squirrel","fruit bat;vampire bat;sugar glider","flying fox;colugo|flying lemur","brown bat;gliding possum|greater glider;feathertail glider","scaly-tailed squirrel;anomalure;horseshoe bat;free-tailed bat","bumblebee bat;ghost bat;pipistrelle;hoary bat;mahogany glider;squirrel glider;yellow-bellied glider;leaf-nosed bat;noctule;vesper bat"]],
+["Name a farm animal",["cow;pig;chicken;horse;sheep","goat;duck;turkey;donkey;rooster","goose;llama;alpaca;mule;rabbit;bull;ox","hen;lamb;calf;piglet;pony;dog;barn cat|cat","bison;yak;water buffalo;emu;ostrich;guinea fowl;quail","peacock;camel;zebu;reindeer;mink;pheasant;heifer;steer;ram;ewe;gander;capon;barrow;sow;wether;hinny;dzo;guinea pig"]],
+["Name a country in Europe",["france;germany;italy;spain;england|uk|united kingdom|britain","portugal;greece;ireland;switzerland;netherlands|holland;sweden;poland;norway","belgium;austria;denmark;finland;russia;ukraine;scotland;iceland;czech republic|czechia","hungary;romania;croatia;bulgaria;serbia;wales;turkey;slovakia","slovenia;estonia;latvia;lithuania;belarus;bosnia|bosnia and herzegovina;albania;luxembourg;malta;cyprus","monaco;liechtenstein;andorra;san marino;vatican city|vatican|holy see;moldova;montenegro;north macedonia|macedonia;kosovo;faroe islands;gibraltar"]],
+["Name a country in Africa",["egypt;south africa;nigeria;kenya","morocco;ethiopia;ghana;madagascar","algeria;tanzania;zimbabwe;uganda;libya;tunisia;sudan;somalia;rwanda","senegal;congo|dr congo|democratic republic of the congo;cameroon;angola;zambia;mozambique;botswana;namibia;mali","ivory coast|cote d'ivoire;niger;chad;malawi;liberia;sierra leone;burkina faso;guinea;benin;togo;south sudan;gabon","eswatini|swaziland;lesotho;djibouti;eritrea;comoros;seychelles;mauritius;cape verde|cabo verde;sao tome and principe|sao tome;equatorial guinea;gambia;guinea-bissau;burundi;central african republic;mauritania;western sahara;republic of the congo"]],
+["Name a country in Asia",["china;japan;india;korea|south korea","thailand;vietnam;philippines;indonesia;north korea;pakistan","malaysia;singapore;nepal;israel;saudi arabia;iran;iraq;afghanistan;cambodia","bangladesh;sri lanka;mongolia;myanmar|burma;laos;taiwan;jordan;lebanon;syria;kazakhstan;qatar;uae|united arab emirates","bhutan;maldives;uzbekistan;kuwait;oman;yemen;bahrain;turkmenistan;kyrgyzstan;tajikistan;armenia;georgia;azerbaijan","brunei;east timor|timor-leste;cyprus;turkey;russia;palestine;macau;hong kong"]],
+["Name a U.S. state",["california;texas;florida;new york","illinois;ohio;georgia;arizona;washington;colorado;hawaii;alaska","nevada;michigan;pennsylvania;massachusetts;new jersey;virginia;north carolina;tennessee;oregon;louisiana","utah;minnesota;wisconsin;missouri;indiana;kentucky;alabama;south carolina;maryland;oklahoma;kansas;maine","iowa;nebraska;arkansas;mississippi;new mexico;idaho;montana;connecticut;new hampshire;vermont;west virginia","delaware;rhode island;wyoming;north dakota;south dakota"]],
+["Name a U.S. state capital",["sacramento;austin;albany;boston;atlanta","denver;phoenix;honolulu;nashville;tallahassee;springfield","richmond;columbus;indianapolis;salt lake city;raleigh;baton rouge;oklahoma city","madison;lansing;harrisburg;trenton;olympia;salem;providence;hartford;annapolis;montgomery","santa fe;boise;carson city;cheyenne;helena;bismarck;pierre;lincoln;topeka;des moines;little rock","juneau;montpelier;augusta;concord;dover;frankfort;jefferson city;jackson;charleston;columbia;st. paul|saint paul"]],
+["Name a world capital city",["london;paris;tokyo;washington|washington dc;rome","berlin;madrid;moscow;beijing;ottawa;mexico city;cairo","canberra;athens;dublin;lisbon;amsterdam;seoul;new delhi|delhi;bangkok;buenos aires;vienna","stockholm;oslo;copenhagen;helsinki;prague;warsaw;budapest;brussels;nairobi;havana;lima;jerusalem","reykjavik;bern;kyiv|kiev;bucharest;manila;jakarta;hanoi;tehran;riyadh;santiago;bogota;brasilia;wellington;ankara","ulaanbaatar;thimphu;ouagadougou;tegucigalpa;ashgabat;nuku'alofa;funafuti;vaduz;valletta;tbilisi;yerevan;baku;antananarivo;windhoek;gaborone;asuncion;montevideo;paramaribo;bishkek;dushanbe;nay pyi taw|naypyidaw;male;port moresby;suva"]],
+["Name a city in Italy",["rome;venice;florence;milan","naples;pisa;sicily;verona;tuscany","bologna;turin;genoa;siena;palermo;amalfi;capri","lucca;positano;sorrento;bari;trieste;como;assisi;cinque terre","parma;modena;ravenna;perugia;bergamo;padua|padova;catania;taormina;orvieto;san gimignano","matera;lecce;mantua|mantova;ferrara;urbino;cortona;montepulciano;alberobello;ragusa;syracuse|siracusa;cagliari;aosta;bolzano;trento;ancona;spoleto;noto;vicenza;cremona;pienza"]],
+["Name a famous river",["nile;amazon;mississippi;thames","colorado;danube;seine;rio grande;ganges;hudson","yangtze;missouri;rhine;ohio;volga;tigris;euphrates;jordan","mekong;congo;zambezi;potomac;tiber;columbia;st. lawrence;yellow river|huang he;indus","niger;orinoco;murray;yukon;loire;elbe;shannon;snake;tennessee;arno","ob;yenisei;lena;amur;irrawaddy;brahmaputra;parana;okavango;limpopo;dnieper;vistula;oder;douro;ebro;tagus;po;rhone;liffey;mackenzie;fraser"]],
+["Name a mountain or mountain range",["everest|mount everest;rockies|rocky mountains;alps;himalayas","kilimanjaro;andes;appalachians;mount fuji|fuji;matterhorn","k2;denali|mckinley;mont blanc;mount rushmore;mount rainier;sierra nevada;pyrenees","mount st. helens;olympus|mount olympus;urals;atlas mountains;aconcagua;mount kenya;smoky mountains;mount whitney;mount hood","kangchenjunga;elbrus;mount vesuvius|vesuvius;etna;carpathians;dolomites;mount sinai;table mountain;pikes peak;mount washington;grand teton","annapurna;nanga parbat;lhotse;makalu;cho oyu;eiger;jungfrau;zugspitze;ben nevis;snowdon;mount ararat;mount kosciuszko;puncak jaya;vinson massif;mauna kea;cotopaxi;chimborazo;fitz roy;tian shan;hindu kush;karakoram;drakensberg;ruwenzori"]],
+["Name an island",["hawaii;ireland;jamaica;greenland;madagascar","cuba;iceland;puerto rico;bali;sicily;japan;manhattan;australia","tahiti;fiji;maui;crete;sardinia;corsica;aruba;bermuda;long island;new zealand","santorini;mykonos;capri;ibiza;mallorca|majorca;barbados;bahamas;martha's vineyard;nantucket;key west;oahu;galapagos","borneo;sumatra;java;tasmania;zanzibar;malta;cyprus;st. lucia;bora bora;easter island;isle of skye;sri lanka;taiwan","kauai;lanai;molokai;rhodes;corfu;madeira;azores;svalbard;reunion;mauritius;seychelles;socotra;lord howe;pitcairn;tristan da cunha;mackinac;orcas;hokkaido;okinawa;jeju;palawan;lombok;komodo;guernsey;jersey;iona;skye;lindisfarne;herm;sark"]],
+["Name something you'd see in Paris",["eiffel tower;louvre;arc de triomphe;notre dame","seine;mona lisa;champs-elysees;sacre-coeur|sacre coeur;moulin rouge","montmartre;versailles;musee d'orsay|orsay;pompidou|centre pompidou;croissants|croissant;cafes|cafe","louvre pyramid|pyramid;luxembourg gardens;tuileries;pont neuf;catacombs;latin quarter;pantheon;invalides|les invalides","sainte-chapelle;place de la concorde;opera garnier|palais garnier;marais;shakespeare and company;pere lachaise;bateaux mouches;galeries lafayette","musee rodin|rodin museum;orangerie;canal saint-martin;promenade plantee|coulee verte;bouquinistes;la defense;grande arche;palais royal;buttes chaumont;conciergerie;place des vosges;wallace fountain;vendome column;metro entrance|art nouveau metro;love locks;hotel de ville;deux magots;cafe de flore"]],
+["Name a famous landmark in the United States",["statue of liberty;grand canyon;mount rushmore;golden gate bridge","white house;empire state building;hollywood sign;times square;lincoln memorial","space needle;gateway arch;niagara falls;yellowstone;washington monument;alcatraz;las vegas strip","brooklyn bridge;liberty bell;hoover dam;central park;old faithful;disney world;capitol|us capitol;pearl harbor","willis tower|sears tower;french quarter;alamo;graceland;independence hall;monument valley;yosemite;the bean|cloud gate","devil's tower|devils tower;crazy horse memorial;carhenge;cadillac ranch;biltmore;hearst castle;taos pueblo;mesa verde;arches;bryce canyon;antelope canyon;delicate arch;coit tower;flatiron building;chrysler building;mackinac bridge;fenway park;wrigley field;corn palace;winchester mystery house;stone mountain"]],
+["Name a famous building or structure in the world",["eiffel tower;great wall of china|great wall;pyramids|great pyramid;taj mahal;colosseum","big ben;leaning tower of pisa;sydney opera house;statue of liberty;burj khalifa","stonehenge;parthenon;machu picchu;christ the redeemer;kremlin;buckingham palace;sagrada familia","petra;angkor wat;notre dame;st. peter's basilica;acropolis;forbidden city;tower bridge;hagia sophia","chichen itza;neuschwanstein;alhambra;versailles;petronas towers;cn tower;golden temple;westminster abbey;brandenburg gate","borobudur;potala palace;kinkaku-ji|golden pavilion;mont saint-michel;meteora;shwedagon;bagan;prambanan;lalibela;great mosque of djenne|djenne;abu simbel;persepolis;hallstatt;palace of westminster;atomium;guggenheim bilbao;burj al arab;marina bay sands;space needle;sky tower;taipei 101;shard"]],
+["Name a national park",["yellowstone;yosemite;grand canyon;zion","glacier;grand teton;great smoky mountains|smokies;everglades;rocky mountain;acadia","arches;bryce canyon;joshua tree;olympic;sequoia;denali;mount rainier","badlands;shenandoah;death valley;canyonlands;redwood;crater lake;hawaii volcanoes;big bend","capitol reef;mesa verde;carlsbad caverns;petrified forest;saguaro;white sands;kings canyon;great sand dunes;banff;jasper","isle royale;voyageurs;dry tortugas;congaree;gates of the arctic;kobuk valley;lassen volcanic;great basin;north cascades;pinnacles;wind cave;theodore roosevelt;black canyon of the gunnison;guadalupe mountains;biscayne;channel islands;haleakala;new river gorge;cuyahoga valley;indiana dunes;torres del paine;kruger;serengeti;fiordland"]],
+["Name a desert",["sahara;mojave;gobi","kalahari;sonoran;death valley;arabian","atacama;antarctica|antarctic;great basin;chihuahuan;namib","thar;painted desert;great victoria;outback;negev;sinai","taklamakan;karakum;kyzylkum;simpson;patagonian;syrian;rub' al khali|empty quarter;arctic","dasht-e kavir;dasht-e lut|lut;gibson;tanami;great sandy;danakil;ordos;badain jaran;colorado desert;owyhee;red desert;black rock;white desert;wadi rum;registan"]],
+["Name a famous ship",["titanic;mayflower;santa maria","lusitania;queen mary;noah's ark|ark;uss constitution|old ironsides","bismarck;niña|nina;pinta;uss arizona;endeavour;black pearl;enterprise","hms victory;beagle;bounty;edmund fitzgerald;queen elizabeth 2|qe2;mary rose;cutty sark","vasa;argo;golden hind;endurance;essex;uss missouri;yamato;andrea doria;carpathia;britannic","hms terror;erebus;flying dutchman;pequod;nautilus;mary celeste;whydah;queen anne's revenge;batavia;kon-tiki;ra ii;amistad;uss monitor;css virginia;hms dreadnought;fram;calypso;rainbow warrior;exxon valdez;wilhelm gustloff;olympic"]],
+["Name a U.S. president",["george washington|washington;abraham lincoln|lincoln;barack obama|obama;john f. kennedy|jfk|kennedy","thomas jefferson|jefferson;ronald reagan|reagan;theodore roosevelt|teddy roosevelt;franklin roosevelt|fdr|franklin d. roosevelt;bill clinton|clinton;george w. bush","richard nixon|nixon;jimmy carter|carter;john adams;george h. w. bush;dwight eisenhower|eisenhower|ike;harry truman|truman","andrew jackson|jackson;james madison|madison;ulysses s. grant|grant;woodrow wilson|wilson;lyndon johnson|lbj;gerald ford|ford","james monroe|monroe;john quincy adams;herbert hoover|hoover;calvin coolidge|coolidge;william mckinley|mckinley;william howard taft|taft","chester arthur;millard fillmore;franklin pierce;james buchanan;rutherford b. hayes|hayes;james garfield|garfield;benjamin harrison;william henry harrison;john tyler|tyler;zachary taylor;james k. polk|polk;martin van buren|van buren;grover cleveland|cleveland;warren harding|harding;andrew johnson"]],
+["Name a famous scientist",["albert einstein|einstein;isaac newton|newton;marie curie|curie","charles darwin|darwin;galileo;thomas edison|edison;nikola tesla|tesla;stephen hawking|hawking","louis pasteur|pasteur;gregor mendel|mendel;copernicus;benjamin franklin;alexander fleming|fleming;carl sagan|sagan","michael faraday|faraday;niels bohr|bohr;johannes kepler|kepler;jonas salk|salk;rosalind franklin;archimedes;neil degrasse tyson","richard feynman|feynman;max planck|planck;werner heisenberg|heisenberg;erwin schrodinger|schrodinger;edwin hubble|hubble;dmitri mendeleev|mendeleev;robert oppenheimer|oppenheimer;ada lovelace|lovelace;alan turing|turing","james clerk maxwell|maxwell;enrico fermi|fermi;lise meitner|meitner;emmy noether|noether;paul dirac|dirac;antoine lavoisier|lavoisier;robert hooke|hooke;tycho brahe|brahe;barbara mcclintock|mcclintock;chien-shiung wu;srinivasa ramanujan|ramanujan;carl linnaeus|linnaeus;alfred wegener|wegener;james watson;francis crick;lord kelvin|kelvin;ernest rutherford|rutherford;henrietta leavitt|leavitt;vera rubin"]],
+["Name a famous painter",["picasso|pablo picasso;van gogh|vincent van gogh;leonardo da vinci|da vinci|leonardo;michelangelo","monet|claude monet;rembrandt;salvador dali|dali;andy warhol|warhol;frida kahlo|frida","georgia o'keeffe|o'keeffe;jackson pollock|pollock;renoir;matisse;raphael;norman rockwell|rockwell;bob ross","cezanne;degas;botticelli;vermeer;edward hopper|hopper;gauguin;klimt;magritte;caravaggio;munch|edvard munch","kandinsky;seurat;manet;rothko;goya;el greco;titian;turner;whistler;basquiat;chagall;mondrian","bosch|hieronymus bosch;bruegel|brueghel;durer|albrecht durer;velázquez|velazquez;artemisia gentileschi|gentileschi;caspar david friedrich|friedrich;toulouse-lautrec;modigliani;egon schiele|schiele;paul klee|klee;joan miro|miro;jan van eyck|van eyck;tintoretto;sargent|john singer sargent;winslow homer|homer;hokusai;mary cassatt|cassatt;berthe morisot|morisot;hilma af klint;tamara de lempicka|lempicka"]],
+["Name a famous composer",["mozart;beethoven;bach","chopin;tchaikovsky;vivaldi;handel;brahms","debussy;strauss;wagner;schubert;haydn;verdi;puccini","rachmaninoff;mendelssohn;liszt;gershwin;stravinsky;dvorak;mahler;copland;john williams","ravel;grieg;sibelius;prokofiev;shostakovich;berlioz;elgar;holst;satie;bernstein","monteverdi;palestrina;purcell;telemann;scarlatti;rameau;gluck;rossini;bellini;donizetti;bizet;saint-saens;faure;mussorgsky;borodin;rimsky-korsakov;janacek;bartok;schoenberg;berg;webern;messiaen;ligeti;philip glass;steve reich;arvo part;hildegard of bingen;clara schumann"]],
+["Name a Shakespeare play",["romeo and juliet;hamlet;macbeth","othello;king lear;a midsummer night's dream|midsummer night's dream;julius caesar","the tempest|tempest;much ado about nothing;the merchant of venice|merchant of venice;twelfth night;the taming of the shrew|taming of the shrew","as you like it;richard iii;henry v;antony and cleopatra;a comedy of errors|comedy of errors","the winter's tale|winter's tale;richard ii;henry iv;coriolanus;the merry wives of windsor|merry wives of windsor;measure for measure;all's well that ends well","titus andronicus;timon of athens;troilus and cressida;pericles;cymbeline;love's labour's lost;the two gentlemen of verona|two gentlemen of verona;king john;henry vi;henry viii;the two noble kinsmen;edward iii"]],
+["Name a famous author",["shakespeare|william shakespeare;mark twain|twain;stephen king;j.k. rowling|jk rowling|rowling;charles dickens|dickens","jane austen|austen;ernest hemingway|hemingway;dr. seuss|dr seuss;edgar allan poe|poe;f. scott fitzgerald|fitzgerald;tolkien|j.r.r. tolkien","george orwell|orwell;john steinbeck|steinbeck;harper lee;maya angelou;agatha christie;toni morrison;leo tolstoy|tolstoy;c.s. lewis","virginia woolf|woolf;william faulkner|faulkner;emily bronte|charlotte bronte|bronte;herman melville|melville;kurt vonnegut|vonnegut;james patterson;danielle steel;john grisham|grisham","fyodor dostoevsky|dostoevsky;franz kafka|kafka;james joyce|joyce;oscar wilde|wilde;jack london;ray bradbury|bradbury;margaret atwood|atwood;gabriel garcia marquez|garcia marquez","italo calvino|calvino;jorge luis borges|borges;vladimir nabokov|nabokov;thomas pynchon|pynchon;w.g. sebald|sebald;clarice lispector|lispector;chinua achebe|achebe;haruki murakami|murakami;zora neale hurston|hurston;flannery o'connor;willa cather|cather;edith wharton|wharton;george eliot;thomas hardy;anton chekhov|chekhov;ivan turgenev|turgenev;marcel proust|proust;umberto eco|eco;kazuo ishiguro|ishiguro;ursula k. le guin|le guin"]],
+["Name a Greek god or goddess",["zeus;poseidon;hades;athena;aphrodite","apollo;ares;hermes;hera;artemis;hercules","dionysus;demeter;hephaestus;persephone;nike;eros;cronus|kronos","hestia;gaia;helios;selene;pan;nemesis;hecate|hekate;eos;uranus","hypnos;thanatos;nyx;iris;tyche;morpheus;asclepius;rhea;themis;atlas;prometheus","hebe;ganymede;eileithyia;mnemosyne;tethys;oceanus;hyperion;theia;phoebe;coeus;crius;erebus;chaos;tartarus;aether;hemera;pontus;boreas;zephyrus;notus;eurus;triton;proteus;nereus;metis;leto;dione;harmonia;aristaeus"]],
+["Name a planet, moon, or other body in our solar system",["earth;mars;jupiter;saturn;the moon|moon;sun","venus;mercury;neptune;uranus;pluto","titan;europa;io;ganymede;ceres;halley's comet","callisto;triton;phobos;deimos;enceladus;charon;asteroid belt","eris;makemake;haumea;vesta;pallas;oberon;titania;miranda;mimas;iapetus;kuiper belt","sedna;quaoar;orcus;gonggong;arrokoth;hyperion;rhea;dione;tethys;phoebe;ariel;umbriel;nereid;proteus;amalthea;himalia;hygiea;bennu;ryugu;oort cloud;psyche"]],
+["Name a constellation",["big dipper;orion;little dipper","ursa major;ursa minor;cassiopeia;leo;scorpio|scorpius","gemini;taurus;aries;pisces;virgo;sagittarius;cancer;libra;aquarius;capricorn|capricornus","pegasus;andromeda;draco;cygnus;perseus;hercules;lyra;southern cross|crux","canis major;canis minor;aquila;bootes;cepheus;centaurus;corona borealis;ophiuchus;auriga","monoceros;camelopardalis;vulpecula;sagitta;delphinus;lepus;columba;eridanus;carina;vela;puppis;pyxis;antlia;sculptor;fornax;caelum;horologium;reticulum;dorado;pictor;volans;chamaeleon;musca;triangulum;lacerta;lynx;coma berenices;serpens;scutum"]],
+["Name a chemical element",["oxygen;hydrogen;carbon;gold;iron","helium;nitrogen;silver;copper;sodium;calcium","aluminum|aluminium;lead;zinc;potassium;chlorine;neon;mercury;uranium;platinum","magnesium;sulfur|sulphur;phosphorus;silicon;nickel;tin;titanium;lithium;iodine;fluorine","argon;cobalt;chromium;plutonium;radium;tungsten;manganese;boron;krypton;xenon;radon;bromine;arsenic","beryllium;scandium;vanadium;gallium;germanium;selenium;rubidium;strontium;yttrium;zirconium;niobium;molybdenum;technetium;ruthenium;rhodium;palladium;cadmium;indium;antimony;tellurium;cesium|caesium;barium;lanthanum;cerium;neodymium;europium;gadolinium;hafnium;tantalum;rhenium;osmium;iridium;thallium;bismuth;polonium;astatine;francium;actinium;thorium;americium;einsteinium;nobelium;oganesson"]],
+["Name a part of the human body",["arm;leg;head;hand;foot;heart","eye;nose;mouth;ear;finger;brain;knee;stomach","elbow;shoulder;neck;lungs|lung;liver;kidney;toe;ankle;wrist;chin","spleen;pancreas;femur;tongue;eyebrow;skull;spine;rib;hip;thumb;navel|belly button","gallbladder;appendix;tibia;patella|kneecap;clavicle|collarbone;earlobe;diaphragm;thyroid;larynx;esophagus;trachea;sternum","uvula;philtrum;hyoid;coccyx|tailbone;scapula;cochlea;pinna;septum;lunula;frenulum;glabella;canthus;tragus;popliteal fossa|popliteus;xiphoid process|xiphoid;stapes;incus;malleus;vomer;hallux;pinky;cuticle;cerebellum;medulla"]],
+["Name a bone in the human body",["skull;femur;rib|ribs;spine","tibia;fibula;humerus;pelvis;jaw|jawbone;kneecap|patella","collarbone|clavicle;sternum;radius;ulna;vertebrae|vertebra;shoulder blade|scapula","tailbone|coccyx;sacrum;mandible;cranium;hip bone;metacarpals;metatarsals;phalanges","maxilla;zygomatic|cheekbone;hyoid;stapes|stirrup;incus|anvil;malleus|hammer;calcaneus|heel bone;talus","scaphoid;lunate;triquetrum;pisiform;trapezium;trapezoid;capitate;hamate;navicular;cuboid;cuneiform;vomer;ethmoid;sphenoid;lacrimal;palatine;occipital;parietal;temporal;frontal;ilium;ischium;pubis;atlas;axis;sesamoid"]],
+["Name a famous inventor or invention",["light bulb;telephone;airplane;wheel;internet","printing press;television|tv;computer;car|automobile;electricity","radio;steam engine;telegraph;camera;microwave;refrigerator","cotton gin;vaccine;penicillin;phonograph;typewriter;sewing machine;x-ray","velcro;post-it note;bifocals;lightning rod;barometer;thermometer;transistor;laser;jet engine","astrolabe;abacus;cuneiform;spinning jenny;flying shuttle;seed drill;difference engine;jacquard loom;stethoscope;ophthalmoscope;theremin;kinetoscope;zipper;safety pin;bessemer process;dynamite;vulcanized rubber;slinky;kevlar;teflon;super glue"]],
+["Name a famous explorer",["christopher columbus|columbus;lewis and clark|lewis|clark;marco polo;neil armstrong","ferdinand magellan|magellan;vasco da gama|da gama;amelia earhart|earhart;leif erikson","hernan cortes|cortes;francisco pizarro|pizarro;james cook|captain cook;jacques cousteau|cousteau;sacagawea;ponce de leon","hernando de soto|de soto;henry hudson|hudson;roald amundsen|amundsen;ernest shackleton|shackleton;edmund hillary|hillary;tenzing norgay|tenzing","john cabot|cabot;jacques cartier|cartier;samuel de champlain|champlain;robert peary|peary;matthew henson;david livingstone|livingstone;zheng he;ibn battuta","abel tasman|tasman;vitus bering|bering;robert falcon scott|scott;fridtjof nansen|nansen;mary kingsley;gertrude bell;isabella bird;alexander von humboldt|humboldt;john wesley powell;zebulon pike;jedediah smith;william clark;bartolomeu dias|dias;amerigo vespucci|vespucci;giovanni da verrazzano|verrazzano;mungo park;richard burton;john hanning speke|speke;xuanzang;erik the red;pytheas"]],
+["Name an ancient civilization",["egyptians|egypt|ancient egypt;romans|rome|ancient rome;greeks|greece|ancient greece;maya|mayans","aztecs|aztec;incas|inca;chinese|ancient china;mesopotamia","persians|persia;vikings;babylonians|babylon;sumerians|sumer;phoenicians;celts","olmecs|olmec;etruscans;carthage|carthaginians;indus valley|harappan;assyrians;hittites;minoans","mycenaeans;nubia|nubians|kush;byzantines|byzantine empire;akkadians|akkad;khmer;mongols;ottomans","zapotec;toltec;moche;nazca|nasca;chavin;tiwanaku;wari;norte chico|caral;aksum|axum;elamites;urartu;scythians;sogdians;nabataeans;hyksos;hurrians;mitanni;dilmun;jomon;shang;zhou;puebloans|anasazi;mississippians|cahokia;garamantes;great zimbabwe"]],
+["Name a famous battle or war",["civil war;world war ii|ww2|world war 2;world war i|ww1|world war 1;revolutionary war|american revolution","gettysburg;d-day|normandy;pearl harbor;vietnam war|vietnam;korean war","waterloo;alamo;battle of the bulge;little bighorn;iwo jima;trojan war;hastings","stalingrad;midway;antietam;bunker hill;yorktown;lexington and concord;war of 1812;hundred years war;crimean war","thermopylae;marathon;agincourt;trafalgar;okinawa;guadalcanal;verdun;the somme|somme;gallipoli;saratoga","cannae;zama;actium;tours;lepanto;plassey;austerlitz;borodino;sedan;tannenberg;jutland;ypres;passchendaele;el alamein;kursk;leyte gulf;dien bien phu;chancellorsville;shiloh;vicksburg;fredericksburg;bosworth;bannockburn;culloden;salamis;issus;gaugamela;manzikert;ain jalut"]],
+["Name something associated with ancient Egypt",["pyramids|pyramid;mummy|mummies;pharaoh;sphinx;nile","king tut|tutankhamun;cleopatra;hieroglyphics|hieroglyphs;tomb;sarcophagus","papyrus;scarab;ankh;rosetta stone;valley of the kings;giza;ra","anubis;osiris;isis;horus;ramses|ramesses;nefertiti;canopic jar;obelisk","cartouche;book of the dead;eye of horus;thoth;bastet;hatshepsut;akhenaten;imhotep;karnak;luxor;abu simbel","djoser;step pyramid;saqqara;amarna;deir el-medina;ka;ba;shabti|ushabti;was scepter;djed pillar;nemes headdress;uraeus;khepri;ma'at|maat;sekhmet;hathor;sobek;ptah;amun;seth|set;faiyum portraits;senet;natron;menes|narmer"]],
+["Name a sport played with a ball",["soccer|football;basketball;baseball;tennis;golf","volleyball;american football;softball;bowling;rugby","cricket;hockey|field hockey;ping pong|table tennis;dodgeball;kickball;pickleball;racquetball","water polo;lacrosse;handball;squash;polo;billiards|pool;badminton","croquet;bocce;netball;jai alai;wallyball;korfball;four square","sepak takraw;hurling;gaelic football;pelota;pesapallo;kabaddi;shinty;bandy;underwater rugby;goalball;tchoukball;fistball;roque;pall mall;rounders;stoolball;buzkashi;chinlone;calcio storico;real tennis"]],
+["Name an Olympic sport",["swimming;gymnastics;track and field|athletics;basketball;soccer","figure skating;skiing;diving;boxing;volleyball;tennis;wrestling","ice hockey|hockey;snowboarding;cycling;rowing;fencing;weightlifting;archery;bobsled","judo;taekwondo;sailing;equestrian;triathlon;curling;luge;speed skating;water polo;surfing;skateboarding","biathlon;skeleton;modern pentathlon;canoe|kayak;handball;badminton;table tennis;shooting;trampoline;beach volleyball","nordic combined;ski jumping;freestyle skiing;synchronized swimming|artistic swimming;rhythmic gymnastics;sport climbing|climbing;breaking|breakdancing;bmx;mountain biking;marathon swimming;decathlon;heptathlon;steeplechase;hammer throw;pole vault;race walking;karate;softball;baseball;lacrosse;cricket;rugby sevens"]],
+["Name something you'd find in a kitchen",["refrigerator|fridge;stove;oven;sink;microwave","toaster;knife;spoon;fork;plate;pan;pot;dishwasher","blender;spatula;cutting board;kettle;colander;whisk;ladle;coffee maker","can opener;measuring cup;rolling pin;grater;peeler;tongs;oven mitt;apron;mixer","mortar and pestle;mandoline;zester;dutch oven;wok;salad spinner;garlic press;sieve|strainer;trivet;baster","chinois;tamis;bain-marie;microplane;spurtle;mezzaluna;ricer;pastry blender;bench scraper;cleaver;poultry shears;egg separator;cake tester;madeleine pan;tagine;cocotte;sous vide;dumbwaiter;lazy susan;bread box"]],
+["Name something you'd find in a bathroom",["toilet;sink;shower;bathtub|tub;towel;toothbrush","mirror;toothpaste;soap;toilet paper;shampoo;hairbrush","razor;bath mat;shower curtain;hair dryer;comb;floss;plunger;scale","cotton swab|q-tip;conditioner;lotion;mouthwash;medicine cabinet;deodorant;tissues;loofah","bidet;tweezers;nail clipper;towel rack;toilet brush;hamper;washcloth;rubber duck","pumice stone;bath salts;shaving cream;aftershave;tongue scraper;nail file;cuticle pusher;shower cap;squeegee;bath bomb;vanity;toilet roll holder;exhaust fan;grab bar;neti pot;bathrobe"]],
+["Name something you'd bring to the beach",["towel;sunscreen;umbrella;sunglasses;swimsuit|bathing suit","bucket;shovel;cooler;chair|beach chair;hat;water;book","frisbee;beach ball;flip flops;snacks;sandwiches;boogie board;surfboard","snorkel;goggles;volleyball;radio|speaker;blanket;kite;magazine;aloe","tent;windbreak;sand toys;metal detector;fishing rod;floaties;paddleboard;kayak","sarong;cabana;parasol;shell bag;bocce set;skimboard;rash guard;dry bag;wagon;spikeball;trowel;binoculars;tide chart;baby powder;wetsuit"]],
+["Name a board game",["monopoly;chess;scrabble;checkers;clue|cluedo","candy land;sorry;trivial pursuit;the game of life|life;risk;battleship;connect four","backgammon;chutes and ladders;operation;guess who;mouse trap;trouble;pictionary;yahtzee","settlers of catan|catan;ticket to ride;stratego;othello;mancala;parcheesi;go;boggle;apples to apples","pandemic;carcassonne;scattergories;balderdash;taboo;mastermind;cranium;hungry hungry hippos;axis and allies;diplomacy","agricola;puerto rico;terraforming mars;wingspan;azul;codenames;dominion;twilight imperium;power grid;small world;splendor;7 wonders;gloomhaven;brass;tigris and euphrates;acquire;shogi;xiangqi;hnefatafl;senet;pachisi;crokinole;carrom;nine men's morris;halma;chinese checkers"]],
+["Name a card game",["poker;blackjack;solitaire;go fish;uno","war;rummy;crazy eights;old maid;spades;hearts;bridge","gin rummy|gin;cribbage;euchre;canasta;slapjack;spoons;pinochle;texas hold'em","baccarat;president;speed;egyptian ratscrew;bullshit|cheat;spit;skip-bo;phase 10;memory|concentration","whist;bezique;piquet;klondike;freecell;spider;pyramid;oh hell;mau;durak;sheepshead","skat;belote;tarot;briscola;scopa;cassino;ecarte;faro;bourre;schafkopf;jass;mus;tute;truco;hanafuda;big two;tien len;dou dizhu;mahjong;cuarenta;kemps;nertz;ratuki;set;dutch blitz;rook"]],
+["Name a musical instrument",["piano;guitar;drums;violin;flute","trumpet;saxophone;clarinet;cello;harp;bass;ukulele","trombone;tuba;harmonica;banjo;accordion;xylophone;french horn;oboe;keyboard","viola;bassoon;mandolin;tambourine;triangle;organ;cymbals;bagpipes;recorder;piccolo","harpsichord;sitar;didgeridoo;marimba;glockenspiel;bongo;timpani;steel drum;kazoo;lute;dulcimer;cornet","theremin;hurdy-gurdy;ocarina;erhu;koto;shamisen;balalaika;bouzouki;oud;tabla;mridangam;kora;mbira|kalimba;zither;celesta;contrabassoon;euphonium;sousaphone;flugelhorn;shawm;sackbut;crumhorn;ondes martenot;hang drum|handpan;cajon;djembe;shakuhachi;duduk;guzheng;pipa;nyckelharpa"]],
+["Name a color",["red;blue;green;yellow;purple;orange;black;white","pink;brown;gray|grey;violet;gold;silver","turquoise;navy;teal;maroon;beige;lavender;indigo;magenta;cyan","burgundy;tan;olive;coral;peach;mint;lime;crimson;scarlet;ivory;aqua;salmon","chartreuse;mauve;periwinkle;taupe;ochre;vermilion;cerulean;fuchsia;amber;azure;lilac;khaki;sienna;mustard","puce;gamboge;viridian;heliotrope;celadon;coquelicot;smaragdine;xanadu;falu red;zaffre;glaucous;wenge;sarcoline;feldgrau;aureolin;cinnabar;eburnean;razzmatazz;isabelline;chamoisee;vantablack;byzantium;carmine;cobalt;ultramarine;sepia;umber"]],
+["Name a shape",["circle;square;triangle;rectangle;star","oval;heart;diamond;pentagon;hexagon;octagon","cube;sphere;cylinder;cone;pyramid;trapezoid;rhombus;parallelogram","crescent;cross;arrow;spiral;ellipse;prism;heptagon;decagon","dodecahedron;tetrahedron;octahedron;icosahedron;torus;nonagon;kite;semicircle;trefoil","rhombicosidodecahedron;deltoid;annulus;lune;cardioid;lemniscate;hendecagon;tesseract;reuleaux triangle;mobius strip;klein bottle;frustum;gnomon;quatrefoil;vesica piscis;astroid;hypocycloid;catenoid;paraboloid"]],
+["Name a word that rhymes with cat",["hat;bat;rat;mat;sat;fat","flat;that;pat;chat;vat;splat","brat;spat;gnat;slat;scat;tat","format;combat;acrobat;doormat;diplomat;thermostat;aristocrat","habitat;democrat;bureaucrat;laundromat;copycat;wildcat;nonfat;tomcat;begat","autocrat;technocrat;plutocrat;hydrostat;rheostat;heliostat;cravat;caveat;ziggurat;muskrat;ratatat;pussycat;hellcat;polecat;kittycat;aerostat;dingbat;fiat;mazurkat;cervelat;samizdat"]],
+["Name a word that starts with Z",["zoo;zebra;zero;zipper;zip","zone;zombie;zigzag;zucchini;zap;zest","zeal;zinc;zodiac;zen;zany;zoom;zilch","zenith;zeppelin;zinnia;zircon;zoology;zygote;zebu","zealot;zephyr;zither;ziggurat;zucchetto;zeitgeist;zydeco","zymurgy;zugzwang;zibeline;zarf;zemstvo;zoetrope;zori;zabaglione;zaftig;zloty;zarzuela;zooid;zwieback;zinfandel;zygomatic;zymase;zoysia;zaibatsu;zenana"]],
+["Name a word with a double letter",["book;apple;ball;tree;moon;balloon;letter","coffee;happy;little;summer;dinner;bubble;cookie;yellow","committee;mississippi;success;address;bottle;puzzle;jazz;wood","accommodate;bookkeeper;necessary;possession;embarrass;millennium;occurrence","tattoo;raccoon;hullabaloo;giraffe;aardvark;vacuum;skiing;muumuu","subbookkeeper;zyzzyva;savvy;navvy;bevvy;divvy;skivvy;flivver;powwow;chukka;hajj;bazaar;reeve;fluffiness;assessee"]],
+["Name something that's yellow",["banana;sun;lemon;school bus;corn","sunflower;taxi|taxicab;rubber duck;pencil;cheese;mustard;egg yolk|yolk","canary;daffodil;butter;pineapple;bumblebee;smiley face;caution sign","dandelion;minion;pikachu;spongebob;big bird;tennis ball;highlighter;goldfinch","post-it note;legal pad;yellow pages;saffron;yield sign;buttercup;marigold;tulip","canola field;goldenrod;forsythia;mimosa flower;turmeric;sulfur;topaz;citrine;yellow jersey|maillot jaune;yellow submarine;brimstone butterfly;yellow-bellied sapsucker;mango flesh;caution tape;hard hat;hi-vis vest;school bus yellow"]],
+["Name something that's round",["ball;wheel;coin;plate;pizza;sun;moon","clock;orange;cookie;donut|doughnut;button;ring;bubble;globe","tire;frisbee;pancake;bagel;marble;pearl;record;cd;hula hoop","dartboard;manhole cover;eyeball;tortilla;lifesaver;compass;wreath;roulette wheel","steering wheel;porthole;lens;hubcap;tambourine;drum;zero;bowl;dime","oculus;rose window;millstone;quoit;gong;bundt cake;rondel;cymbal;lazy susan;crop circle;yurt;igloo;dharma wheel;ferris wheel;shield;bezel;washer;o-ring;macaron;arena"]],
+["Name something with wheels",["car;bike|bicycle;bus;truck;skateboard","train;motorcycle;wagon;scooter;stroller;wheelchair;shopping cart|cart","roller skates;tricycle;wheelbarrow;suitcase;van;tractor","office chair;trolley;tank;golf cart;segway;dolly|hand truck;rollerblades","rickshaw;unicycle;chariot;caboose;cannon;gurney;forklift;go-kart","penny-farthing;velocipede;hansom cab;stagecoach;conestoga wagon;mars rover;walker;tea trolley;baby buggy;buckboard;landau;brougham;tuk-tuk;sulky;prairie schooner;rollator;zamboni"]],
+["Name something that has keys",["piano;keyboard;computer;car","lock;door;laptop;typewriter;house","map;organ;calculator;phone;accordion;answer key","safe;padlock;diary;treasure chest;atm;synthesizer","harpsichord;saxophone;clarinet;flute;cash register;ignition;telegraph","florida keys;celesta;clavichord;harmonium;melodica;glockenspiel;cipher;legend;dichotomous key;janitor;locksmith;mbira;carillon;virginal;spinet;music box;wind-up toy;clock"]],
+["Name something you plug in",["phone charger|charger;lamp;tv|television;computer;toaster","microwave;refrigerator;vacuum;hair dryer;blender;fan","coffee maker;iron;printer;laptop;space heater;electric car;washing machine","curling iron;christmas lights;nightlight;router;slow cooker|crock pot;kettle;dryer","humidifier;air purifier;aquarium pump;electric blanket;game console;amplifier;air fryer","soldering iron;sewing machine;heated towel rack;dehumidifier;sous vide;bread machine;label maker;lava lamp;electric toothbrush;chest freezer;kiln;massage chair;aroma diffuser;heating pad;waffle iron;electric guitar;sump pump;ham radio"]],
+["Name a job that requires a uniform",["police officer|cop|police;firefighter;nurse;doctor;soldier","chef;pilot;mail carrier|mailman;flight attendant;security guard;waiter|waitress","judge;astronaut;referee;paramedic;sailor;marine;scrub tech","bus driver;train conductor;nanny;zookeeper;park ranger;dentist;butler;bellhop","jockey;janitor;lifeguard;crossing guard;usher;doorman;mechanic;umpire","beefeater|yeoman warder;swiss guard;mountie;bobby;chimney sweep;matador;queen's guard;ice hockey linesman;croupier;sommelier;scuba instructor;pit crew;boatswain;marching band;flight surgeon"]],
+["Name something associated with Halloween",["pumpkin|jack-o'-lantern;costume;candy;ghost;witch;trick or treat","skeleton;bat;black cat;vampire;zombie;haunted house;spider","mummy;werewolf;frankenstein;broomstick;cauldron;candy corn;graveyard|cemetery","scarecrow;mask;spider web|cobweb;tombstone;full moon;owl;costume party;apple bobbing","hayride;corn maze;dracula;caramel apple;banshee;goblin;ouija board;monster mash","samhain;all hallows eve;dia de los muertos;soul cakes;guising;barmbrack;colcannon;snap-apple night;souling;mischief night;devil's night;will-o'-the-wisp;headless horseman;nosferatu;sleepy hollow;witch's hat;black candle;wolfsbane"]],
+["Name something associated with Christmas",["tree|christmas tree;santa|santa claus;presents|gifts;snow;reindeer;ornaments","stocking;candy cane;elf|elves;wreath;snowman;lights;rudolph;carols","mistletoe;eggnog;gingerbread;north pole;sleigh;nativity;star;angel;bells","holly;poinsettia;nutcracker;tinsel;fruitcake;yule log;advent calendar;frosty","grinch;scrooge;three wise men|magi;frankincense;myrrh;partridge in a pear tree;chimney;sugar plum","krampus;befana;wassail;boxing day;epiphany;twelfth night;julbock|yule goat;tomte;nisse;sinterklaas;panettone;stollen;bûche de noël|buche de noel;figgy pudding;christingle;feast of seven fishes;posada;parol;zwarte piet;lussekatter;kutia;julbord"]],
+["Name a famous duo",["batman and robin;romeo and juliet;mario and luigi;tom and jerry;peanut butter and jelly","bonnie and clyde;laurel and hardy;lewis and clark;sonny and cher;bert and ernie","simon and garfunkel;abbott and costello;thelma and louise;mickey and minnie;sherlock and watson|holmes and watson","ben and jerry;hall and oates;penn and teller;siegfried and roy;cheech and chong;ren and stimpy;beavis and butthead","lennon and mccartney;rodgers and hammerstein;gilbert and sullivan;starsky and hutch;cagney and lacey;key and peele","lerner and loewe;kander and ebb;martin and lewis;nichols and may;burns and allen;rowan and martin;flanders and swann;watson and crick;marx and engels;procter and gamble;hewlett and packard;rolls and royce;currier and ives;barnum and bailey;tweedledum and tweedledee;castor and pollux;romulus and remus"]],
+["Name a Disney animated movie",["the lion king|lion king;frozen;aladdin;cinderella;snow white","the little mermaid|little mermaid;beauty and the beast;moana;tangled;toy story;bambi","mulan;pocahontas;dumbo;peter pan;sleeping beauty;finding nemo;encanto;zootopia","101 dalmatians;lady and the tramp;the jungle book|jungle book;pinocchio;hercules;tarzan;lilo and stitch;up;coco","the hunchback of notre dame|hunchback;the aristocats|aristocats;robin hood;the rescuers|rescuers;oliver and company;the princess and the frog|princess and the frog;big hero 6;wreck-it ralph","the black cauldron|black cauldron;the great mouse detective|great mouse detective;fantasia;the sword in the stone|sword in the stone;atlantis;treasure planet;home on the range;brother bear;chicken little;meet the robinsons;bolt;the fox and the hound|fox and the hound;the emperor's new groove|emperor's new groove;dinosaur;raya and the last dragon;strange world;wish;saludos amigos;the three caballeros|three caballeros;melody time;fun and fancy free"]],
+["Name a Beatles song",["hey jude;yesterday;let it be;yellow submarine","here comes the sun;come together;all you need is love;help;twist and shout;i want to hold your hand","penny lane;strawberry fields forever;a hard day's night;eleanor rigby;blackbird;in my life;something","hello goodbye;love me do;can't buy me love;she loves you;lucy in the sky with diamonds;ob-la-di ob-la-da;get back","across the universe;while my guitar gently weeps;the long and winding road;ticket to ride;norwegian wood;day tripper;paperback writer;revolution","tomorrow never knows;i am the walrus;happiness is a warm gun;dear prudence;rain;taxman;for no one;here there and everywhere;savoy truffle;mother nature's son;julia;i've just seen a face;the ballad of john and yoko;hey bulldog;old brown shoe;you've got to hide your love away;nowhere man;michelle;girl;martha my dear;octopus's garden;why don't we do it in the road"]],
+["Name a TV sitcom",["friends;seinfeld;the office|office;i love lucy","cheers;frasier;full house;the simpsons|simpsons;modern family;big bang theory|the big bang theory","how i met your mother;parks and recreation|parks and rec;brooklyn nine-nine;the golden girls|golden girls;everybody loves raymond;family guy","m*a*s*h|mash;happy days;the brady bunch|brady bunch;schitt's creek;that '70s show|that 70s show;two and a half men;30 rock","arrested development;the fresh prince of bel-air|fresh prince;scrubs;taxi;all in the family;the jeffersons;three's company;curb your enthusiasm;it's always sunny in philadelphia","newhart;barney miller;wkrp in cincinnati;the mary tyler moore show|mary tyler moore;get smart;green acres;the dick van dyke show|dick van dyke;car 54;gilligan's island;the munsters;the addams family;night court;news radio|newsradio;community;spaced;fawlty towers;father ted;the good place;abbott elementary;what we do in the shadows;veep;detroiters"]],
+["Name a famous magician or magic trick",["houdini|harry houdini;david copperfield;pulling a rabbit out of a hat|rabbit out of a hat;sawing a woman in half|sawing someone in half","card trick;disappearing act;david blaine;criss angel;penn and teller;levitation","escape act;mind reading;the vanishing coin;cups and balls;linking rings;straitjacket escape","the bullet catch|bullet catch;siegfried and roy;doug henning;lance burton;mark wilson;the zombie ball","chinese water torture cell;the indian rope trick|indian rope trick;three card monte;ambitious card;metamorphosis;dynamo","robert-houdin;harry blackstone;howard thurston;dai vernon;ricky jay;derren brown;shin lim;the miser's dream;pepper's ghost;the zig zag girl;the floating light bulb;the ball and vase;erdnase;the elmsley count;the twisting of the aces;chung ling soo;jasper maskelyne;kellar"]],
+["Name a flower",["rose;tulip;daisy;sunflower;lily","orchid;daffodil;carnation;lavender;dandelion;violet","lilac;hydrangea;peony;marigold;iris;poppy;chrysanthemum|mum;jasmine;magnolia","gardenia;hibiscus;geranium;petunia;azalea;begonia;zinnia;pansy;snapdragon;lotus","camellia;dahlia;foxglove;gladiolus;wisteria;freesia;anemone;ranunculus;bluebell;morning glory;gerbera;aster","protea;strelitzia|bird of paradise;edelweiss;hellebore;scabiosa;delphinium;larkspur;columbine;heliotrope;amaryllis;agapanthus;plumeria|frangipani;bougainvillea;anthurium;clematis;cosmos;trillium;lupine|lupin;nasturtium;calendula;gentian;corpse flower|rafflesia;ixora"]],
+["Name a tree",["oak;pine;maple;palm;apple tree","birch;willow;redwood;christmas tree;cherry tree;elm;spruce","sequoia;cedar;aspen;dogwood;magnolia;walnut;fir;cypress;banyan","sycamore;poplar;beech;ash;hickory;chestnut;eucalyptus;baobab;olive;juniper;hemlock","ginkgo;larch;linden|lime tree|basswood;mahogany;teak;acacia;jacaranda;sassafras;tulip tree;cottonwood;yew;alder","dragon blood tree;bristlecone pine;monkey puzzle;wollemi pine;joshua tree;kapok;ceiba;ironwood;hornbeam;rowan|mountain ash;hawthorn;sweetgum;tupelo;catalpa;osage orange;paperbark;quaking aspen;dawn redwood;cork oak;rainbow eucalyptus;hackberry;blackthorn;mopane;marula"]],
+["Name a gemstone",["diamond;ruby;emerald;sapphire","pearl;amethyst;opal;topaz;jade","garnet;turquoise;aquamarine;onyx;quartz;peridot","citrine;tanzanite;amber;jasper;lapis lazuli|lapis;moonstone;tourmaline;coral","alexandrite;morganite;agate;obsidian;zircon;spinel;malachite;bloodstone;tiger's eye|tigers eye","benitoite;painite;taaffeite;grandidierite;jadeite;kunzite;iolite;chrysoberyl;sunstone;labradorite;rhodochrosite;sodalite;chrysoprase;carnelian;larimar;ammolite;musgravite;red beryl|bixbite;demantoid;tsavorite;spessartine;hiddenite;sugilite;charoite"]],
+["Name a type of footwear",["sneakers|sneaker;boots|boot;sandals|sandal;heels|high heels;flip flops","slippers;loafers;flats;crocs;cleats;running shoes","moccasins;clogs;wedges;stilettos;rain boots|wellies|wellingtons;cowboy boots;oxfords","espadrilles;mules;pumps;platforms;hiking boots;slingbacks;boat shoes|docksiders;uggs","mary janes;brogues;chelsea boots;ballet flats;huaraches;jellies;birkenstocks;galoshes;snowshoes","geta;zori;sabots;jutti|mojari;opanci;tabi;chopines;pattens;buskins;brothel creepers;winklepickers;monk straps;desert boots;jodhpur boots;mukluks;kamik;waraji;poulaines;caligae;espadrille;valenki"]],
+["Name a hat",["baseball cap|cap;cowboy hat;beanie;top hat","sombrero;fedora;bucket hat;visor;hard hat;crown","beret;bowler|derby;sun hat;party hat;chef's hat|toque;helmet;trucker hat","panama hat;trilby;stetson;fez;turban;bonnet;newsboy cap;tiara","pork pie hat;deerstalker;boater;cloche;balaclava;ushanka;beefeater;pillbox;tam o'shanter","tricorn;bicorne;busby;kepi;shako;mitre;zucchetto;kippah|yarmulke;kufi;tarboosh;toque blanche;homburg;akubra;fascinator;montera;capotain;coif;gat;songkok;tam;mortarboard;boonie;pith helmet;glengarry;balmoral"]],
+["Name a type of dance",["ballet;tap;hip hop;salsa;waltz","tango;swing;breakdance|breakdancing;jazz;line dancing;square dance","cha-cha|cha cha;foxtrot;samba;flamenco;belly dance;polka;disco;irish dance|riverdance","rumba;jive;lindy hop;mambo;quickstep;merengue;bachata;zumba;hula;twist","charleston;paso doble;macarena;electric slide;jitterbug;can-can;moonwalk;contra dance;morris dance","bharatanatyam;kathak;odissi;kabuki;butoh;haka;sirtaki;hora;tarantella;mazurka;polonaise;czardas;schuhplattler;capoeira;lambada;kizomba;kuduro;voguing;krumping;popping;locking;clogging;bolero;fandango;jota;sevillanas;hopak;kazachok;bon odori;lion dance"]],
+["Name a famous painting",["mona lisa;the starry night|starry night;the last supper|last supper;the scream|scream","the birth of venus|birth of venus;american gothic;girl with a pearl earring;the persistence of memory|melting clocks;water lilies","the creation of adam|creation of adam|sistine chapel;guernica;the night watch|night watch;whistler's mother;sunflowers;the kiss","the great wave|great wave off kanagawa;nighthawks;a sunday afternoon on the island of la grande jatte|la grande jatte;las meninas;the son of man;impression sunrise","the garden of earthly delights;the school of athens;liberty leading the people;the raft of the medusa;the arnolfini portrait;the hay wain;washington crossing the delaware;christina's world","the ambassadors;the hunters in the snow;the third of may 1808|third of may;wanderer above the sea of fog;the fighting temeraire;olympia;luncheon on the grass|le dejeuner sur l'herbe;ophelia;saturn devouring his son;the anatomy lesson;the swing;the gross clinic;madame x;nude descending a staircase;broadway boogie woogie;black square;the treachery of images;the lovers;the card players;bal du moulin de la galette"]],
+["Name a musical (stage show)",["hamilton;the lion king|lion king;cats;wicked;les miserables|les mis","phantom of the opera|the phantom of the opera;grease;chicago;the sound of music|sound of music;rent;mamma mia","west side story;hairspray;annie;the wizard of oz;fiddler on the roof;oklahoma;my fair lady;dear evan hansen","cabaret;evita;jersey boys;book of mormon;miss saigon;south pacific;the king and i;guys and dolls;into the woods;a chorus line","sweeney todd;jesus christ superstar;hello dolly;the music man;kinky boots;avenue q;spamalot;hadestown;come from away;six","carousel;brigadoon;camelot;kiss me kate;anything goes;gypsy;company;follies;a little night music;sunday in the park with george;pippin;godspell;the fantasticks;once;fun home;next to normal;spring awakening;the light in the piazza;urinetown;grey gardens;the band's visit;titanic;ragtime;parade;assassins;bat boy"]],
+["Name a famous horse (real or fictional)",["seabiscuit;secretariat;black beauty;mister ed|mr. ed","trigger;silver;spirit;seattle slew;man o' war|man o war;pegasus","black stallion;war horse|joey;american pharoah;buttercup;maximus;bullseye","shadowfax;binky;boxer;artax;hidalgo;champion;scout;topper","bucephalus;marengo;traveller;comanche;copenhagen;justify;affirmed;citation;phar lap;sergeant reckless|reckless","incitatus;sleipnir;red rum;arkle;frankel;nijinsky;eclipse;hambletonian;smarty jones;barbaro;zenyatta;ruffian;funny cide;mine that bird;california chrome;winning brew;mill reef;dancer's image"]],
+["Name a type of pasta",["spaghetti;macaroni;penne;lasagna;ravioli","fettuccine;linguine;rigatoni;tortellini;bow tie|farfalle;rotini;ziti","angel hair|capellini;orzo;gnocchi;shells|conchiglie;elbow;manicotti;cannelloni","pappardelle;orecchiette;fusilli;bucatini;ditalini;tagliatelle;vermicelli;cavatappi","gemelli;campanelle;radiatori;paccheri;strozzapreti;trofie;casarecce;agnolotti;mafaldine;acini di pepe","corzetti;lorighittas;su filindeu;busiate;malloreddus;cappelletti;pici;trenette;garganelli;anelletti;fregola;sagnarelli;lumache;ruote;stelline;tortiglioni;cencioni;testaroli;scialatielli;fileja"]],
+["Name a type of soup",["chicken noodle;tomato;vegetable;clam chowder|chowder;french onion","minestrone;split pea;potato leek|potato;chili;beef stew;broccoli cheddar","gazpacho;lentil;matzo ball;miso;pho;ramen;wonton;tortilla soup","bisque|lobster bisque;gumbo;borscht;hot and sour;egg drop;mulligatawny;pozole;tom yum","vichyssoise;bouillabaisse;ribollita;avgolemono;caldo verde;cock-a-leekie;menudo;laksa;goulash;cullen skink","tarator;okroshka;solyanka;shchi;harira;sopa de lima;caldo de siete mares;sancocho;ajiaco;locro;callaloo;bird's nest soup;samgyetang;sinigang;tinola;garbure;pistou;zuppa toscana;stracciatella;snert;rassolnik;ukha;mohinga"]],
+["Name a famous ghost, monster or creature of legend",["dracula|vampire;bigfoot|sasquatch;loch ness monster|nessie;werewolf;dragon","unicorn;yeti|abominable snowman;mermaid;zombie;frankenstein's monster|frankenstein;mummy","chupacabra;kraken;phoenix;griffin|gryphon;minotaur;medusa;cyclops;centaur","banshee;leprechaun;troll;hydra;sphinx;pegasus;gargoyle;golem;mothman","wendigo;jersey devil;kelpie;selkie;basilisk;cerberus;manticore;harpy;siren;bunyip","kitsune;kappa;tengu;baba yaga;krampus;la llorona;nuckelavee;bakeneko;rakshasa;djinn|jinn;ghoul;strigoi;draugr;fenrir;jormungandr;tarasque;wyvern;cockatrice;amarok;qilin;bake-kujira;tikbalang;aswang;mokele-mbembe;skinwalker"]],
+["Name something you can recycle",["paper;plastic;glass;cans|aluminum cans;cardboard","bottles|plastic bottles;newspaper;magazines;batteries;tin cans;jars","cereal boxes;milk cartons;electronics;clothes;tires;printer cartridges","scrap metal;car batteries;cell phones;motor oil;egg cartons;junk mail;aerosol cans","light bulbs;carpet;corks;crayons;mattresses;eyeglasses;christmas trees;sneakers","cooking oil;wine corks;asphalt;concrete;gypsum;textiles;food scraps|compost;coffee grounds;tyvek envelopes;plastic film;styrofoam;ink cartridges;hearing aids;bowling balls;dental floss containers"]],
+["Name something that buzzes",["bee;alarm clock;phone;mosquito;fly","buzzer;doorbell;wasp;hornet;electric razor;bumblebee","cicada;neon sign;hair clippers;vibrator;game show buzzer;power line;fridge","kazoo;fluorescent light;transformer;drone;electric toothbrush;microwave;dial tone","hummingbird;tattoo machine;taser;vuvuzela;comb and paper;jew's harp|mouth harp","theremin;tuning fork;didgeridoo;transformer hum;mains hum;bagpipe drone;tesla coil;sitar drone;snare drum;pager;hornet's nest;doorbell transformer;electric fence;hornpipe;bug zapper"]],
+["Name something that's sticky",["glue;tape;honey;gum;syrup","jam;peanut butter;caramel;slime;sap;sticker","marshmallow;maple syrup;velcro;molasses;cotton candy;band-aid|bandage;post-it note","duct tape;super glue;tar;spider web;resin;toffee;fly paper","rubber cement;glue stick;masking tape;taffy;mucus;okra;pine pitch","mochi;natto;agar;mastic;shellac;amber;rosin;birdlime;gecko feet;sundew;flypaper;pitch;latex;dextrin;burdock burr;fly strip;tree sap;stickyweed|cleavers"]],
+["Name something you'd find in an office",["computer;desk;chair;stapler;printer;pen","paper clip;phone;copier|copy machine;filing cabinet;calendar;whiteboard;coffee maker","scissors;tape dispenser;sticky notes|post-its;highlighter;folder;monitor;water cooler","hole punch;paper shredder;rubber band;binder;envelope;letter opener;desk lamp;cubicle","rolodex;inbox tray;push pins;label maker;fax machine;postage meter;time clock;swivel chair","spindle;blotter;dictaphone;adding machine;pneumatic tube;staple remover;binder clip;bulldog clip;paperweight;ottoman;pencil sharpener;carbon paper;mimeograph;typewriter ribbon;correction fluid|white-out;inkwell;ledger"]],
+["Name a famous bridge",["golden gate bridge|golden gate;brooklyn bridge;london bridge;tower bridge","sydney harbour bridge;ponte vecchio;bay bridge;george washington bridge","rialto bridge;bridge of sighs;verrazzano bridge;mackinac bridge;manhattan bridge;chain bridge","charles bridge;millau viaduct;akashi kaikyo bridge;pont du gard;forth bridge;seven mile bridge","tacoma narrows;royal gorge bridge;sunshine skyway;confederation bridge;pont neuf;pont alexandre iii;story bridge","stari most|mostar bridge;ponte sant'angelo;khaju bridge;si-o-se-pol;chengyang bridge;zhaozhou bridge;danyang–kunshan|danyang kunshan;oresund bridge;erasmus bridge;ponte de dom luis|dom luis;vasco da gama bridge;bixby creek bridge;carrick-a-rede;living root bridges;hangzhou bay bridge;capilano suspension bridge;helix bridge;banpo bridge"]],
+["Name something you'd find at a carnival or fair",["ferris wheel;cotton candy;carousel|merry-go-round;funnel cake;roller coaster","corn dog;bumper cars;games;prizes;candy apple;popcorn;clowns","tilt-a-whirl;fun house;petting zoo;ring toss;balloons;face painting;hot dogs","haunted house;house of mirrors;dunk tank;scrambler;zipper;elephant ear;lemonade;goldfish","fortune teller;strongman game|high striker;duck pond;fried oreos;turkey legs;teacups;gravitron;sideshow","test your strength;whack-a-mole;skee-ball;kewpie doll;carny;midway;barker;freak show;sword swallower;fire eater;snake oil;deep fried butter;pig race;tractor pull;quilt contest;blue ribbon;demolition derby;ox pull;4-h barn;ring master"]],
+["Name something people collect",["stamps;coins;baseball cards|trading cards;comic books|comics;rocks","records|vinyl;dolls;shells|seashells;action figures;antiques;art","magnets;postcards;snow globes;spoons;books;toys;sneakers;cars","teddy bears;vintage clothes;wine;watches;thimbles;dice;bottle caps;pokemon cards","beanie babies;hot wheels;legos;lunchboxes;pez dispensers;matchbooks;keychains;figurines;fossils","netsuke;snuff bottles;beer steins;pressed pennies;maps;autographs;first editions;matchbox cars;fountain pens;tea cups;cookie jars;salt and pepper shakers;perfume bottles;hummels;meteorites;insects;mineral specimens;bookplates;cigar bands;tin toys;sand"]],
+["Name a famous dog (real or fictional)",["snoopy;scooby-doo|scooby doo;lassie;clifford;pluto","goofy;toto;beethoven;marley;old yeller;air bud;odie","rin tin tin;brian griffin|brian;santa's little helper;blue;spot;bolt;dug","hachiko;benji;the tramp|tramp;lady;pongo;perdita;gromit;snowy;nana;astro","laika;balto;togo;bullseye;mr. peabody;dogmatix|idefix;k-9;gnasher;muttley;scrappy-doo","greyfriars bobby;bummer;owney;sergeant stubby|stubby;smoky;nipper;checkers;bo;fala;millie;buddy;rex;bobbie the wonder dog;spuds mackenzie;bingo;wishbone;eddie;hooch;cujo;fang;slinky;tock;ace;ein;krypto;gaspode;diefenbaker;fly"]],
+["Name a fictional detective",["sherlock holmes|sherlock|holmes;hercule poirot|poirot;scooby-doo;nancy drew","miss marple|marple;columbo;inspector gadget;batman;the hardy boys|hardy boys","magnum;jessica fletcher;monk|adrian monk;encyclopedia brown;dick tracy;sam spade;philip marlowe","jim rockford|rockford;kojak;perry mason;inspector clouseau|clouseau;ace ventura;kinsey millhone;harry bosch","lord peter wimsey|wimsey;father brown;nero wolfe;inspector morse|morse;jane tennison;ellery queen;jack reacher;precious ramotswe","c. auguste dupin|dupin;maigret;kurt wallander|wallander;adam dalgliesh;inspector rebus|rebus;cordelia gray;brother cadfael|cadfael;judge dee;easy rawlins;lew archer;kay scarpetta;inspector lestrade;sister boniface;lisbeth salander;martin beck;commissario montalbano|montalbano;guido brunetti;armand gamache;tommy and tuppence;vera stanhope;jackson brodie;cormoran strike"]]];
+/*BANK-END*/
+</script>
+
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s);
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ================= depths ================= */
+// Six depths for answers on the chart, most common first, plus Uncharted (an answer Kim vouches for) and a miss.
+// Every point is ten metres, so a perfect dive (seven One in a Kimmion answers) reaches 7,000 m.
+const TIERS=[
+  {name:'Splash',pts:10,c:'#bfeefa',e:'🫧'},
+  {name:'Shallows',pts:25,c:'#6fd8ef',e:'🐚'},
+  {name:'Reef',pts:40,c:'#47dbb0',e:'🐠'},
+  {name:'Twilight Zone',pts:60,c:'#8aa2ff',e:'🐙'},
+  {name:'Midnight Zone',pts:80,c:'#c39bff',e:'🦑'},
+  {name:'One in a Kimmion',pts:100,c:'#ffd36e',e:'💎'},
+  {name:'Uncharted',pts:50,c:'#ffa8c2',e:'🧭'}];
+const MISS={name:'Surfaced',pts:0,c:'#8696b0',e:'⬛'};
+const tierOf=t=>t<0?MISS:TIERS[t];
+const metres=r=>tierOf(r.t).pts*10;
+const MAXM=7000;
+const RANKS=[[0,'Paddler'],[1500,'Snorkeler'],[2600,'Reef Diver'],[3600,'Deep Diver'],[4600,'Trench Explorer'],[5600,'Abyss Legend'],[6500,'One in a Kimmion']];
+const rankFor=m=>RANKS.filter(r=>m>=r[0]).pop()[1];
+
+/* ================= the bank: prompts, and how a typed answer is matched ================= */
+const BANK=(window.KIMMION_BANK||[]).map(([text,tiers])=>({text,tiers}));
+const BYTEXT=new Map(BANK.map((p,i)=>[p.text,i]));
+// written forms are compared without case, accents, punctuation, a leading "the/a/an" or spaces
+function norm(s){
+  s=String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/['’]/g,'');
+  s=s.replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim().replace(/^(the|a|an) /,'');
+  return s;
+}
+// the same word with or without a plural ending, and with or without spaces
+function variants(k){
+  const out=new Set([k,k.replace(/ /g,'')]);
+  if(k.length>3){
+    if(k.endsWith('ies'))out.add(k.slice(0,-3)+'y');
+    if(k.endsWith('es'))out.add(k.slice(0,-2));
+    if(k.endsWith('s'))out.add(k.slice(0,-1));else{out.add(k+'s');out.add(k+'es');}
+    if(k.endsWith('y'))out.add(k.slice(0,-1)+'ies');
+  }
+  return [...out].filter(Boolean);
+}
+function chart(p){
+  if(p.ix)return p.ix;
+  const m=new Map();
+  p.tiers.forEach((t,ti)=>t.split(';').forEach(a=>{if(!a)return;const forms=a.split('|');
+    for(const f of forms)for(const v of variants(norm(f)))if(v&&!m.has(v))m.set(v,{t:ti,a:forms[0]});}));
+  return p.ix=m;
+}
+// edit distance with swapped neighbours counted as one slip
+function dist(a,b,cap){
+  if(Math.abs(a.length-b.length)>cap)return cap+1;
+  const n=a.length,m=b.length;let p2=null,p1=[...Array(m+1).keys()];
+  for(let i=1;i<=n;i++){const c=[i];let lo=i;
+    for(let j=1;j<=m;j++){let v=Math.min(p1[j]+1,c[j-1]+1,p1[j-1]+(a[i-1]===b[j-1]?0:1));
+      if(p2&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,p2[j-2]+1);c[j]=v;if(v<lo)lo=v;}
+    if(lo>cap)return cap+1;p2=p1;p1=c;}
+  return p1[m];
+}
+function match(input,p){
+  const q=norm(input);if(!q)return null;
+  const m=chart(p);
+  for(const v of variants(q))if(m.has(v))return Object.assign({exact:true},m.get(v));
+  // "the nile river" finds "nile": a whole answer inside a slightly longer phrase
+  const words=q.split(' ');
+  if(words.length>1){let best=null;
+    for(const [k,v] of m){if(k.length<4||words.length-k.split(' ').length>2)continue;
+      if((' '+q+' ').includes(' '+k+' ')&&(!best||k.length>best.k.length))best={k,v};}
+    if(best)return best.v;}
+  // small spelling slips: one for words of 5 to 7 letters, two from 8
+  const qs=q.replace(/ /g,''),cap=qs.length<5?0:qs.length<8?1:2;
+  if(!cap)return null;
+  let best=null,bd=cap+1;
+  for(const [k,v] of m){if(k.includes(' '))continue;const d=dist(qs,k,cap);if(d<bd||(d===bd&&best&&v.t<best.t)){bd=d;best=v;}}
+  return bd<=cap?best:null;
+}
+const answers=(p,t)=>(p.tiers[t]||'').split(';').filter(Boolean).map(a=>a.split('|')[0]);
+const SMALL=new Set(['of','the','and','in','on','a','an','at','to','for','de','du','la','le','von','van','da','di','del','y','or','with']);
+const title=s=>s.split(' ').map((w,i)=>i&&SMALL.has(w)?w:w.replace(/(^|[(.-])([a-z])/g,(m,a,b)=>a+b.toUpperCase())).join(' ');
+
+/* ================= days ================= */
+const EPOCH=new Date(2026,11,17);   // Dive #1
+const dayKey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dayIndex=(d=new Date())=>Math.max(0,Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-EPOCH)/864e5));
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
+const perms={};
+function perm(c){if(perms[c])return perms[c];const r=rng(hash('kimmion-'+c)),a=[...BANK.keys()];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return perms[c]=a;}
+// the bank is walked in a shuffled order, seven a day, so no prompt comes back until every other one has had its turn
+function dailyPrompts(di){const N=BANK.length,out=[];for(let p=di*7;out.length<Math.min(7,N);p++){const i=perm(Math.floor(p/N))[p%N];if(!out.includes(i))out.push(i);}return out.map(i=>BANK[i].text);}
+function freePrompts(){
+  const N=BANK.length,today=new Set(dailyPrompts(dayIndex())),seen=store.get('kmn.seen',[]),recent=new Set(seen);
+  let pool=BANK.map(p=>p.text).filter(t=>!today.has(t)&&!recent.has(t));
+  if(pool.length<7)pool=BANK.map(p=>p.text).filter(t=>!today.has(t));
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+  const out=pool.slice(0,7);store.set('kmn.seen',seen.concat(out).slice(-Math.max(14,N-21)));return out;
+}
+
+/* ================= saved things ================= */
+const CFG=Object.assign({timer:true,lily:true,sound:true},store.get('kmn.cfg',{}));
+const saveCfg=()=>store.set('kmn.cfg',CFG);
+const STATS=Object.assign({dives:0,free:0,best:0,bestFree:0,streak:0,maxStreak:0,lastDay:null,tiers:[0,0,0,0,0,0,0,0]},store.get('kmn.stats',{}));
+const saveStats=()=>store.set('kmn.stats',STATS);
+// the dive in progress (today's, or an unlimited one), saved after every answer
+let G=null;
+const saveG=()=>store.set(G.mode==='daily'?'kmn.daily':'kmn.free',G);
+
+/* ================= the ocean ================= */
+// A gradient that darkens with depth, sun rays near the surface, rising bubbles, drifting marine snow, and glowing
+// specks once the dive gets deep. Drawn on a canvas a little below screen resolution.
+const sea=$('#sea'),sx=sea.getContext('2d');let SW=0,SH=0,dpr=1,seaDepth=0,seaTarget=0;
+const parts=[],bursts=[];
+function seaSize(){dpr=Math.min(1.5,window.devicePixelRatio||1);SW=innerWidth;SH=innerHeight;sea.width=Math.round(SW*dpr);sea.height=Math.round(SH*dpr);sx.setTransform(dpr,0,0,dpr,0,0);}
+function seed(){parts.length=0;
+  for(let i=0;i<26;i++)parts.push({k:'b',x:Math.random(),y:Math.random(),r:1.5+Math.random()*4,s:.02+Math.random()*.05,w:Math.random()*6});
+  for(let i=0;i<70;i++)parts.push({k:'s',x:Math.random(),y:Math.random(),r:.6+Math.random()*1.4,s:.004+Math.random()*.01,w:Math.random()*6});
+  for(let i=0;i<18;i++)parts.push({k:'g',x:Math.random(),y:.25+Math.random()*.75,r:1.5+Math.random()*2.5,w:Math.random()*6,c:pick(['#7ff7ff','#9dff9a','#c3a0ff','#ffd36e'])});}
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+const rgb=a=>'rgb('+a.join(',')+')';
+const SHALLOW=[[40,150,200],[14,80,130]],DEEP=[[6,20,48],[1,4,14]];
+function burst(x,y,n,gold){for(let i=0;i<n;i++)bursts.push({x,y,vx:(Math.random()-.5)*90,vy:-40-Math.random()*120,r:2+Math.random()*5,life:1,gold:gold&&Math.random()<.5});}
+let seaT=0;
+function seaDraw(dt){
+  seaT+=dt;seaDepth+=(seaTarget-seaDepth)*Math.min(1,dt*1.2);
+  const d=Math.min(1,Math.pow(seaDepth,.8));
+  const g=sx.createLinearGradient(0,0,0,SH);g.addColorStop(0,rgb(mix(SHALLOW[0],DEEP[0],d)));g.addColorStop(1,rgb(mix(SHALLOW[1],DEEP[1],d)));
+  sx.fillStyle=g;sx.fillRect(0,0,SW,SH);
+  // sun rays, fading out as the dive goes down
+  const ray=(1-d)*.16;
+  if(ray>.01){sx.save();sx.globalCompositeOperation='lighter';
+    for(let i=0;i<6;i++){const x=SW*(.1+i*.17)+Math.sin(seaT*.25+i*1.7)*SW*.05,w=SW*(.05+.04*((i*37)%5)/5);
+      const rg=sx.createLinearGradient(0,0,0,SH*.85);rg.addColorStop(0,'rgba(200,245,255,'+(ray*(.6+.4*Math.sin(seaT*.6+i)))+')');rg.addColorStop(1,'rgba(200,245,255,0)');
+      sx.fillStyle=rg;sx.beginPath();sx.moveTo(x-w*.3,0);sx.lineTo(x+w*.3,0);sx.lineTo(x+w*2.2-SW*.12,SH*.85);sx.lineTo(x-w*.4-SW*.12,SH*.85);sx.closePath();sx.fill();}
+    sx.restore();}
+  const sp=REDUCED?.2:1;
+  for(const p of parts){
+    if(p.k==='b'){p.y-=p.s*dt*sp;if(p.y<-.05){p.y=1.05;p.x=Math.random();}
+      const x=p.x*SW+Math.sin(seaT*1.3+p.w)*6,y=p.y*SH;sx.strokeStyle='rgba(220,250,255,'+(.35-.2*d)+')';sx.lineWidth=1;sx.beginPath();sx.arc(x,y,p.r,0,6.283);sx.stroke();
+      sx.fillStyle='rgba(255,255,255,'+(.3-.15*d)+')';sx.beginPath();sx.arc(x-p.r*.35,y-p.r*.35,p.r*.28,0,6.283);sx.fill();}
+    else if(p.k==='s'){p.y+=p.s*dt*sp;if(p.y>1.02){p.y=-.02;p.x=Math.random();}
+      sx.fillStyle='rgba(220,240,255,'+(.12+.3*d)+')';sx.beginPath();sx.arc(p.x*SW+Math.sin(seaT*.4+p.w)*10,p.y*SH,p.r,0,6.283);sx.fill();}
+    else if(d>.35){const a=(d-.35)*1.4*(.5+.5*Math.sin(seaT*(.7+p.w*.1)+p.w*3));if(a<=0)continue;
+      sx.save();sx.globalCompositeOperation='lighter';sx.globalAlpha=Math.min(1,a);sx.shadowColor=p.c;sx.shadowBlur=10;sx.fillStyle=p.c;
+      sx.beginPath();sx.arc(p.x*SW+Math.sin(seaT*.2+p.w)*14,p.y*SH+Math.cos(seaT*.17+p.w)*10,p.r,0,6.283);sx.fill();sx.restore();}
+  }
+  for(let i=bursts.length-1;i>=0;i--){const b=bursts[i];b.life-=dt*.8;if(b.life<=0){bursts.splice(i,1);continue;}
+    b.vy-=30*dt;b.vx*=.98;b.x+=b.vx*dt;b.y+=b.vy*dt;
+    if(b.gold){sx.save();sx.globalCompositeOperation='lighter';sx.globalAlpha=b.life;sx.fillStyle='#ffd36e';sx.shadowColor='#ffd36e';sx.shadowBlur=12;
+      sx.beginPath();sx.arc(b.x,b.y,b.r*.7,0,6.283);sx.fill();sx.restore();}
+    else{sx.strokeStyle='rgba(225,250,255,'+b.life*.8+')';sx.lineWidth=1.2;sx.beginPath();sx.arc(b.x,b.y,b.r,0,6.283);sx.stroke();}}
+}
+seaSize();seed();addEventListener('resize',seaSize);
+
+/* ================= sound ================= */
+// Made on the spot with Web Audio: a bubble for each answer, a chime that climbs with the depth, a tick near the end.
+let AC=null;
+function au(){if(!CFG.sound)return null;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume().catch(()=>{});}catch(e){AC=null;}return AC;}
+function tone(f,t0,dur,type,vol,f2){const C=au();if(!C)return;const o=C.createOscillator(),g=C.createGain(),t=C.currentTime+t0;
+  o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||.15,t+.015);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g).connect(C.destination);o.start(t);o.stop(t+dur+.02);}
+const SFX={
+  bloop(){tone(320,0,.18,'sine',.16,820);},
+  tick(){tone(1400,0,.05,'square',.03);},
+  miss(){tone(220,0,.35,'triangle',.12,110);},
+  tier(t){const n=[523,659,784,988,1175,1568];const k=t<0?0:t===6?3:t+1;for(let i=0;i<k+1;i++)tone(n[Math.min(5,i)],i*.08,.35,'sine',.09);
+    if(t===5)setTimeout(()=>{for(let i=0;i<4;i++)tone(2093*(1+i*.12),i*.05,.3,'triangle',.04);},420);}
+};
+
+/* ================= Lily ================= */
+// Her portraits from Blackjack, cropped to her face. Two layers cross-fade between expressions; while she talks
+// the talking version of the expression flickers in, as it does at the table.
+const FR=['idle','smile','happy','laugh','wow','sad','worried','think'],HAS_T=new Set(FR),IMG={};
+['idle','smile','happy','laugh','wow','sad','worried','think','wink'].forEach(n=>{[n,HAS_T.has(n)?n+'_t':null].filter(Boolean).forEach(f=>{const im=new Image();im.src='lily/'+f+'.webp';IMG[f]=im;});});
+function lilyEl(id){const root=$(id);return{root,a:root.querySelectorAll('.face i'),txt:root.querySelector('.bubble span'),on:0,cur:null,timer:0,typing:0};}
+const LILIES={home:lilyEl('#homeLily'),play:lilyEl('#playLily'),done:lilyEl('#doneLily')};
+function frame(L,f){
+  const s=L.root.querySelector('.face').clientWidth||62,h=s*2.75,w=h*1100/738;   // her face fills most of the circle
+  const nxt=L.a[1-L.on],cur=L.a[L.on];
+  nxt.style.backgroundImage='url(lily/'+f+'.webp)';nxt.style.backgroundSize=w+'px '+h+'px';nxt.style.backgroundPosition=(s/2-w*.482)+'px '+(s/2-h*.3)+'px';
+  nxt.style.opacity=1;cur.style.opacity=0;L.on=1-L.on;L.cur=f;
+}
+function say(where,text,mood){
+  const L=LILIES[where];if(!L)return;
+  L.root.classList.toggle('off',!CFG.lily);if(!CFG.lily)return;
+  mood=mood||'smile';clearInterval(L.timer);clearInterval(L.typing);
+  frame(L,mood);
+  let i=0;const words=text.split(' ');L.txt.textContent='';
+  if(REDUCED){L.txt.textContent=text;return;}
+  L.typing=setInterval(()=>{i++;L.txt.textContent=words.slice(0,i).join(' ');if(i>=words.length)clearInterval(L.typing);},55);
+  if(HAS_T.has(mood)){let open=false,n=Math.min(40,words.length*3);
+    L.timer=setInterval(()=>{open=!open;const f=open?mood+'_t':mood;L.a[L.on].style.backgroundImage='url(lily/'+f+'.webp)';if(--n<=0){clearInterval(L.timer);L.a[L.on].style.backgroundImage='url(lily/'+mood+'.webp)';}},120);}
+}
+const LINES={
+  hello:[['Welcome to the deep end, Kim. Seven prompts. Give me the answer nobody else would.','smile'],['Ready to dive? The obvious answers keep you near the surface.','happy'],['Hello Kim! Bring your strangest answers today.','smile']],
+  back:[['You are mid-dive. Your air is fine, carry on.','smile']],
+  doneToday:[['Today\'s dive is done. Try an unlimited one, or come back after midnight.','smile']],
+  start:[['Down we go. Take a breath.','happy'],['Seven prompts. Think sideways.','smile'],['Masks on. Here comes the first one.','smile']],
+  t0:[['Splash. That is everyone\'s first thought.','laugh'],['Right answer, but the whole beach said it too.','smile'],['Correct, and very popular. We are barely wet.','think']],
+  t1:[['The shallows. Lots of people found that one.','smile'],['Good, but plenty of company down here.','think'],['Shallows. Try going a bit stranger.','smile']],
+  t2:[['Down to the reef. Nicely done.','smile'],['The reef. Fewer people got that.','happy'],['Solid. That one takes a little thought.','smile']],
+  t3:[['The Twilight Zone. Now we are getting deep.','happy'],['Ooh, that is a good one.','wow'],['Twilight Zone. Not many people go there.','happy']],
+  t4:[['Midnight Zone! Hardly anyone says that.','wow'],['That is deep. I am impressed.','wow'],['Midnight Zone. Look at you go.','laugh']],
+  t5:[['One in a Kimmion! I did not see that coming.','wow'],['Treasure! Almost nobody finds that one.','laugh'],['Straight to the bottom. Brilliant.','wow']],
+  t6:[['Uncharted waters. I will take your word for it.','smile'],['Not on my chart, so it is all yours.','happy']],
+  miss:[['Time! The current pulled you back up.','worried'],['That one got away. On to the next.','sad']],
+  pass:[['Passing is allowed. Next one.','smile']],
+  nope:[['Hmm, I do not have that. Try another, or tell me it counts.','think']],
+  end:[[2600,'Not bad! Next time, aim for the answers you think are too odd to say.','smile'],[4000,'A lovely deep dive. You think differently, Kim.','happy'],[5500,'That was deep. Truly impressive.','wow'],[99999,'Incredible. The bottom of the ocean is your living room.','laugh']]
+};
+const line=k=>pick(LINES[k]);
+
+/* ================= screens ================= */
+let screen='home';
+function show(s){screen=s;$('#sHome').hidden=s!=='home';$('#sPlay').hidden=s!=='play';$('#sDone').hidden=s!=='done';
+  for(const k in LILIES)LILIES[k].root.classList.toggle('off',!CFG.lily);}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200);}
+const total=g=>g.res.reduce((a,r)=>a+metres(r),0);
+
+function statBoxes(){
+  return `<div><b>${STATS.streak||0}</b><span>DAY STREAK</span></div><div><b>${STATS.best?fmt(STATS.best)+' m':'–'}</b><span>BEST DIVE</span></div><div><b>${(STATS.dives||0)+(STATS.free||0)}</b><span>DIVES</span></div>`;
+}
+function home(){
+  show('home');seaTarget=0;
+  const di=dayIndex(),d=store.get('kmn.daily',null),todays=d&&d.day===dayKey()?d:null;
+  $('#dTitle').textContent='Dive #'+(di+1);
+  $('#dDate').textContent=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}).toUpperCase();
+  const b=$('#dBtn');
+  if(todays&&todays.done){b.textContent='See today\'s dive';$('#dNote').textContent='Done: '+fmt(total(todays))+' m, '+rankFor(total(todays))+'. A new dive starts at midnight.';say('home',...line('doneToday'));}
+  else if(todays&&todays.res.length){b.textContent='Continue today\'s dive';$('#dNote').textContent=todays.res.length+' of 7 done, '+fmt(total(todays))+' m so far.';say('home',...line('back'));}
+  else{b.textContent='Start today\'s dive';$('#dNote').textContent='Seven prompts, the same for everyone today. Rare answers sink you deeper.';say('home',...line('hello'));}
+  const f=store.get('kmn.free',null);
+  $('#fBtn').innerHTML=f&&!f.done&&f.res.length?'Continue unlimited dive<small>'+f.res.length+' of 7 done</small>':'Unlimited dive<small>Seven fresh prompts, any time</small>';
+  $('#homeStats').innerHTML=statBoxes();
+}
+
+/* ================= a dive ================= */
+const TIME=25;
+let clock={left:TIME,running:false,lastTick:0,warned:0};
+function startDive(mode){
+  au();
+  let g=store.get(mode==='daily'?'kmn.daily':'kmn.free',null);
+  if(mode==='daily'&&(!g||g.day!==dayKey()))g={mode,day:dayKey(),no:dayIndex()+1,list:dailyPrompts(dayIndex()),res:[],done:false};
+  if(mode==='free'&&(!g||g.done))g={mode,no:(STATS.free||0)+1,list:freePrompts(),res:[],done:false};
+  // prompts that have since left the bank are swapped for others
+  g.list=g.list.map(t=>BYTEXT.has(t)?t:pick(BANK).text);
+  G=g;saveG();
+  if(G.done)return results();
+  if(!G.res.length)window.KGU&&KGU.game('start');
+  show('play');
+  $('#pDots').innerHTML=G.list.map(()=>'<i></i>').join('');
+  say('play',...(G.res.length?line('back'):line('start')));
+  ask();
+}
+const cur=()=>BANK[BYTEXT.get(G.list[G.res.length])];
+function paintTop(){
+  $('#pTitle').textContent=G.mode==='daily'?'DIVE #'+G.no:'UNLIMITED DIVE';
+  $('#pStep').textContent='PROMPT '+Math.min(7,G.res.length+($('#pReveal').hidden?1:0))+' OF 7';
+  $('#pDepth').textContent=fmt(total(G))+' m';
+  [...$('#pDots').children].forEach((d,i)=>{const r=G.res[i];d.className=i===G.res.length&&!G.done?'cur':'';d.style.background=r?tierOf(r.t).c:'';});
+  seaTarget=total(G)/MAXM;
+}
+function ask(){
+  const p=cur();$('#pReveal').hidden=true;paintTop();
+  $('#pNum').textContent='PROMPT '+(G.res.length+1);$('#pText').textContent=p.text;
+  $('#pAsk').hidden=false;$('#pHonor').hidden=true;$('#pReveal').hidden=true;
+  $('#guess').value='';$('#guess').disabled=false;$('#aGo').disabled=false;
+  $('#pHint').textContent='The rarer the answer, the deeper you go.';
+  clock={left:TIME,running:CFG.timer,lastTick:performance.now(),warned:0};
+  $('#pSecs').hidden=!CFG.timer;$('#pTimer').hidden=!CFG.timer;paintClock();
+  try{$('#guess').focus({preventScroll:true});}catch(e){}
+}
+function paintClock(){
+  const s=Math.max(0,Math.ceil(clock.left));$('#pSecs').textContent=s;$('#pSecs').classList.toggle('low',s<=5);
+  $('#pTimer').classList.toggle('low',clock.left<=5);$('#pTimer i').style.transform='scaleX('+Math.max(0,clock.left/TIME)+')';
+}
+function tick(){
+  const now=performance.now();
+  if(screen!=='play'||!clock.running||document.hidden||!$('#menu').hidden||!$('#how').hidden){clock.lastTick=now;return;}
+  clock.left-=(now-clock.lastTick)/1000;clock.lastTick=now;
+  if(clock.left<=5&&clock.left>0&&Math.ceil(clock.left)!==clock.warned){clock.warned=Math.ceil(clock.left);SFX.tick();}
+  if(clock.left<=0){clock.left=0;clock.running=false;paintClock();timeUp();return;}
+  paintClock();
+}
+function timeUp(){
+  const v=$('#guess').value.trim();
+  if(v){submit(v,true);return;}
+  finish({t:-1,said:'',a:''},'miss');
+}
+function submit(v,late){
+  const p=cur(),m=match(v,p);SFX.bloop();
+  if(m){clock.running=false;finish({t:m.t,said:v,a:m.a,exact:m.exact});return;}
+  // not on the chart: Kim decides. Out of time, "Try again" becomes "No, it doesn't".
+  clock.running=false;
+  $('#pAsk').hidden=true;$('#pHonor').hidden=false;$('#hWord').textContent=v;
+  $('#hNo').textContent=late||clock.left<=0?'No, it doesn\'t':'Try again';
+  $('#pHonor').dataset.v=v;$('#pHonor').dataset.late=late?'1':'';
+  say('play',...line('nope'));
+}
+function finish(r,why){
+  r.show=r.t<0?'':r.t===6||r.exact?r.said:r.a;delete r.exact;
+  G.res.push(r);if(G.res.length>=G.list.length)G.done=true;saveG();
+  const T=tierOf(r.t),p=BANK[BYTEXT.get(G.list[G.res.length-1])];
+  STATS.tiers[r.t<0?7:r.t]=(STATS.tiers[r.t<0?7:r.t]||0)+1;saveStats();
+  $('#guess').blur();
+  $('#pAsk').hidden=true;$('#pHonor').hidden=true;const rv=$('#pReveal');rv.hidden=false;rv.classList.remove('pop');void rv.offsetWidth;rv.classList.add('pop');
+  const chip=$('#rChip');chip.textContent=T.name;chip.style.background=T.c;
+  $('#rSaid').textContent=r.t<0?(why==='pass'?'Passed':'Out of time'):title(r.show||r.a||r.said);
+  $('#rPts').textContent=r.t<0?'0 m':'+'+fmt(metres(r))+' m';
+  // what lay deeper, and what everyone else said
+  const deep=answers(p,5).filter(a=>norm(a)!==norm(r.a)),pop=answers(p,0);
+  let h='';
+  if(r.t!==5)h+=`<div><em style="color:${TIERS[5].c}">ONE IN A KIMMION</em>${deep.slice(0,4).map(title).map(esc).join(' · ')}</div>`;
+  else h+=`<div><em style="color:${TIERS[5].c}">OTHER TREASURES DOWN HERE</em>${deep.slice(0,4).map(title).map(esc).join(' · ')}</div>`;
+  h+=`<div><em style="color:${TIERS[0].c}">WHAT MOST PEOPLE SAY</em>${pop.slice(0,4).map(title).map(esc).join(' · ')}</div>`;
+  $('#rFinds').innerHTML=h;
+  $('#rNext').textContent=G.done?'See my dive':'Next prompt';
+  paintTop();
+  if(r.t<0){SFX.miss();say('play',...line(why==='pass'?'pass':'miss'));}
+  else{SFX.tier(r.t);say('play',...line('t'+r.t));
+    const box=rv.getBoundingClientRect();burst(box.left+box.width/2,box.top+30,r.t>=4?36:r.t>=2?20:10,r.t===5);}
+  if(G.done)wrapUp();
+}
+function wrapUp(){
+  const m=total(G);window.KGU&&KGU.game('win');
+  if(G.mode==='daily'){
+    const today=dayKey(),y=new Date();y.setDate(y.getDate()-1);
+    if(STATS.lastDay!==today){STATS.streak=STATS.lastDay===dayKey(y)?(STATS.streak||0)+1:1;STATS.lastDay=today;STATS.dives=(STATS.dives||0)+1;}
+    STATS.maxStreak=Math.max(STATS.maxStreak||0,STATS.streak);
+    const H=store.get('kmn.hist',{});H[today]=m;const ks=Object.keys(H).sort();while(ks.length>90)delete H[ks.shift()];store.set('kmn.hist',H);
+  }else{STATS.free=(STATS.free||0)+1;STATS.bestFree=Math.max(STATS.bestFree||0,m);}
+  G.newBest=m>(STATS.best||0);STATS.best=Math.max(STATS.best||0,m);saveStats();saveG();
+}
+function results(){
+  show('done');const m=total(G);seaTarget=m/MAXM;
+  $('#tTitle').textContent=G.mode==='daily'?'DIVE #'+G.no:'UNLIMITED DIVE';
+  $('#tBig').textContent=fmt(m)+' m';$('#tRank').textContent=rankFor(m);
+  $('#tSub').textContent=(G.newBest?'NEW DEEPEST DIVE · ':'')+(G.mode==='daily'?'DAY STREAK '+(STATS.streak||0):'BEST '+fmt(STATS.best||0)+' M');
+  $('#tRows').innerHTML=G.list.map((t,i)=>{const r=G.res[i]||{t:-1},T=tierOf(r.t);
+    return `<div class="row"><q>${esc(r.t<0?'—':title(r.show||r.a||r.said))}</q><div class="m"><b>${fmt(metres(r))} m</b><span style="color:${T.c}">${esc(T.name.toUpperCase())}</span></div><small>${esc(t)}</small></div>`;}).join('');
+  const e=LINES.end.find(x=>m<x[0]);say('done',e[1],e[2]);
+  $('#tNext').textContent=G.mode==='daily'?'Next dive at midnight.':'';
+  if(G.newBest&&!REDUCED)burst(SW/2,SH*.25,40,true);
+}
+function shareText(){
+  const m=total(G);
+  return 'Kimmion '+(G.mode==='daily'?'#'+G.no:'(unlimited)')+' · '+fmt(m)+' m\n'+G.res.map(r=>tierOf(r.t).e).join('')+'\n'+rankFor(m);
+}
+
+/* ================= wiring ================= */
+$('#dBtn').onclick=()=>startDive('daily');
+$('#fBtn').onclick=()=>startDive('free');
+$('#tAgain').onclick=()=>startDive('free');
+$('#quitBtn').onclick=()=>{clock.running=false;$('#guess').blur();home();};
+$('#doneBack').onclick=home;
+$('#aForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#guess').value.trim();if(!v){$('#guess').focus();return;}submit(v,false);});
+$('#passBtn').onclick=()=>{clock.running=false;finish({t:-1,said:'',a:''},'pass');};
+$('#hYes').onclick=()=>finish({t:6,said:$('#pHonor').dataset.v,a:$('#pHonor').dataset.v});
+$('#hNo').onclick=()=>{
+  if($('#pHonor').dataset.late||clock.left<=0){finish({t:-1,said:'',a:''},'miss');return;}
+  $('#pHonor').hidden=true;$('#pAsk').hidden=false;$('#guess').value='';clock.running=CFG.timer;clock.lastTick=performance.now();
+  $('#guess').focus();say('play','Another one, quick.','smile');
+};
+$('#rNext').onclick=()=>{if(G.done)results();else ask();};
+$('#tShare').onclick=async()=>{
+  const t=shareText();
+  try{if(navigator.share){await navigator.share({text:t});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(t);toast('Copied. Paste it in a message.');}catch(e){toast('Could not copy on this phone.');}
+};
+function tierList(withCounts){
+  const all=[...TIERS.slice(0,6),TIERS[6],MISS];
+  return all.map((T,i)=>`<div><span><i style="background:${T.c}"></i>${T.name}</span><span>${withCounts?(STATS.tiers[i]||0):fmt(T.pts*10)+' m'}</span></div>`).join('');
+}
+$('#menuBtn').onclick=()=>{$('#oTimer').checked=CFG.timer;$('#oLily').checked=CFG.lily;$('#oSound').checked=CFG.sound;
+  $('#menuStats').innerHTML=statBoxes()+`<div><b>${STATS.maxStreak||0}</b><span>LONGEST STREAK</span></div><div><b>${STATS.bestFree?fmt(STATS.bestFree)+' m':'–'}</b><span>BEST UNLIMITED</span></div><div><b>${STATS.dives||0}</b><span>DAILY DIVES</span></div>`;
+  $('#tierCounts').innerHTML=tierList(true);$('#menu').hidden=false;};
+$('#mClose').onclick=()=>{$('#menu').hidden=true;};
+$('#oTimer').onchange=e=>{CFG.timer=e.target.checked;saveCfg();};
+$('#oLily').onchange=e=>{CFG.lily=e.target.checked;saveCfg();show(screen);if(CFG.lily&&screen==='home')home();};
+$('#oSound').onchange=e=>{CFG.sound=e.target.checked;saveCfg();if(CFG.sound)SFX.bloop();};
+$('#howBtn').onclick=()=>{$('#howTiers').innerHTML=tierList(false);$('#how').hidden=false;};
+$('#hClose').onclick=()=>{$('#how').hidden=true;};
+['menu','how'].forEach(id=>$('#'+id).addEventListener('click',e=>{if(e.target.id===id)e.target.hidden=true;}));
+
+// the phone keyboard: keep the dive inside the part of the screen that is still visible
+function fit(){
+  const vv=window.visualViewport;if(!vv)return;
+  document.documentElement.style.setProperty('--appH',vv.height+'px');
+  $('#app').style.transform='translateY('+vv.offsetTop+'px)';
+  document.documentElement.classList.toggle('kb',vv.height<innerHeight*.8);
+}
+if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit);fit();}
+
+let last=performance.now();
+(function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;seaDraw(dt);tick();requestAnimationFrame(loop);})(last);
+window.KMN={match,norm,BANK,dailyPrompts,TIERS,get G(){return G;}};   // for tests
+home();
+})();
+</script>
+</body>
+</html>

@@ -112,7 +112,7 @@ select.pick{padding:7px 8px;border-radius:10px;border:1px solid var(--line);back
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (prefers-reduced-motion:reduce){.inner{transition:none}.tb.go{animation:none}}
 </style>
-<script>window.KG_VERSION="v7.12";</script>
+<script>window.KG_VERSION="v7.13";</script>
 <link rel="apple-touch-icon" sizes="180x180" href="icon-v2-180.png">
 <link rel="icon" type="image/png" sizes="180x180" href="icon-v2-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -206,7 +206,7 @@ select.pick{padding:7px 8px;border-radius:10px;border:1px solid var(--line);back
 (()=>{
 'use strict';
 const CODE='kimsgames',HOST='mitchliss.github.io';
-const NAMES={hub:'Game Center',blockfall:'BlockFall',solitaire:'Solitaire',backgammon:'Backgammon',blackjack:'Blackjack'};
+const NAMES={hub:'Game Center',blockfall:'BlockFall',solitaire:'Solitaire',backgammon:'Backgammon',blackjack:'Blackjack',kimmion:'Kimmion'};
 const file=(location.pathname.split('/').pop()||'index.html').replace(/\.html$/,'');
 const GAME=NAMES[file]?file:'hub';
 const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}};

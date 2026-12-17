@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Builds Kimmion's answer bank into kimmion.html.
+
+The bank lives in kimmion-bank/*.txt. Each prompt is a line starting with "# ", then six lines "1:" to "6:",
+one per depth, most common answers first:
+    # Name a fruit
+    1: apple; banana; orange
+    ...
+    6: mangosteen; cherimoya; salak|snake fruit
+Answers are split by ";". Other ways of writing the same answer go after "|" (the first is the one shown).
+An answer written twice in one prompt keeps its first (more common) depth.
+
+Run:  python3 tools/build_kimmion_bank.py
+"""
+import glob, json, os, re, sys, unicodedata
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+def norm(s):
+    s = unicodedata.normalize('NFKD', s.lower())
+    s = ''.join(c for c in s if not unicodedata.combining(c)).replace('&', ' and ').replace("'", '').replace('\u2019', '')
+    s = re.sub(r'[^a-z0-9 ]+', ' ', s).strip()
+    s = re.sub(r'\s+', ' ', s)
+    return re.sub(r'^(the|a|an) ', '', s)
+
+def load():
+    prompts, cur = [], None
+    for f in sorted(glob.glob(os.path.join(ROOT, 'kimmion-bank', '*.txt'))):
+        for n, line in enumerate(open(f, encoding='utf8'), 1):
+            line = line.strip()
+            if not line:
+                continue
+            if line.startswith('# '):
+                cur = [line[2:].strip(), []]
+                prompts.append(cur)
+                continue
+            m = re.match(r'([1-6]):\s*(.*)$', line)
+            if not m or cur is None:
+                sys.exit(f'{os.path.basename(f)}:{n}: cannot read "{line[:40]}"')
+            cur[1].append(m.group(2))
+    return prompts
+
+def main():
+    prompts, out, seen_p, dropped = load(), [], set(), 0
+    for text, tiers in prompts:
+        if len(tiers) != 6:
+            sys.exit(f'"{text}" has {len(tiers)} depth lines, needs 6')
+        if text in seen_p:
+            sys.exit(f'"{text}" appears twice')
+        seen_p.add(text)
+        seen, clean = set(), []
+        for t in tiers:
+            keep = []
+            for ans in (a.strip() for a in t.split(';')):
+                forms = [x.strip() for x in ans.split('|') if x.strip()]
+                if not forms:
+                    continue
+                keys = {norm(x) for x in forms}
+                if keys & seen:
+                    dropped += 1
+                    continue
+                seen |= keys
+                keep.append('|'.join(forms))
+            clean.append(';'.join(keep))
+        out.append([text, clean])
+    data = json.dumps(out, ensure_ascii=False, separators=(',', ':')).replace('],[', '],\n[')
+    page = os.path.join(ROOT, 'kimmion.html')
+    html = open(page, encoding='utf8').read()
+    new, k = re.subn(r'/\*BANK-START\*/.*?/\*BANK-END\*/',
+                     lambda _: '/*BANK-START*/\nwindow.KIMMION_BANK=' + data + ';\n/*BANK-END*/', html, flags=re.S)
+    if k != 1:
+        sys.exit('kimmion.html: BANK markers not found')
+    open(page, 'w', encoding='utf8').write(new)
+    n = sum(len(t.split(';')) for _, ts in out for t in ts if t)
+    print(f'{len(out)} prompts, {n} answers ({dropped} repeats dropped) written to kimmion.html')
+
+main()

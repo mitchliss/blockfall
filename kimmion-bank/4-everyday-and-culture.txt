@@ -1,0 +1,207 @@
+# Name a sport played with a ball
+1: soccer|football; basketball; baseball; tennis; golf
+2: volleyball; american football; softball; bowling; rugby
+3: cricket; hockey|field hockey; ping pong|table tennis; dodgeball; kickball; pickleball; racquetball
+4: water polo; lacrosse; handball; squash; polo; billiards|pool; badminton
+5: croquet; bocce; netball; jai alai; handball; wallyball; korfball; four square
+6: sepak takraw; hurling; gaelic football; pelota; pesapallo; kabaddi; shinty; bandy; underwater rugby; goalball; tchoukball; fistball; roque; pall mall; rounders; stoolball; buzkashi; chinlone; calcio storico; real tennis
+
+# Name an Olympic sport
+1: swimming; gymnastics; track and field|athletics; basketball; soccer
+2: figure skating; skiing; diving; boxing; volleyball; tennis; wrestling
+3: ice hockey|hockey; snowboarding; cycling; rowing; fencing; weightlifting; archery; bobsled
+4: judo; taekwondo; sailing; equestrian; triathlon; curling; luge; speed skating; water polo; surfing; skateboarding
+5: biathlon; skeleton; modern pentathlon; canoe|kayak; handball; badminton; table tennis; shooting; trampoline; beach volleyball
+6: nordic combined; ski jumping; freestyle skiing; synchronized swimming|artistic swimming; rhythmic gymnastics; sport climbing|climbing; breaking|breakdancing; bmx; mountain biking; marathon swimming; decathlon; heptathlon; steeplechase; hammer throw; pole vault; race walking; karate; softball; baseball; lacrosse; cricket; rugby sevens
+
+# Name something you'd find in a kitchen
+1: refrigerator|fridge; stove; oven; sink; microwave
+2: toaster; knife; spoon; fork; plate; pan; pot; dishwasher
+3: blender; spatula; cutting board; kettle; colander; whisk; ladle; coffee maker
+4: can opener; measuring cup; rolling pin; grater; peeler; tongs; oven mitt; apron; mixer
+5: mortar and pestle; mandoline; zester; dutch oven; wok; salad spinner; garlic press; sieve|strainer; trivet; baster
+6: chinois; tamis; bain-marie; microplane; spurtle; mezzaluna; ricer; pastry blender; bench scraper; cleaver; poultry shears; egg separator; cake tester; madeleine pan; tagine; cocotte; sous vide; dumbwaiter; lazy susan; bread box
+
+# Name something you'd find in a bathroom
+1: toilet; sink; shower; bathtub|tub; towel; toothbrush
+2: mirror; toothpaste; soap; toilet paper; shampoo; hairbrush
+3: razor; bath mat; shower curtain; hair dryer; comb; floss; plunger; scale
+4: cotton swab|q-tip; conditioner; lotion; mouthwash; medicine cabinet; deodorant; tissues; loofah
+5: bidet; tweezers; nail clipper; towel rack; toilet brush; hamper; washcloth; rubber duck
+6: pumice stone; bath salts; shaving cream; aftershave; tongue scraper; nail file; cuticle pusher; shower cap; squeegee; bath bomb; vanity; toilet roll holder; exhaust fan; grab bar; neti pot; bathrobe
+
+# Name something you'd bring to the beach
+1: towel; sunscreen; umbrella; sunglasses; swimsuit|bathing suit
+2: bucket; shovel; cooler; chair|beach chair; hat; water; book
+3: frisbee; beach ball; flip flops; snacks; sandwiches; boogie board; surfboard
+4: snorkel; goggles; volleyball; radio|speaker; blanket; kite; magazine; aloe
+5: tent; windbreak; sand toys; metal detector; fishing rod; floaties; paddleboard; kayak
+6: sarong; cabana; parasol; shell bag; bocce set; skimboard; rash guard; dry bag; wagon; spikeball; trowel; binoculars; tide chart; baby powder; wetsuit
+
+# Name a board game
+1: monopoly; chess; scrabble; checkers; clue|cluedo
+2: candy land; sorry; trivial pursuit; the game of life|life; risk; battleship; connect four
+3: backgammon; chutes and ladders; operation; guess who; mouse trap; trouble; pictionary; yahtzee
+4: settlers of catan|catan; ticket to ride; stratego; othello; mancala; parcheesi; go; boggle; apples to apples
+5: pandemic; carcassonne; scattergories; balderdash; taboo; mastermind; cranium; hungry hungry hippos; axis and allies; diplomacy
+6: agricola; puerto rico; terraforming mars; wingspan; azul; codenames; dominion; twilight imperium; power grid; small world; splendor; 7 wonders; gloomhaven; brass; tigris and euphrates; acquire; shogi; xiangqi; hnefatafl; senet; pachisi; crokinole; carrom; nine men's morris; halma; chinese checkers
+
+# Name a card game
+1: poker; blackjack; solitaire; go fish; uno
+2: war; rummy; crazy eights; old maid; spades; hearts; bridge
+3: gin rummy|gin; cribbage; euchre; canasta; slapjack; spoons; pinochle; texas hold'em
+4: baccarat; president; speed; egyptian ratscrew; bullshit|cheat; spit; skip-bo; phase 10; memory|concentration
+5: whist; bezique; piquet; klondike; freecell; spider; pyramid; oh hell; mau; durak; sheepshead
+6: skat; belote; tarot; briscola; scopa; cassino; ecarte; faro; bourre; schafkopf; jass; mus; tute; truco; hanafuda; big two; tien len; dou dizhu; mahjong; cuarenta; kemps; nertz; ratuki; set; dutch blitz; rook
+
+# Name a musical instrument
+1: piano; guitar; drums; violin; flute
+2: trumpet; saxophone; clarinet; cello; harp; bass; ukulele
+3: trombone; tuba; harmonica; banjo; accordion; xylophone; french horn; oboe; keyboard
+4: viola; bassoon; mandolin; tambourine; triangle; organ; cymbals; bagpipes; recorder; piccolo
+5: harpsichord; sitar; didgeridoo; marimba; glockenspiel; bongo; timpani; steel drum; kazoo; lute; dulcimer; cornet
+6: theremin; hurdy-gurdy; ocarina; erhu; koto; shamisen; balalaika; bouzouki; oud; tabla; mridangam; kora; mbira|kalimba; zither; celesta; contrabassoon; euphonium; sousaphone; flugelhorn; shawm; sackbut; crumhorn; ondes martenot; hang drum|handpan; cajon; djembe; shakuhachi; duduk; guzheng; pipa; nyckelharpa
+
+# Name a color
+1: red; blue; green; yellow; purple; orange; black; white
+2: pink; brown; gray|grey; violet; gold; silver
+3: turquoise; navy; teal; maroon; beige; lavender; indigo; magenta; cyan
+4: burgundy; tan; olive; coral; peach; mint; lime; crimson; scarlet; ivory; aqua; salmon
+5: chartreuse; mauve; periwinkle; taupe; ochre; vermilion; cerulean; fuchsia; amber; azure; lilac; khaki; sienna; mustard
+6: puce; gamboge; viridian; heliotrope; celadon; coquelicot; smaragdine; xanadu; falu red; zaffre; glaucous; wenge; sarcoline; feldgrau; aureolin; cinnabar; eburnean; razzmatazz; isabelline; chamoisee; vantablack; byzantium; carmine; cobalt; ultramarine; sepia; umber
+
+# Name a shape
+1: circle; square; triangle; rectangle; star
+2: oval; heart; diamond; pentagon; hexagon; octagon
+3: cube; sphere; cylinder; cone; pyramid; trapezoid; rhombus; parallelogram
+4: crescent; cross; arrow; spiral; ellipse; prism; heptagon; decagon
+5: dodecahedron; tetrahedron; octahedron; icosahedron; torus; nonagon; kite; semicircle; trefoil
+6: rhombicosidodecahedron; deltoid; annulus; lune; cardioid; lemniscate; hendecagon; tesseract; reuleaux triangle; mobius strip; klein bottle; frustum; gnomon; quatrefoil; vesica piscis; astroid; hypocycloid; catenoid; paraboloid
+
+# Name a word that rhymes with cat
+1: hat; bat; rat; mat; sat; fat
+2: flat; that; pat; chat; vat; splat
+3: brat; spat; gnat; slat; scat; tat
+4: format; combat; acrobat; doormat; diplomat; thermostat; aristocrat
+5: habitat; democrat; bureaucrat; laundromat; copycat; wildcat; nonfat; tomcat; begat
+6: autocrat; technocrat; plutocrat; hydrostat; rheostat; heliostat; cravat; caveat; ziggurat; muskrat; ratatat; pussycat; hellcat; polecat; kittycat; aerostat; dingbat; fiat; mazurkat; cervelat; samizdat; habitat
+
+# Name a word that starts with Z
+1: zoo; zebra; zero; zipper; zip
+2: zone; zombie; zigzag; zucchini; zap; zest
+3: zeal; zinc; zodiac; zen; zany; zoom; zilch
+4: zenith; zeppelin; zinnia; zircon; zoology; zygote; zebu
+5: zealot; zephyr; zither; ziggurat; zucchetto; zany; zeitgeist; zydeco
+6: zymurgy; zugzwang; zibeline; zarf; zemstvo; zoetrope; zori; zabaglione; zaftig; zloty; zarzuela; zooid; zwieback; zinfandel; zygomatic; zymase; zoysia; zaibatsu; zenana
+
+# Name a word with a double letter
+1: book; apple; ball; tree; moon; balloon; letter
+2: coffee; happy; little; summer; dinner; bubble; cookie; yellow
+3: committee; mississippi; success; address; bottle; puzzle; jazz; wood
+4: accommodate; bookkeeper; necessary; possession; embarrass; millennium; occurrence
+5: tattoo; raccoon; hullabaloo; giraffe; aardvark; vacuum; skiing; muumuu
+6: subbookkeeper; zyzzyva; savvy; navvy; bevvy; divvy; skivvy; flivver; powwow; chukka; hajj; bazaar; reeve; fluffiness; assessee
+
+# Name something that's yellow
+1: banana; sun; lemon; school bus; corn
+2: sunflower; taxi|taxicab; rubber duck; pencil; cheese; mustard; egg yolk|yolk
+3: canary; daffodil; butter; pineapple; bumblebee; smiley face; caution sign
+4: dandelion; minion; pikachu; spongebob; big bird; tennis ball; highlighter; goldfinch
+5: post-it note; legal pad; yellow pages; saffron; yield sign; buttercup; marigold; tulip
+6: canola field; goldenrod; forsythia; mimosa flower; turmeric; sulfur; topaz; citrine; yellow jersey|maillot jaune; yellow submarine; brimstone butterfly; yellow-bellied sapsucker; mango flesh; caution tape; hard hat; hi-vis vest; school bus yellow
+
+# Name something that's round
+1: ball; wheel; coin; plate; pizza; sun; moon
+2: clock; orange; cookie; donut|doughnut; button; ring; bubble; globe
+3: tire; frisbee; pancake; bagel; marble; pearl; record; cd; hula hoop
+4: dartboard; manhole cover; eyeball; tortilla; lifesaver; compass; wreath; roulette wheel
+5: steering wheel; porthole; lens; hubcap; tambourine; drum; zero; bowl; dime
+6: oculus; rose window; millstone; quoit; gong; bundt cake; rondel; cymbal; lazy susan; crop circle; yurt; igloo; dharma wheel; ferris wheel; shield; bezel; washer; o-ring; macaron; arena
+
+# Name something with wheels
+1: car; bike|bicycle; bus; truck; skateboard
+2: train; motorcycle; wagon; scooter; stroller; wheelchair; shopping cart|cart
+3: roller skates; tricycle; wheelbarrow; suitcase; skateboard; van; tractor
+4: office chair; trolley; tank; golf cart; segway; dolly|hand truck; rollerblades
+5: rickshaw; unicycle; chariot; caboose; cannon; gurney; forklift; go-kart
+6: penny-farthing; velocipede; hansom cab; stagecoach; conestoga wagon; mars rover; walker; dolly; tea trolley; baby buggy; buckboard; landau; brougham; tuk-tuk; sulky; prairie schooner; rollator; zamboni
+
+# Name something that has keys
+1: piano; keyboard; computer; car
+2: lock; door; laptop; typewriter; house
+3: map; organ; calculator; phone; accordion; answer key
+4: safe; padlock; diary; treasure chest; atm; synthesizer
+5: harpsichord; saxophone; clarinet; flute; cash register; ignition; telegraph
+6: florida keys; celesta; clavichord; harmonium; melodica; glockenspiel; cipher; legend; dichotomous key; janitor; locksmith; mbira; carillon; virginal; spinet; music box; wind-up toy; clock
+
+# Name something you plug in
+1: phone charger|charger; lamp; tv|television; computer; toaster
+2: microwave; refrigerator; vacuum; hair dryer; blender; fan
+3: coffee maker; iron; printer; laptop; space heater; electric car; washing machine
+4: curling iron; christmas lights; nightlight; router; slow cooker|crock pot; kettle; dryer
+5: humidifier; air purifier; aquarium pump; electric blanket; game console; amplifier; air fryer
+6: soldering iron; sewing machine; heated towel rack; dehumidifier; sous vide; bread machine; label maker; lava lamp; electric toothbrush; chest freezer; kiln; massage chair; aroma diffuser; heating pad; waffle iron; electric guitar; sump pump; ham radio
+
+# Name a job that requires a uniform
+1: police officer|cop|police; firefighter; nurse; doctor; soldier
+2: chef; pilot; mail carrier|mailman; flight attendant; security guard; waiter|waitress
+3: judge; astronaut; referee; paramedic; sailor; marine; scrub tech
+4: bus driver; train conductor; nanny; zookeeper; park ranger; dentist; butler; bellhop
+5: jockey; janitor; lifeguard; crossing guard; usher; doorman; mechanic; umpire
+6: beefeater|yeoman warder; swiss guard; mountie; bobby; chimney sweep; matador; queen's guard; ice hockey linesman; croupier; sommelier; scuba instructor; pit crew; boatswain; marching band; flight surgeon
+
+# Name something associated with Halloween
+1: pumpkin|jack-o'-lantern; costume; candy; ghost; witch; trick or treat
+2: skeleton; bat; black cat; vampire; zombie; haunted house; spider
+3: mummy; werewolf; frankenstein; broomstick; cauldron; candy corn; graveyard|cemetery
+4: scarecrow; mask; spider web|cobweb; tombstone; full moon; owl; costume party; apple bobbing
+5: hayride; corn maze; dracula; caramel apple; banshee; goblin; ouija board; monster mash
+6: samhain; all hallows eve; dia de los muertos; soul cakes; guising; barmbrack; colcannon; snap-apple night; souling; mischief night; devil's night; will-o'-the-wisp; headless horseman; nosferatu; sleepy hollow; witch's hat; black candle; wolfsbane
+
+# Name something associated with Christmas
+1: tree|christmas tree; santa|santa claus; presents|gifts; snow; reindeer; ornaments
+2: stocking; candy cane; elf|elves; wreath; snowman; lights; rudolph; carols
+3: mistletoe; eggnog; gingerbread; north pole; sleigh; nativity; star; angel; bells
+4: holly; poinsettia; nutcracker; tinsel; fruitcake; yule log; advent calendar; frosty
+5: grinch; scrooge; three wise men|magi; frankincense; myrrh; partridge in a pear tree; chimney; sugar plum
+6: krampus; befana; wassail; boxing day; epiphany; twelfth night; julbock|yule goat; tomte; nisse; sinterklaas; panettone; stollen; bûche de noël|buche de noel; figgy pudding; christingle; feast of seven fishes; posada; parol; zwarte piet; lussekatter; kutia; julbord
+
+# Name a famous duo
+1: batman and robin; romeo and juliet; mario and luigi; tom and jerry; peanut butter and jelly
+2: bonnie and clyde; laurel and hardy; lewis and clark; sonny and cher; bert and ernie
+3: simon and garfunkel; abbott and costello; thelma and louise; mickey and minnie; sherlock and watson|holmes and watson
+4: ben and jerry; hall and oates; penn and teller; siegfried and roy; cheech and chong; ren and stimpy; beavis and butthead
+5: lennon and mccartney; rodgers and hammerstein; gilbert and sullivan; starsky and hutch; cagney and lacey; key and peele
+6: lerner and loewe; kander and ebb; martin and lewis; nichols and may; burns and allen; rowan and martin; flanders and swann; watson and crick; marx and engels; procter and gamble; hewlett and packard; rolls and royce; currier and ives; barnum and bailey; tweedledum and tweedledee; castor and pollux; romulus and remus
+
+# Name a Disney animated movie
+1: the lion king|lion king; frozen; aladdin; cinderella; snow white
+2: the little mermaid|little mermaid; beauty and the beast; moana; tangled; toy story; bambi
+3: mulan; pocahontas; dumbo; peter pan; sleeping beauty; finding nemo; encanto; zootopia
+4: 101 dalmatians; lady and the tramp; the jungle book|jungle book; pinocchio; hercules; tarzan; lilo and stitch; up; coco
+5: the hunchback of notre dame|hunchback; the aristocats|aristocats; robin hood; the rescuers|rescuers; oliver and company; the princess and the frog|princess and the frog; big hero 6; wreck-it ralph
+6: the black cauldron|black cauldron; the great mouse detective|great mouse detective; fantasia; the sword in the stone|sword in the stone; atlantis; treasure planet; home on the range; brother bear; chicken little; meet the robinsons; bolt; the fox and the hound|fox and the hound; the emperor's new groove|emperor's new groove; dinosaur; raya and the last dragon; strange world; wish; saludos amigos; the three caballeros|three caballeros; melody time; fun and fancy free
+
+# Name a Beatles song
+1: hey jude; yesterday; let it be; yellow submarine
+2: here comes the sun; come together; all you need is love; help; twist and shout; i want to hold your hand
+3: penny lane; strawberry fields forever; a hard day's night; eleanor rigby; blackbird; in my life; something
+4: hello goodbye; love me do; can't buy me love; she loves you; lucy in the sky with diamonds; ob-la-di ob-la-da; let it be; get back
+5: across the universe; while my guitar gently weeps; the long and winding road; ticket to ride; norwegian wood; day tripper; paperback writer; revolution
+6: tomorrow never knows; i am the walrus; happiness is a warm gun; dear prudence; rain; taxman; for no one; here there and everywhere; savoy truffle; mother nature's son; julia; i've just seen a face; the ballad of john and yoko; hey bulldog; old brown shoe; you've got to hide your love away; norwegian wood; nowhere man; michelle; girl; martha my dear; octopus's garden; why don't we do it in the road
+
+# Name a TV sitcom
+1: friends; seinfeld; the office|office; i love lucy
+2: cheers; frasier; full house; the simpsons|simpsons; modern family; big bang theory|the big bang theory
+3: how i met your mother; parks and recreation|parks and rec; brooklyn nine-nine; the golden girls|golden girls; everybody loves raymond; family guy
+4: m*a*s*h|mash; happy days; the brady bunch|brady bunch; seinfeld; schitt's creek; that '70s show|that 70s show; two and a half men; 30 rock
+5: arrested development; the fresh prince of bel-air|fresh prince; scrubs; taxi; all in the family; the jeffersons; three's company; curb your enthusiasm; it's always sunny in philadelphia
+6: newhart; barney miller; wkrp in cincinnati; the mary tyler moore show|mary tyler moore; get smart; green acres; the dick van dyke show|dick van dyke; car 54; gilligan's island; the munsters; the addams family; night court; news radio|newsradio; community; spaced; fawlty towers; father ted; the good place; abbott elementary; what we do in the shadows; veep; detroiters
+
+# Name a famous magician or magic trick
+1: houdini|harry houdini; david copperfield; pulling a rabbit out of a hat|rabbit out of a hat; sawing a woman in half|sawing someone in half
+2: card trick; disappearing act; david blaine; criss angel; penn and teller; levitation
+3: escape act; mind reading; the vanishing coin; cups and balls; linking rings; straitjacket escape
+4: the bullet catch|bullet catch; siegfried and roy; doug henning; lance burton; mark wilson; the zombie ball
+5: chinese water torture cell; the indian rope trick|indian rope trick; three card monte; ambitious card; metamorphosis; dynamo
+6: robert-houdin; harry blackstone; howard thurston; dai vernon; ricky jay; derren brown; shin lim; the miser's dream; pepper's ghost; the zig zag girl; the floating light bulb; the ball and vase; erdnase; the elmsley count; the twisting of the aces; chung ling soo; jasper maskelyne; kellar

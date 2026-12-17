@@ -1,0 +1,167 @@
+# Name a flower
+1: rose; tulip; daisy; sunflower; lily
+2: orchid; daffodil; carnation; lavender; dandelion; violet
+3: lilac; hydrangea; peony; marigold; iris; poppy; chrysanthemum|mum; jasmine; magnolia
+4: gardenia; hibiscus; geranium; petunia; azalea; begonia; zinnia; pansy; snapdragon; lotus
+5: camellia; dahlia; foxglove; gladiolus; wisteria; freesia; anemone; ranunculus; bluebell; morning glory; gerbera; aster
+6: protea; strelitzia|bird of paradise; edelweiss; hellebore; scabiosa; delphinium; larkspur; columbine; heliotrope; amaryllis; agapanthus; plumeria|frangipani; frangipani; bougainvillea; anthurium; clematis; cosmos; trillium; lupine|lupin; nasturtium; calendula; gentian; corpse flower|rafflesia; ixora
+
+# Name a tree
+1: oak; pine; maple; palm; apple tree
+2: birch; willow; redwood; christmas tree; cherry tree; elm; spruce
+3: sequoia; cedar; aspen; dogwood; magnolia; walnut; fir; cypress; banyan
+4: sycamore; poplar; beech; ash; hickory; chestnut; eucalyptus; baobab; olive; juniper; hemlock
+5: ginkgo; larch; linden|lime tree|basswood; mahogany; teak; acacia; jacaranda; sassafras; tulip tree; cottonwood; yew; alder
+6: dragon blood tree; bristlecone pine; monkey puzzle; wollemi pine; joshua tree; kapok; ceiba; ironwood; hornbeam; rowan|mountain ash; hawthorn; sweetgum; tupelo; catalpa; osage orange; paperbark; quaking aspen; dawn redwood; cork oak; rainbow eucalyptus; hackberry; blackthorn; mopane; marula
+
+# Name a gemstone
+1: diamond; ruby; emerald; sapphire
+2: pearl; amethyst; opal; topaz; jade
+3: garnet; turquoise; aquamarine; onyx; quartz; peridot
+4: citrine; tanzanite; amber; jasper; lapis lazuli|lapis; moonstone; tourmaline; coral
+5: alexandrite; morganite; agate; obsidian; zircon; spinel; malachite; bloodstone; tiger's eye|tigers eye
+6: benitoite; painite; taaffeite; grandidierite; jadeite; kunzite; iolite; chrysoberyl; sunstone; labradorite; rhodochrosite; sodalite; chrysoprase; carnelian; larimar; ammolite; musgravite; red beryl|bixbite; demantoid; tsavorite; spessartine; hiddenite; sugilite; charoite
+
+# Name a type of footwear
+1: sneakers|sneaker; boots|boot; sandals|sandal; heels|high heels; flip flops
+2: slippers; loafers; flats; crocs; cleats; running shoes
+3: moccasins; clogs; wedges; stilettos; rain boots|wellies|wellingtons; cowboy boots; oxfords
+4: espadrilles; mules; pumps; platforms; hiking boots; slingbacks; boat shoes|docksiders; uggs
+5: mary janes; brogues; chelsea boots; ballet flats; huaraches; jellies; birkenstocks; galoshes; snowshoes
+6: geta; zori; sabots; jutti|mojari; opanci; tabi; chopines; pattens; buskins; brothel creepers; winklepickers; monk straps; desert boots; jodhpur boots; mukluks; kamik; waraji; poulaines; caligae; espadrille; valenki
+
+# Name a hat
+1: baseball cap|cap; cowboy hat; beanie; top hat
+2: sombrero; fedora; bucket hat; visor; hard hat; crown
+3: beret; bowler|derby; sun hat; party hat; chef's hat|toque; helmet; trucker hat
+4: panama hat; trilby; stetson; fez; turban; bonnet; newsboy cap; tiara
+5: pork pie hat; deerstalker; boater; cloche; balaclava; ushanka; beefeater; pillbox; tam o'shanter
+6: tricorn; bicorne; busby; kepi; shako; mitre; zucchetto; kippah|yarmulke; kufi; tarboosh; toque blanche; homburg; akubra; fascinator; montera; capotain; coif; deerstalker; gat; songkok; tam; mortarboard; boonie; pith helmet; glengarry; balmoral
+
+# Name a type of dance
+1: ballet; tap; hip hop; salsa; waltz
+2: tango; swing; breakdance|breakdancing; jazz; line dancing; square dance
+3: cha-cha|cha cha; foxtrot; samba; flamenco; belly dance; polka; disco; irish dance|riverdance
+4: rumba; jive; lindy hop; mambo; quickstep; merengue; bachata; zumba; hula; twist
+5: charleston; paso doble; macarena; electric slide; jitterbug; can-can; moonwalk; contra dance; morris dance
+6: bharatanatyam; kathak; odissi; kabuki; butoh; haka; sirtaki; hora; tarantella; mazurka; polonaise; czardas; schuhplattler; capoeira; lambada; kizomba; kuduro; voguing; krumping; popping; locking; clogging; bolero; fandango; jota; sevillanas; hopak; kazachok; bon odori; lion dance
+
+# Name a famous painting
+1: mona lisa; the starry night|starry night; the last supper|last supper; the scream|scream
+2: the birth of venus|birth of venus; american gothic; girl with a pearl earring; the persistence of memory|melting clocks; water lilies
+3: the creation of adam|creation of adam|sistine chapel; guernica; the night watch|night watch; whistler's mother; sunflowers; the kiss
+4: the great wave|great wave off kanagawa; nighthawks; a sunday afternoon on the island of la grande jatte|la grande jatte; las meninas; the son of man; impression sunrise
+5: the garden of earthly delights; the school of athens; liberty leading the people; the raft of the medusa; the arnolfini portrait; the hay wain; washington crossing the delaware; christina's world
+6: the ambassadors; the hunters in the snow; the third of may 1808|third of may; wanderer above the sea of fog; the fighting temeraire; olympia; luncheon on the grass|le dejeuner sur l'herbe; ophelia; saturn devouring his son; the anatomy lesson; the swing; the gross clinic; madame x; nude descending a staircase; broadway boogie woogie; black square; the treachery of images; the lovers; the card players; bal du moulin de la galette
+
+# Name a musical (stage show)
+1: hamilton; the lion king|lion king; cats; wicked; les miserables|les mis
+2: phantom of the opera|the phantom of the opera; grease; chicago; the sound of music|sound of music; rent; mamma mia
+3: west side story; hairspray; annie; the wizard of oz; fiddler on the roof; oklahoma; my fair lady; dear evan hansen
+4: cabaret; evita; jersey boys; book of mormon; miss saigon; south pacific; the king and i; guys and dolls; into the woods; a chorus line
+5: sweeney todd; jesus christ superstar; hello dolly; the music man; kinky boots; avenue q; spamalot; hadestown; come from away; six
+6: carousel; brigadoon; camelot; kiss me kate; anything goes; gypsy; company; follies; a little night music; sunday in the park with george; pippin; godspell; the fantasticks; once; fun home; next to normal; spring awakening; the light in the piazza; urinetown; grey gardens; the band's visit; titanic; ragtime; parade; assassins; bat boy
+
+# Name a famous horse (real or fictional)
+1: seabiscuit; secretariat; black beauty; mister ed|mr. ed
+2: trigger; silver; spirit; seattle slew; man o' war|man o war; pegasus
+3: black stallion; war horse|joey; american pharoah; buttercup; maximus; bullseye
+4: shadowfax; binky; boxer; artax; hidalgo; champion; scout; topper
+5: bucephalus; marengo; traveller; comanche; copenhagen; justify; affirmed; citation; phar lap; sergeant reckless|reckless
+6: incitatus; sleipnir; copenhagen; seattle slew; red rum; arkle; frankel; nijinsky; eclipse; hambletonian; smarty jones; barbaro; zenyatta; ruffian; funny cide; mine that bird; california chrome; winning brew; mill reef; dancer's image
+
+# Name a type of pasta
+1: spaghetti; macaroni; penne; lasagna; ravioli
+2: fettuccine; linguine; rigatoni; tortellini; bow tie|farfalle; rotini; ziti
+3: angel hair|capellini; orzo; gnocchi; shells|conchiglie; elbow; manicotti; cannelloni
+4: pappardelle; orecchiette; fusilli; bucatini; ditalini; tagliatelle; vermicelli; cavatappi
+5: gemelli; campanelle; radiatori; paccheri; strozzapreti; trofie; casarecce; agnolotti; mafaldine; acini di pepe
+6: corzetti; lorighittas; su filindeu; busiate; malloreddus; cappelletti; pici; trenette; garganelli; anelletti; fregola; sagnarelli; lumache; ruote; stelline; orecchiette; tortiglioni; cencioni; testaroli; scialatielli; fileja
+
+# Name a type of soup
+1: chicken noodle; tomato; vegetable; clam chowder|chowder; french onion
+2: minestrone; split pea; potato leek|potato; chili; beef stew; broccoli cheddar
+3: gazpacho; lentil; matzo ball; miso; pho; ramen; wonton; tortilla soup
+4: bisque|lobster bisque; gumbo; borscht; hot and sour; egg drop; mulligatawny; pozole; tom yum
+5: vichyssoise; bouillabaisse; ribollita; avgolemono; caldo verde; cock-a-leekie; menudo; laksa; goulash; cullen skink
+6: tarator; okroshka; solyanka; shchi; harira; sopa de lima; caldo de siete mares; sancocho; ajiaco; locro; callaloo; bird's nest soup; samgyetang; sinigang; tinola; avgolemono; garbure; pistou; zuppa toscana; stracciatella; snert; rassolnik; ukha; mohinga
+
+# Name a famous ghost, monster or creature of legend
+1: dracula|vampire; bigfoot|sasquatch; loch ness monster|nessie; werewolf; dragon
+2: unicorn; yeti|abominable snowman; mermaid; zombie; frankenstein's monster|frankenstein; mummy
+3: chupacabra; kraken; phoenix; griffin|gryphon; minotaur; medusa; cyclops; centaur
+4: banshee; leprechaun; troll; hydra; sphinx; pegasus; gargoyle; golem; mothman
+5: wendigo; jersey devil; kelpie; selkie; basilisk; cerberus; manticore; harpy; siren; bunyip
+6: kitsune; kappa; tengu; baba yaga; krampus; la llorona; nuckelavee; bakeneko; rakshasa; djinn|jinn; ghoul; strigoi; draugr; fenrir; jormungandr; tarasque; wyvern; cockatrice; amarok; qilin; bake-kujira; tikbalang; aswang; mokele-mbembe; skinwalker
+
+# Name something you can recycle
+1: paper; plastic; glass; cans|aluminum cans; cardboard
+2: bottles|plastic bottles; newspaper; magazines; batteries; tin cans; jars
+3: cereal boxes; milk cartons; electronics; clothes; tires; printer cartridges
+4: scrap metal; car batteries; cell phones; motor oil; egg cartons; junk mail; aerosol cans
+5: light bulbs; carpet; corks; crayons; mattresses; eyeglasses; christmas trees; sneakers
+6: cooking oil; wine corks; asphalt; concrete; gypsum; textiles; food scraps|compost; coffee grounds; tyvek envelopes; plastic film; styrofoam; ink cartridges; hearing aids; bowling balls; dental floss containers
+
+# Name something that buzzes
+1: bee; alarm clock; phone; mosquito; fly
+2: buzzer; doorbell; wasp; hornet; electric razor; bumblebee
+3: cicada; neon sign; hair clippers; vibrator; game show buzzer; power line; fridge
+4: kazoo; fluorescent light; transformer; drone; electric toothbrush; microwave; dial tone
+5: hummingbird; tattoo machine; taser; vuvuzela; comb and paper; jew's harp|mouth harp
+6: theremin; tuning fork; didgeridoo; transformer hum; mains hum; bagpipe drone; tesla coil; sitar drone; snare drum; pager; hornet's nest; doorbell transformer; electric fence; hornpipe; bug zapper
+
+# Name something that's sticky
+1: glue; tape; honey; gum; syrup
+2: jam; peanut butter; caramel; slime; sap; sticker
+3: marshmallow; maple syrup; velcro; molasses; cotton candy; band-aid|bandage; post-it note
+4: duct tape; super glue; tar; spider web; resin; toffee; fly paper
+5: rubber cement; glue stick; masking tape; taffy; mucus; okra; pine pitch
+6: mochi; natto; agar; mastic; shellac; amber; rosin; birdlime; gecko feet; sundew; flypaper; pitch; latex; dextrin; burdock burr; fly strip; tree sap; stickyweed|cleavers; sundew
+
+# Name something you'd find in an office
+1: computer; desk; chair; stapler; printer; pen
+2: paper clip; phone; copier|copy machine; filing cabinet; calendar; whiteboard; coffee maker
+3: scissors; tape dispenser; sticky notes|post-its; highlighter; folder; monitor; water cooler
+4: hole punch; paper shredder; rubber band; binder; envelope; letter opener; desk lamp; cubicle
+5: rolodex; inbox tray; push pins; label maker; fax machine; postage meter; time clock; swivel chair
+6: spindle; blotter; dictaphone; adding machine; pneumatic tube; staple remover; binder clip; bulldog clip; paperweight; ottoman; pencil sharpener; carbon paper; mimeograph; typewriter ribbon; correction fluid|white-out; inkwell; ledger
+
+# Name a famous bridge
+1: golden gate bridge|golden gate; brooklyn bridge; london bridge; tower bridge
+2: sydney harbour bridge; ponte vecchio; bay bridge; george washington bridge
+3: rialto bridge; bridge of sighs; verrazzano bridge; mackinac bridge; manhattan bridge; chain bridge
+4: charles bridge; millau viaduct; akashi kaikyo bridge; pont du gard; forth bridge; seven mile bridge
+5: tacoma narrows; royal gorge bridge; sunshine skyway; confederation bridge; pont neuf; pont alexandre iii; story bridge
+6: stari most|mostar bridge; ponte sant'angelo; khaju bridge; si-o-se-pol; chengyang bridge; zhaozhou bridge; danyang–kunshan|danyang kunshan; oresund bridge; erasmus bridge; ponte de dom luis|dom luis; vasco da gama bridge; bixby creek bridge; carrick-a-rede; living root bridges; hangzhou bay bridge; capilano suspension bridge; helix bridge; banpo bridge
+
+# Name something you'd find at a carnival or fair
+1: ferris wheel; cotton candy; carousel|merry-go-round; funnel cake; roller coaster
+2: corn dog; bumper cars; games; prizes; candy apple; popcorn; clowns
+3: tilt-a-whirl; fun house; petting zoo; ring toss; balloons; face painting; hot dogs
+4: haunted house; house of mirrors; dunk tank; scrambler; zipper; elephant ear; lemonade; goldfish
+5: fortune teller; strongman game|high striker; duck pond; fried oreos; turkey legs; teacups; gravitron; sideshow
+6: test your strength; whack-a-mole; skee-ball; kewpie doll; carny; midway; barker; freak show; sword swallower; fire eater; snake oil; deep fried butter; pig race; tractor pull; quilt contest; blue ribbon; demolition derby; ox pull; 4-h barn; ring master
+
+# Name something people collect
+1: stamps; coins; baseball cards|trading cards; comic books|comics; rocks
+2: records|vinyl; dolls; shells|seashells; action figures; antiques; art
+3: magnets; postcards; snow globes; spoons; books; toys; sneakers; cars
+4: teddy bears; vintage clothes; wine; watches; thimbles; dice; bottle caps; pokemon cards
+5: beanie babies; hot wheels; legos; lunchboxes; pez dispensers; matchbooks; keychains; figurines; fossils
+6: netsuke; snuff bottles; beer steins; pressed pennies; maps; autographs; first editions; matchbox cars; fountain pens; tea cups; cookie jars; salt and pepper shakers; perfume bottles; hummels; meteorites; insects; mineral specimens; bookplates; cigar bands; tin toys; sand
+
+# Name a famous dog (real or fictional)
+1: snoopy; scooby-doo|scooby doo; lassie; clifford; pluto
+2: goofy; toto; beethoven; marley; old yeller; air bud; odie
+3: rin tin tin; brian griffin|brian; santa's little helper; blue; spot; bolt; dug
+4: hachiko; benji; the tramp|tramp; lady; pongo; perdita; gromit; snowy; nana; astro
+5: laika; balto; togo; bullseye; mr. peabody; dogmatix|idefix; k-9; gnasher; muttley; scrappy-doo
+6: greyfriars bobby; bummer; owney; sergeant stubby|stubby; smoky; nipper; checkers; bo; fala; millie; buddy; rex; bobbie the wonder dog; spuds mackenzie; bingo; wishbone; eddie; hooch; cujo; fang; slinky; tock; ace; ein; krypto; gaspode; diefenbaker; fly
+
+# Name a fictional detective
+1: sherlock holmes|sherlock|holmes; hercule poirot|poirot; scooby-doo; nancy drew
+2: miss marple|marple; columbo; inspector gadget; batman; the hardy boys|hardy boys
+3: magnum; jessica fletcher; monk|adrian monk; encyclopedia brown; dick tracy; sam spade; philip marlowe
+4: jim rockford|rockford; kojak; perry mason; inspector clouseau|clouseau; ace ventura; kinsey millhone; harry bosch
+5: lord peter wimsey|wimsey; father brown; nero wolfe; inspector morse|morse; jane tennison; ellery queen; jack reacher; precious ramotswe
+6: c. auguste dupin|dupin; maigret; kurt wallander|wallander; adam dalgliesh; inspector rebus|rebus; cordelia gray; brother cadfael|cadfael; judge dee; easy rawlins; lew archer; kay scarpetta; inspector lestrade; sister boniface; lisbeth salander; martin beck; commissario montalbano|montalbano; guido brunetti; armand gamache; tommy and tuppence; vera stanhope; jackson brodie; cormoran strike
