@@ -90,6 +90,11 @@ body{background:
 @keyframes flash{0%{opacity:0}8%{opacity:1}100%{opacity:0}}
 #toast{position:absolute;left:50%;top:27%;transform:translate(-50%,-50%);z-index:4;padding:10px 18px;border-radius:999px;background:rgba(48,26,12,.92);font:700 17px var(--display);opacity:0;transition:opacity .25s;pointer-events:none;width:max-content;max-width:86%;text-align:center;line-height:1.3}
 #toast.show{opacity:1}
+#rollBtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;
+  border:2px solid #efbd72;border-radius:24px;padding:12px 20px;white-space:nowrap;
+  font:800 17px var(--ui);box-shadow:0 4px 10px #21090066}
+#rollBtn.black{background:#191919;color:white}
+#rollBtn:active{transform:translate(-50%,-48%)}
 .sheet{position:fixed;inset:0;z-index:20;display:none;background:rgba(30,14,4,.55);overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 16px)}
 .sheet.show{display:flex}
 .pane{margin:auto;width:100%;max-width:400px;padding:20px;border-radius:24px;background:linear-gradient(180deg,#6e4322,#4a2a12);box-shadow:0 24px 60px rgba(20,8,2,.6),inset 0 1px 0 rgba(255,220,180,.3)}
@@ -106,7 +111,7 @@ body{background:
 .stack{display:grid;gap:10px;margin-top:16px}
 .big{text-align:center;font:700 40px/1.15 var(--display);margin:4px 0 12px;color:var(--gold)}
 </style>
-<script>window.KG_VERSION="v7.18";</script>
+<script>window.KG_VERSION="v7.19";</script>
 <link rel="apple-touch-icon" sizes="180x180" href="icon-v2-180.png">
 <link rel="icon" type="image/png" sizes="180x180" href="icon-v2-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -120,7 +125,7 @@ body{background:
 <div id="app">
   <div class="top">
     <button class="rb" id="menuBtn" type="button" aria-label="Menu" title="New game, players, level, teach mode and sound."><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
-    <button class="rb" id="undoBtn" type="button" aria-label="Undo" title="Take back your whole turn: every die you have played since the roll."><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button class="rb" id="undoBtn" type="button" aria-label="Undo" title="Undo the last die played. Tap again to undo another move."><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
     <button class="rb" id="hintBtn" type="button" aria-label="Hint" title="Show a good move for this roll."><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></button>
   </div>
   <div class="pills">
@@ -129,6 +134,7 @@ body{background:
   </div>
   <div id="board">
     <canvas id="cv" aria-label="Backgammon board"></canvas>
+    <button class="btn" id="rollBtn" type="button" hidden></button>
     <div id="toast" role="status"></div>
     <div id="winBanner" aria-hidden="true"><div class="rays"></div><div class="wtxt" id="winTxt">You won!</div></div>
     <div id="flash" aria-hidden="true"></div>
@@ -352,13 +358,40 @@ const isAI=P=>CFG.players===1&&P===1;
 function newGame(){
   $('#winBanner').classList.remove('show');
   busy=false;anims=[];
-  let a,b;do{a=rollDie();b=rollDie();}while(a===b);
-  S={c:fresh(),turn:a>b?0:1,roll:[a,b],left:[a,b],over:false,start:null,hist:[]};
+  const opening=CFG.players===2;
+  S={c:fresh(),turn:0,roll:[],left:[],over:false,start:null,hist:[]};
   sel=opts=hintMark=null;hideCoach();sheet(null);
-  snd('roll');beginTurn(true);window.KGU&&KGU.game('start');
+  if(opening)waitForRoll(true);
+  else{
+    let a,b;do{a=rollDie();b=rollDie();}while(a===b);
+    S.turn=a>b?0:1;S.roll=[a,b];S.left=S.roll.slice();
+    snd('roll');beginTurn(true);
+  }
+  window.KGU&&KGU.game('start');
 }
-function save(){if(S&&!S.over)store.set('bgm.save',{v:1,c:S.start?S.start.c:S.c,turn:S.turn,roll:S.roll});else store.del('bgm.save');}
+function save(){if(S&&!S.over)store.set('bgm.save',{v:1,c:S.start?S.start.c:S.c,turn:S.turn,roll:S.roll,waiting:S.waiting,opening:S.opening});else store.del('bgm.save');}
+// During the opening, White's single die stays visible until Black rolls.
+function waitForRoll(opening=false,first=0){
+  if(opening)S.turn=first?1:0;
+  S.waiting=true;S.opening=opening;S.roll=first?[first]:[];S.left=[];
+  S.start=null;S.hist=[];sel=opts=hintMark=null;diceBox=null;
+  save();pills();
+}
+$('#rollBtn').onclick=()=>{
+  if(!S?.waiting||busy||S.over)return;
+  au();
+  if(!S.opening)return beginTurn();
+  const value=rollDie();snd('roll');diceT=performance.now();
+  if(!S.roll.length)return waitForRoll(true,value);
+  const first=S.roll[0];
+  if(first===value){toast('Both rolled '+value+'! Roll again.');return waitForRoll(true);}
+  S.turn=first>value?0:1;
+  S.roll=[Math.max(first,value),Math.min(first,value)];S.left=S.roll.slice();
+  toast((S.turn?'Black':'White')+' starts');
+  beginTurn(true);
+};
 async function beginTurn(keepRoll){
+  S.waiting=S.opening=false;
   const game=S;
   if(!keepRoll){const a=rollDie(),b=rollDie();S.roll=a===b?[a,a,a,a]:[a,b];S.left=S.roll.slice();snd('roll');diceT=performance.now();
     const k=S.turn;DICE['r'+k]++;if(a===b)DICE['d'+k]++;store.set('bgm.dice',DICE);}
@@ -388,7 +421,8 @@ async function play(m,slow){
 }
 function endTurn(){
   if(S.over)return gameOver();
-  S.turn=1-S.turn;S.start=null;sel=opts=null;beginTurn();
+  S.turn=1-S.turn;S.start=null;sel=opts=null;
+  if(CFG.players===2)waitForRoll();else beginTurn();
 }
 function gameOver(){
   const P=S.turn;store.del('bgm.save');
@@ -410,9 +444,11 @@ function optionsFrom(from){
 }
 async function runSteps(steps){
   const game=S;
-  S.hist.push({c:clone(S.c),left:S.left.slice()});   // one tap = one undo, even when it uses both dice
   busy=true;sel=opts=null;hintMark=null;
-  for(const m of steps){await play(m);if(game!==S)return;if(S.over)break;}
+  for(const m of steps){
+    S.hist.push({c:clone(S.c),left:S.left.slice()});
+    await play(m);if(game!==S)return;if(S.over)break;
+  }
   busy=false;
   if(S.over)return endTurn();
   if(!S.left.length||!nextMoves(S.c,S.turn,S.left).length)finishHuman();
@@ -439,7 +475,7 @@ function whyNot(d){
 }
 function firstDieTo(o){for(const [to,st] of o)if(st.length===1&&st[0].d===S.left[0])return to;return null;}
 function tapPoint(idx){
-  if(busy||!S||S.over||isAI(S.turn))return;
+  if(busy||!S||S.waiting||S.over||isAI(S.turn))return;
   const P=S.turn;
   if(opts&&opts.has(idx)){runSteps(opts.get(idx));return;}
   if(sel!=null&&idx===sel&&opts){   // tapping the chosen checker again moves it by the first die
@@ -479,12 +515,14 @@ async function finishHuman(){
       use=await coach('Here is my idea.',why(st.c,P,mineC,best.c),[{label:'Show again',value:'again',quiet:true},{label:'Keep mine',value:'keep',quiet:true},{label:'Use this move',value:'use',go:true}]);
       if(S!==gid||use==='cancel')return;
     }
+    if(use==='undo'){undoLast();busy=false;return;}
     if(use==='use'){busy=false;return endTurn();}
     S.c=mineC;S.left=mineLeft;S.hist=savedHist;S.over=false;pills();   // back to the first prompt
   }
 }
-function undoLast(){   // takes back the whole turn: every die played since the roll
-  const h=S.hist[0];if(!h)return;S.hist=[];
+function undoLast(){
+  const h=S.hist.pop();if(!h)return;
+  anims=[];S.over=false;$('#cooper').classList.remove('pop');
   S.c=h.c;S.left=h.left;sel=opts=hintMark=null;snd('pick');pills();toast('Undone');
 }
 function why(start,P,mine,best){
@@ -564,8 +602,11 @@ function checker(x,y,P,a){
 function die(x,y,s,v,dim,rot){
   ctx.save();ctx.translate(x,y);ctx.rotate(rot||0);ctx.globalAlpha=dim?.3:1;
   ctx.fillStyle='rgba(20,8,2,.4)';ctx.beginPath();ctx.roundRect(-s/2+1.5,-s/2+3,s,s,s*.16);ctx.fill();
-  const g=ctx.createLinearGradient(0,-s/2,0,s/2);g.addColorStop(0,'#ffffff');g.addColorStop(1,'#dcdcdc');ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(-s/2,-s/2,s,s,s*.16);ctx.fill();
-  ctx.fillStyle='#161616';const q=s*.27,P={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]}[v];
+  const black=CFG.players===2&&S.turn===1&&!S.opening;
+  const g=ctx.createLinearGradient(0,-s/2,0,s/2);
+  g.addColorStop(0,black?'#303030':'#ffffff');g.addColorStop(1,black?'#050505':'#dcdcdc');ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(-s/2,-s/2,s,s,s*.16);ctx.fill();
+  if(black){ctx.strokeStyle='#888';ctx.lineWidth=1;ctx.stroke();}
+  ctx.fillStyle=black?'white':'#161616';const q=s*.27,P={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]}[v];
   for(const [a,b] of P){ctx.beginPath();ctx.arc(a*q,b*q,s*.09,0,7);ctx.fill();}
   ctx.restore();
 }
@@ -595,8 +636,8 @@ function draw(now,dt){
       if(k>=1){const ex=b.x,ey=b.y,ang=Math.atan2(ey-qy(.9),ex-qx(.9)),h=12;ctx.fillStyle='rgba(120,220,255,.95)';ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ex-h*Math.cos(ang-.45),ey-h*Math.sin(ang-.45));ctx.lineTo(ex-h*Math.cos(ang+.45),ey-h*Math.sin(ang+.45));ctx.closePath();ctx.fill();}
       ctx.restore();}}
   // dice: white's on the right half, black's on the left; played dice fade
-  const s=Math.min(G.cw*1.25,46),cx=P===0?6*G.cw+G.bar+3*G.cw:3*G.cw,n=S.roll.length,left=S.left.slice(),tum=Math.max(0,1-(now-diceT)/420);
-  diceBox={x0:cx-(n/2)*s*1.3-6,x1:cx+(n/2)*s*1.3+6,y0:G.H/2-s*.8,y1:G.H/2+s*.8};
+  const s=Math.min(G.cw*1.25,46),cx=(S.opening||P===0)?6*G.cw+G.bar+3*G.cw:3*G.cw,n=S.roll.length,left=S.left.slice(),tum=Math.max(0,1-(now-diceT)/420);
+  diceBox=S.waiting?null:{x0:cx-(n/2)*s*1.3-6,x1:cx+(n/2)*s*1.3+6,y0:G.H/2-s*.8,y1:G.H/2+s*.8};
   const showFirst=canSwap()&&!tum;
   S.roll.forEach((v,i)=>{const k=left.indexOf(v),dim=k<0;if(k>=0)left.splice(k,1);const x=cx+(i-(n-1)/2)*s*1.3;
     if(showFirst&&i===0){ctx.save();ctx.shadowColor='rgba(255,214,138,.95)';ctx.shadowBlur=14;ctx.strokeStyle=`rgba(255,214,138,${.7+.3*pulse})`;ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(x-s/2-4,G.H/2-s/2-4,s+8,s+8,s*.22);ctx.stroke();ctx.restore();}
@@ -639,6 +680,13 @@ function confetti(n){for(let i=0;i<n;i++)parts.push({x:Math.random()*G.W,y:-20-M
 function pips(P){let n=0;for(let i=1;i<=25;i++)n+=S.c[P][i]*i;return n;}
 function pills(){
   if(!S)return;const two=CFG.players===2;
+  const roll=$('#rollBtn');
+  roll.hidden=!S.waiting;
+  if(S.waiting){
+    roll.classList.toggle('black',S.turn===1);
+    roll.textContent=(S.turn?'Black':'White')+(S.opening?' · Roll one die':' · Roll dice');
+    roll.title=S.opening?'Each player rolls once. The higher roll starts using both dice.':'Roll both dice to begin your turn.';
+  }
   $('#hintBtn').hidden=two;
   $('#undoBtn').style.opacity=(S.hist&&S.hist.length&&!isAI(S.turn))?1:.4;
   $('#nm0').textContent=two?'White':'You';$('#nm1').textContent=two?'Black':'Computer';
@@ -665,7 +713,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');cl
 function sheet(id){document.querySelectorAll('.sheet').forEach(s=>s.classList.toggle('show',s.id===id));}
 function syncMenu(){
   const two=CFG.players===2;
-  $('#modeNote').textContent=two?'Take turns here. Cooper cheers best moves.':'Play against the computer';
+  $('#modeNote').textContent=two?'Roll your own dice. Cooper cheers best moves.':'Play against the computer';
   $('#sLevel').closest('.opt').hidden=two;
   $('#oTeach').closest('.opt').hidden=two;
   document.querySelectorAll('#sPlayers button').forEach(b=>{
@@ -699,11 +747,15 @@ document.querySelectorAll('#sPlayers button').forEach(b=>b.addEventListener('cli
   if(busy&&!review){$('#modeNote').textContent='Wait for this move to finish, then tap again.';return;}
   const preview=review&&$('#coach').dataset.preview==='true';
   if(review){hideCoach();busy=false;}
-  if(preview){S.over=false;undoLast();}
+  if(preview){S.over=false;S.c=clone(S.start.c);S.left=S.roll.slice();S.hist=[];anims=[];}
   CFG.players=players;hintMark=sel=opts=null;
   saveCfg();syncMenu();diceStat();pills();
+  if(S?.waiting&&players===1){
+    if(S.opening)newGame();else beginTurn();
+    return;
+  }
   if(S&&!S.over&&isAI(S.turn)){
-    if(S.hist.length)undoLast();
+    if(S.hist.length){S.c=clone(S.start.c);S.left=S.roll.slice();anims=[];}
     sheet(null);beginTurn(true);
   }else if(review&&!preview)finishHuman();
 }));
@@ -737,7 +789,10 @@ addEventListener('resize',layout);
 function boot(){
   layout();
   const sv=store.get('bgm.save',null);
-  if(sv&&sv.v===1&&Array.isArray(sv.c)&&sv.c.length===2&&sv.c[0].length===26){S={c:sv.c,turn:sv.turn,roll:sv.roll,left:sv.roll.slice(),over:false,start:null,hist:[]};beginTurn(true);}
+  if(sv&&sv.v===1&&Array.isArray(sv.c)&&sv.c.length===2&&sv.c[0].length===26){S={c:sv.c,turn:sv.turn,roll:sv.roll,left:sv.roll.slice(),over:false,start:null,hist:[]};
+    if(sv.waiting&&CFG.players===2)waitForRoll(sv.opening,sv.roll[0]);
+    else if(sv.waiting)newGame();
+    else beginTurn(true);}
   else newGame();
   requestAnimationFrame(()=>{layout();requestAnimationFrame(loop);});
 }
