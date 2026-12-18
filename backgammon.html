@@ -96,6 +96,7 @@ body{background:
 .pane h2{margin:0 0 14px;text-align:center;font:700 26px var(--display)}
 .opt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,230,200,.16);font-weight:800;font-size:16px}
 .opt small{display:block;font-weight:600;font-size:13px;color:#ecd2b4}
+#sPlayers{flex-shrink:0;white-space:nowrap}
 .seg{display:flex;gap:4px;padding:3px;border-radius:12px;background:rgba(0,0,0,.3)}
 .seg button{min-width:38px;padding:9px 10px;border:0;border-radius:9px;background:transparent;color:#f3dcc0;font:800 15px var(--ui);cursor:pointer}
 .seg button.on{background:#fff8ee;color:#4a2a12}
@@ -105,7 +106,7 @@ body{background:
 .stack{display:grid;gap:10px;margin-top:16px}
 .big{text-align:center;font:700 40px/1.15 var(--display);margin:4px 0 12px;color:var(--gold)}
 </style>
-<script>window.KG_VERSION="v7.16";</script>
+<script>window.KG_VERSION="v7.17";</script>
 <link rel="apple-touch-icon" sizes="180x180" href="icon-v2-180.png">
 <link rel="icon" type="image/png" sizes="180x180" href="icon-v2-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -144,7 +145,7 @@ body{background:
 <section class="sheet" id="menu" aria-label="Menu">
   <div class="pane">
     <h2>Backgammon</h2>
-    <div class="opt"><span>Players<small>One plays the computer</small></span><div class="seg" id="sPlayers"><button type="button" data-v="1" title="You against the computer.">1</button><button type="button" data-v="2" title="Two people take turns on this phone.">2</button></div></div>
+    <div class="opt"><span>Players<small><span id="modeNote">Play against the computer</span></small></span><div class="seg" id="sPlayers"><button type="button" data-v="1" title="You against the computer.">Solo</button><button type="button" data-v="2" title="Take turns on this device without hints.">2 players</button></div></div>
     <div class="opt"><span>Level<small>1 is easy, 5 is hard</small></span><div class="seg" id="sLevel"><button type="button" data-v="1" title="Easiest.">1</button><button type="button" data-v="2" title="Easy.">2</button><button type="button" data-v="3" title="Medium.">3</button><button type="button" data-v="4" title="Hard.">4</button><button type="button" data-v="5" title="Hardest.">5</button></div></div>
     <div class="opt"><span>Teach me<small>After your move, offers a better one</small></span><input class="tog" type="checkbox" id="oTeach" title="After each move, the coach tells you if there was a stronger move and lets you switch to it."></div>
     <div class="opt"><span>Sound</span><input class="tog" type="checkbox" id="oSound" title="Dice and checker sounds."></div>
@@ -350,6 +351,7 @@ let S=null,busy=false,sel=null,opts=null,hintMark=null,anims=[],parts=[],diceBox
 const isAI=P=>CFG.players===1&&P===1;
 function newGame(){
   $('#winBanner').classList.remove('show');
+  busy=false;anims=[];
   let a,b;do{a=rollDie();b=rollDie();}while(a===b);
   S={c:fresh(),turn:a>b?0:1,roll:[a,b],left:[a,b],over:false,start:null,hist:[]};
   sel=opts=hintMark=null;hideCoach();sheet(null);
@@ -357,6 +359,7 @@ function newGame(){
 }
 function save(){if(S&&!S.over)store.set('bgm.save',{v:1,c:S.start?S.start.c:S.c,turn:S.turn,roll:S.roll});else store.del('bgm.save');}
 async function beginTurn(keepRoll){
+  const game=S;
   if(!keepRoll){const a=rollDie(),b=rollDie();S.roll=a===b?[a,a,a,a]:[a,b];S.left=S.roll.slice();snd('roll');diceT=performance.now();
     const k=S.turn;DICE['r'+k]++;if(a===b)DICE['d'+k]++;store.set('bgm.dice',DICE);}
   S.start={c:clone(S.c),dice:S.roll.slice()};S.hist=[];save();pills();
@@ -364,22 +367,23 @@ async function beginTurn(keepRoll){
   const P=S.turn;
   if(!isAI(P)&&canOff(S.c,P)&&!S['offTip'+P]){S['offTip'+P]=true;
     coach('All your checkers are home!','Now take them off the board. Tap a checker, then tap the green Take off button (a checker that can only come off comes off with one tap). The first to take all 15 off wins.',[{label:'Got it',value:'ok',go:true}]);}
-  if(!nextMoves(S.c,P,S.left).length){busy=true;await wait(700);toast('No move');await wait(1200);busy=false;return endTurn();}
+  if(!nextMoves(S.c,P,S.left).length){busy=true;await wait(700);if(game!==S)return;toast('No move');await wait(1200);if(game!==S)return;busy=false;return endTurn();}
   if(isAI(P)){
-    busy=true;await wait(650);
+    busy=true;await wait(650);if(game!==S)return;
     const t=choose(S.c,P,S.left,CFG.level);
-    for(const m of t.path){await play(m);await wait(140);}
+    for(const m of t.path){await play(m);await wait(140);if(game!==S)return;}
     busy=false;endTurn();
   }
 }
 async function play(m,slow){
-  if(slow){hintMark={from:m.from,to:m.to,arrow:performance.now()};await wait(900);hintMark=null;}
+  const game=S;
+  if(slow){hintMark={from:m.from,to:m.to,arrow:performance.now()};await wait(900);if(game!==S)return;hintMark=null;}
   const P=S.turn,nFrom=S.c[P][m.from],a=spot(P,m.from,nFrom-1,nFrom),nTo=m.c[P][m.to],b=m.to?spot(P,m.to,nTo-1,nTo):offSpot(P);
   S.c=m.c;S.left=m.rest;
   const dur=slow?1.05:.28,fly=[{P,x0:a.x,y0:a.y,x1:b.x,y1:b.y,t:0,dur,hide:m.to?[P,m.to]:null}];
   if(m.hit){const O=1-P,h=spot(O,25-m.to,0,1),nb=m.c[O][25],bb=spot(O,25,nb-1,nb);fly.push({P:O,x0:h.x,y0:h.y,x1:bb.x,y1:bb.y,t:-.15,dur,hide:[O,25]});}
   anims.push(...fly);snd(m.hit?'hit':'move');
-  await wait(slow?1250:300);pills();
+  await wait(slow?1250:300);if(game!==S)return;pills();
   if(S.c[P][0]===15){S.over=true;}
 }
 function endTurn(){
@@ -405,9 +409,10 @@ function optionsFrom(from){
   return out;
 }
 async function runSteps(steps){
+  const game=S;
   S.hist.push({c:clone(S.c),left:S.left.slice()});   // one tap = one undo, even when it uses both dice
   busy=true;sel=opts=null;hintMark=null;
-  for(const m of steps){await play(m);if(S.over)break;}
+  for(const m of steps){await play(m);if(game!==S)return;if(S.over)break;}
   busy=false;
   if(S.over)return endTurn();
   if(!S.left.length||!nextMoves(S.c,S.turn,S.left).length)finishHuman();
@@ -453,13 +458,16 @@ async function finishHuman(){
   const P=S.turn,gid=S;busy=true;
   const st=S.start,best=choose(st.c,P,st.dice,4);
   const top=!best||key(best.c)===key(S.c)||evalPos(S.c,P)>=best.v-.75;   // her move is the best one (or as good)
-  const good=!CFG.teach||top;
-  if(top&&nextMoves(st.c,P,st.dice).length>1){cooper();}   // only when there was a real choice to get right
-  if(CFG.teach&&good){burst();snd('best');}
+  const two=CFG.players===2,teach=!two&&CFG.teach;
+  const celebrate=top&&nextMoves(st.c,P,st.dice).length>1;
+  if(celebrate){cooper(two?'Bravo!':undefined);}   // only when there was a real choice to get right
+  if(two?celebrate:teach&&top){burst();snd('best');}
   const U={label:'Undo',value:'undo',quiet:true},F={label:'Finish my turn',value:'finish',go:true},Bt={label:'See better option',value:'better'};
   for(;;){
     const mineC=S.c,mineLeft=S.left;
-    const v=!CFG.teach?await coach('All done?','',[U,F]):good?await coach('Best move!','Nice one. Finish, or undo and try another.',[U,F]):await coach('I see a stronger move.','What would you like to do?',[U,Bt,F]);
+    const side=P===0?'White':'Black';
+    const v=two?await coach(celebrate?'Best move, '+side+'!':side+' finished?',celebrate?'Congratulations!':'',[U,F])
+      :!teach?await coach('All done?','',[U,F]):top?await coach('Best move!','Nice one. Finish, or undo and try another.',[U,F]):await coach('I see a stronger move.','What would you like to do?',[U,Bt,F]);
     if(S!==gid||v==='cancel')return;
     if(v==='undo'){undoLast();busy=false;return;}
     if(v!=='better'){busy=false;return endTurn();}
@@ -494,6 +502,7 @@ function cooper(word){
 }
 let coachDone=null;
 function coach(msg,sub,btns){
+  $('#coach').dataset.preview=String(btns.some(b=>b.value==='use'));
   $('#cMsg').textContent=msg;$('#cWhy').textContent=sub||'';const row=$('#cRow');row.innerHTML='';
   row.style.gridTemplateColumns=btns.map(b=>b.go?'1.45fr':'1fr').join(' ');
   btns.forEach(b=>{const e=document.createElement('button');e.type='button';e.className='btn'+(b.quiet?' quiet':'')+(b.go?' go':'');e.textContent=b.label;
@@ -502,7 +511,7 @@ function coach(msg,sub,btns){
 }
 function hideCoach(){$('#coach').hidden=true;if(coachDone){const r=coachDone;coachDone=null;r('cancel');}}
 function hint(){
-  if(busy||!S||S.over||isAI(S.turn))return;
+  if(CFG.players===2||busy||!S||S.over||isAI(S.turn))return;
   const t=choose(S.c,S.turn,S.left,4);if(!t||!t.path.length){toast('No more hints');return;}
   const m=t.path[0];hintMark={from:m.from,to:m.to,t:performance.now()};sel=opts=null;snd('pick');pills();
   setTimeout(()=>{if(hintMark&&performance.now()-hintMark.t>2300){hintMark=null;pills();}},2400);
@@ -630,6 +639,7 @@ function confetti(n){for(let i=0;i<n;i++)parts.push({x:Math.random()*G.W,y:-20-M
 function pips(P){let n=0;for(let i=1;i<=25;i++)n+=S.c[P][i]*i;return n;}
 function pills(){
   if(!S)return;const two=CFG.players===2;
+  $('#hintBtn').hidden=two;
   $('#undoBtn').style.opacity=(S.hist&&S.hist.length&&!isAI(S.turn))?1:.4;
   $('#nm0').textContent=two?'White':'You';$('#nm1').textContent=two?'Black':'Computer';
   $('#i1').textContent=two?'':CFG.level;$('#i1').className='ic'+(two?'':' lv');
@@ -654,7 +664,14 @@ let toastT=null;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),Math.max(1500,m.length*60));}
 function sheet(id){document.querySelectorAll('.sheet').forEach(s=>s.classList.toggle('show',s.id===id));}
 function syncMenu(){
-  document.querySelectorAll('#sPlayers button').forEach(b=>b.classList.toggle('on',+b.dataset.v===CFG.players));
+  const two=CFG.players===2;
+  $('#modeNote').textContent=two?'Take turns here. Cooper cheers best moves.':'Play against the computer';
+  $('#sLevel').closest('.opt').hidden=two;
+  $('#oTeach').closest('.opt').hidden=two;
+  document.querySelectorAll('#sPlayers button').forEach(b=>{
+    const selected=+b.dataset.v===CFG.players;
+    b.classList.toggle('on',selected);b.setAttribute('aria-pressed',String(selected));
+  });
   document.querySelectorAll('#sLevel button').forEach(b=>b.classList.toggle('on',+b.dataset.v===CFG.level));
   $('#oTeach').checked=CFG.teach;$('#oSound').checked=CFG.sound;
 }
@@ -674,7 +691,22 @@ $('#undoBtn').addEventListener('click',()=>{
   if(!S||busy||S.over||isAI(S.turn)||!S.hist.length){toast('Nothing to undo');return;}
   undoLast();
 });
-document.querySelectorAll('#sPlayers button').forEach(b=>b.addEventListener('click',()=>{const was=CFG.players;CFG.players=+b.dataset.v;saveCfg();syncMenu();pills();if(was!==CFG.players&&S&&!S.over&&!busy&&isAI(S.turn)){sheet(null);beginTurn(true);}}));
+document.querySelectorAll('#sPlayers button').forEach(b=>b.addEventListener('click',()=>{
+  const players=+b.dataset.v;
+  if(players===CFG.players)return;
+  // A change during a coaching prompt must retire the old suggestion and replay.
+  const review=busy&&coachDone&&S&&S.hist.length&&!isAI(S.turn);
+  if(busy&&!review){$('#modeNote').textContent='Wait for this move to finish, then tap again.';return;}
+  const preview=review&&$('#coach').dataset.preview==='true';
+  if(review){hideCoach();busy=false;}
+  if(preview){S.over=false;undoLast();}
+  CFG.players=players;hintMark=sel=opts=null;
+  saveCfg();syncMenu();diceStat();pills();
+  if(S&&!S.over&&isAI(S.turn)){
+    if(S.hist.length)undoLast();
+    sheet(null);beginTurn(true);
+  }else if(review&&!preview)finishHuman();
+}));
 document.querySelectorAll('#sLevel button').forEach(b=>b.addEventListener('click',()=>{CFG.level=+b.dataset.v;saveCfg();syncMenu();pills();}));
 $('#oTeach').addEventListener('change',e=>{CFG.teach=e.target.checked;saveCfg();});
 $('#oSound').addEventListener('change',e=>{CFG.sound=e.target.checked;saveCfg();});
