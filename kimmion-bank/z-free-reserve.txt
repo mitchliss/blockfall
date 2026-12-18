@@ -1,0 +1,671 @@
+# Name a kind of cookie @food
+1: chocolate chip; oatmeal
+2: peanut butter; sugar
+3: gingerbread; shortbread
+4: snickerdoodle; biscotti
+5: madeleine; linzer
+6: springerle; krumkake
+
+# Name a kind of dumpling @food
+1: dumpling; gyoza
+2: potsticker; mandu
+3: pierogi; empanada
+4: momo; mandu soup dumpling
+5: xiao long bao; khinkali
+6: manti; khurshuf
+
+# Name a kind of salad @food
+1: Caesar; fruit salad
+2: potato salad; coleslaw
+3: Greek salad; macaroni salad
+4: tabbouleh; caprese
+5: fattoush; niçoise
+6: waldorf; shirazi
+
+# Name a kind of cake @food
+1: chocolate cake; vanilla cake
+2: carrot cake; cheesecake
+3: red velvet; angel food
+4: tiramisu; black forest cake
+5: opera cake; marble cake
+6: dacquoise; princess cake
+
+# Name a kind of bean @food
+1: green bean; black bean
+2: kidney bean; pinto bean
+3: navy bean; lima bean
+4: cannellini; adzuki
+5: fava bean; borlotti
+6: tepary bean; flageolet
+
+# Name a kind of tea @food
+1: black tea; green tea
+2: herbal tea; chai
+3: earl grey; oolong
+4: matcha; white tea
+5: rooibos; pu erh
+6: gyokuro; lap sang souchong
+
+# Name a kind of ice cream flavor @food
+1: vanilla; chocolate
+2: strawberry; coffee
+3: mint chocolate chip; cookies and cream
+4: pistachio; butter pecan
+5: stracciatella; rocky road
+6: kulfi; black sesame
+
+# Name a type of shark @animals
+1: great white; tiger shark
+2: hammerhead; whale shark
+3: bull shark; lemon shark
+4: mako; thresher shark
+5: nurse shark; blue shark
+6: goblin shark; frilled shark
+
+# Name a type of penguin @animals
+1: emperor; king penguin
+2: adelie; gentoo
+3: chinstrap; macaroni penguin
+4: rockhopper; magellanic
+5: little penguin; galapagos penguin
+6: fiordland penguin; erect crested penguin
+
+# Name a kind of bear @animals
+1: polar bear; grizzly bear
+2: black bear; brown bear
+3: panda; sun bear
+4: sloth bear; spectacled bear
+5: moon bear; american black bear
+6: cinnamon bear; himalayan brown bear
+
+# Name an animal with a pouch @animals
+1: kangaroo; koala
+2: opossum; wombat
+3: wallaby; tasmanian devil
+4: quokka; bandicoot
+5: bilby; glider
+6: numbat; quoll
+
+# Name a type of frog @animals
+1: bullfrog; tree frog
+2: poison dart frog; glass frog
+3: wood frog; leopard frog
+4: red eyed tree frog; clawed frog
+5: tomato frog; rain frog
+6: goliath frog; coqui
+
+# Name a bird of prey @animals
+1: eagle; hawk
+2: owl; falcon
+3: vulture; osprey
+4: kestrel; harrier
+5: kite; condor
+6: merlin; caracara
+
+# Name an animal in the cat family @animals
+1: lion; tiger
+2: leopard; jaguar
+3: cheetah; cougar
+4: lynx; bobcat
+5: ocelot; serval
+6: margay; caracal
+
+# Name a city in Spain @places
+1: Madrid; Barcelona
+2: Seville; Valencia
+3: Malaga; Bilbao
+4: Granada; Toledo
+5: Cordoba; Zaragoza
+6: Salamanca; Segovia
+
+# Name a city in Italy on the coast @places
+1: Venice; Naples
+2: Genoa; Palermo
+3: Bari; Trieste
+4: Cagliari; Messina
+5: Catania; Ancona
+6: Ravenna; Brindisi
+
+# Name a city in Germany @places
+1: Berlin; Munich
+2: Hamburg; Frankfurt
+3: Cologne; Stuttgart
+4: Dresden; Leipzig
+5: Dusseldorf; Bremen
+6: Lubeck; Regensburg
+
+# Name a city in the United Kingdom @places
+1: London; Edinburgh
+2: Manchester; Birmingham
+3: Liverpool; Glasgow
+4: Bristol; Cardiff
+5: York; Belfast
+6: Durham; Exeter
+
+# Name a city in Mexico @places
+1: Mexico City; Cancun
+2: Guadalajara; Monterrey
+3: Puebla; Merida
+4: Oaxaca; Acapulco
+5: Queretaro; Veracruz
+6: Morelia; Zacatecas
+
+# Name a city in India @places
+1: Mumbai; Delhi
+2: Bengaluru; Kolkata
+3: Chennai; Hyderabad
+4: Jaipur; Agra
+5: Pune; Lucknow
+6: Udaipur; Mysuru
+
+# Name a city in Brazil @places
+1: Rio de Janeiro; Sao Paulo
+2: Brasilia; Salvador
+3: Recife; Fortaleza
+4: Curitiba; Porto Alegre
+5: Manaus; Belem
+6: Goiania; Florianopolis
+
+# Name a Chicago community area @chicago
+1: Lincoln Park; Hyde Park
+2: Lakeview; Lincoln Square
+3: Rogers Park; Bridgeport
+4: Beverly; Pullman
+5: Albany Park; Kenwood
+6: Hegewisch; West Ridge
+
+# Name a Chicago university or college @chicago
+1: Northwestern University
+2: University of Chicago
+3: DePaul University
+4: Loyola University Chicago
+5: Roosevelt University
+6: Columbia College Chicago
+
+# Name a Chicago museum of art or history @chicago
+1: Art Institute of Chicago
+2: Field Museum
+3: Chicago History Museum
+4: Museum of Contemporary Art Chicago
+5: DuSable Black History Museum
+6: National Museum of Mexican Art
+
+# Name a Chicago lakefront park @chicago
+1: Lincoln Park; Grant Park
+2: Millennium Park; Jackson Park
+3: Burnham Park; Maggie Daley Park
+4: Northerly Island; Promontory Point
+5: Montrose Point; Ohio Street Beach Park
+6: Park 566; Calumet Park
+
+# Name a Chicago building in the Loop @chicago
+1: Willis Tower; Art Institute of Chicago
+2: Chicago Board of Trade Building; Tribune Tower
+3: Marina City; Monadnock Building
+4: Rookery Building; Carbide and Carbon Building
+5: Reliance Building; Marquette Building
+6: Fisher Building; Inland Steel Building
+
+# Name a Chicago neighborhood nickname @chicago
+1: Wrigleyville; Gold Coast
+2: Old Town; Little Italy
+3: Greektown; Chinatown
+4: Printer’s Row; Motor Row
+5: Pilsen; Andersonville
+6: Sauganash; Streeterville
+
+# Name a Chicago sports team other than the Cubs @chicago
+1: White Sox; Bears
+2: Bulls; Blackhawks
+3: Fire; Sky
+4: Red Stars; Chicago Dogs
+5: Chicago Wolves; Chicago Hounds
+6: Chicago Steel; Windy City Bulls
+
+# Name a word that starts with M @words
+1: moon; milk
+2: mouse; music
+3: mirror; market
+4: meadow; mosaic
+5: mirth; marble
+6: mellifluous; moonstone
+
+# Name a word that starts with T @words
+1: tree; table
+2: time; tiger
+3: train; turtle
+4: thimble; twilight
+5: tangle; tundra
+6: tessellate; tenebrous
+
+# Name a word that rhymes with blue @words
+1: you; do
+2: two; shoe
+3: true; clue
+4: glue; crew
+5: adieu; renew
+6: taboo; bamboo
+
+# Name a word that rhymes with snow @words
+1: go; no
+2: show; glow
+3: grow; slow
+4: below; throw
+5: outgrow; forego
+6: indigo; folio
+
+# Name a word that means small @words
+1: tiny; little
+2: short; mini
+3: minute; petite
+4: slight; compact
+5: diminutive; miniature
+6: wee; pint sized
+
+# Name a word that means fast @words
+1: quick; rapid
+2: swift; speedy
+3: brisk; hasty
+4: fleet; speedy
+5: nippy; headlong
+6: expeditious; rapid
+
+# Name a word that starts with QU @words
+1: queen; quick
+2: quiet; question
+3: quilt; quit
+4: quiver; quack
+5: quaint; quorum
+6: quokka; quintessence
+
+# Name an ancient city @history
+1: Rome; Athens
+2: Carthage; Babylon
+3: Alexandria; Sparta
+4: Pompeii; Memphis
+5: Ur; Palmyra
+6: Hattusa; Knossos
+
+# Name a historical document @history
+1: Declaration of Independence; Constitution
+2: Magna Carta; Bill of Rights
+3: Emancipation Proclamation; Gettysburg Address
+4: Mayflower Compact; Domesday Book
+5: Code of Hammurabi; English Bill of Rights
+6: Edict of Nantes; Cyrus Cylinder
+
+# Name a historical invention from the 1800s @history
+1: telephone; light bulb
+2: telegraph; sewing machine
+3: typewriter; phonograph
+4: bicycle; cash register
+5: dynamite; linotype
+6: daguerreotype; gramophone
+
+# Name a historical figure associated with spaceflight @history
+1: Neil Armstrong; Buzz Aldrin
+2: Yuri Gagarin; Sally Ride
+3: John Glenn; Valentina Tereshkova
+4: Mae Jemison; Alan Shepard
+5: Gus Grissom; Jim Lovell
+6: Michael Collins; Alexei Leonov
+
+# Name a historical trade route @history
+1: Silk Road; Spice Route
+2: Amber Road; Incense Route
+3: Trans Saharan trade route; Tea Horse Road
+4: Grand Trunk Road; Via Appia
+5: Via Egnatia; Royal Road of Persia
+6: Via Maris; Via Aurelia
+
+# Name a form of historical writing @history
+1: diary; letter
+2: memoir; chronicle
+3: autobiography; biography
+4: annals; travelogue
+5: court record; oral history
+6: hagiography; epigraphy
+
+# Name an ancient writing material @history
+1: papyrus; clay tablet
+2: parchment; stone
+3: bamboo slips; wooden tablet
+4: wax tablet; silk
+5: birch bark; ostracon
+6: palm leaf; bronze tablet
+
+# Name a part of an atom @science
+1: proton; neutron
+2: electron; nucleus
+3: electron shell; quark
+4: up quark; down quark
+5: valence electron; isotope
+6: nucleon; baryon
+
+# Name a type of energy @science
+1: heat; light
+2: electricity; motion
+3: chemical energy; solar energy
+4: kinetic energy; potential energy
+5: sound energy; thermal energy
+6: elastic energy; gravitational potential energy
+
+# Name a unit of time @science
+1: second; minute
+2: hour; day
+3: week; month
+4: year; decade
+5: century; millennium
+6: fortnight; microsecond
+
+# Name a cell structure @science
+1: nucleus; cell membrane
+2: cytoplasm; mitochondrion
+3: ribosome; chloroplast
+4: vacuole; chromosome
+5: lysosome; golgi apparatus
+6: peroxisome; centrosome
+
+# Name a weather phenomenon @science
+1: rain; snow
+2: wind; hail
+3: fog; thunder
+4: sleet; lightning
+5: rainbow; blizzard
+6: virga; graupel
+
+# Name a type of soil @science
+1: sand; clay
+2: loam; silt
+3: peat; chalk soil
+4: sandy loam; clay loam
+5: silty loam; sandy clay
+6: andosol; vertisol
+
+# Name a branch of biology @science
+1: botany; zoology
+2: ecology; genetics
+3: microbiology; anatomy
+4: physiology; embryology
+5: mycology; entomology
+6: bryology; lichenology
+
+# Name a musical notation marking @arts
+1: treble clef; sharp
+2: flat; quarter note
+3: rest; forte
+4: piano; whole note
+5: staccato; legato
+6: fermata; tenuto
+
+# Name a type of sculpture material @arts
+1: clay; stone
+2: bronze; wood
+3: marble; plaster
+4: steel; glass
+5: wax; terracotta
+6: alabaster; soapstone
+
+# Name a dance style @arts
+1: ballet; hip hop
+2: tap; salsa
+3: jazz dance; tango
+4: waltz; foxtrot
+5: merengue; rumba
+6: mazurka; schottische
+
+# Name a type of visual art @arts
+1: painting; drawing
+2: sculpture; photography
+3: printmaking; collage
+4: mosaic; ceramics
+5: fresco; etching
+6: linocut; encaustic
+
+# Name a literary genre @arts
+1: poetry; mystery
+2: romance; fantasy
+3: science fiction; biography
+4: memoir; thriller
+5: satire; allegory
+6: pastoral; epistolary novel
+
+# Name a string instrument @arts
+1: guitar; violin
+2: cello; harp
+3: viola; banjo
+4: mandolin; ukulele
+5: sitar; dulcimer
+6: theorbo; nyckelharpa
+
+# Name an architectural style @arts
+1: Gothic; modern
+2: Romanesque; Art Deco
+3: Baroque; Neoclassical
+4: Bauhaus; Brutalism
+5: Rococo; Beaux Arts
+6: Jugendstil; De Stijl
+
+# Name a movie snack @screen
+1: popcorn; candy
+2: soda; nachos
+3: pretzel; slushie
+4: hot dog; ice cream
+5: trail mix; licorice
+6: churros; caramel corn
+
+# Name a movie animation technique @screen
+1: cartoon drawing; stop motion
+2: computer animation; clay animation
+3: hand drawn animation; 3D animation
+4: rotoscoping; cutout animation
+5: pixilation; paint on glass
+6: pinscreen animation; sand animation
+
+# Name a role in movie production @screen
+1: actor; director
+2: producer; writer
+3: cinematographer; editor
+4: composer; casting director
+5: sound designer; production designer
+6: foley artist; colorist
+
+# Name a type of TV program @screen
+1: sitcom; news
+2: drama; reality show
+3: documentary; cartoon
+4: game show; talk show
+5: miniseries; sketch comedy
+6: television anthology; travelogue
+
+# Name a movie camera shot @screen
+1: close up; wide shot
+2: medium shot; overhead shot
+3: two shot; point of view shot
+4: tracking shot; low angle shot
+5: dolly zoom; establishing shot
+6: extreme close up; crane shot
+
+# Name a type of stage performance @screen
+1: play; musical
+2: opera; ballet
+3: comedy; concert
+4: pantomime; puppet show
+5: cabaret; revue
+6: vaudeville; shadow play
+
+# Name a famous fictional bear @screen
+1: Winnie the Pooh; Yogi Bear
+2: Paddington; Baloo
+3: Smokey Bear; Bear in the Big Blue House
+4: Fozzie Bear; Rupert Bear
+5: Corduroy; Little Bear
+6: Berenstain Bear; Superted
+
+# Name a chess opening @games
+1: Sicilian Defense; French Defense
+2: Italian Game; Spanish Opening
+3: Queen’s Gambit; King’s Gambit
+4: Caro Kann; English Opening
+5: London System; Nimzo Indian Defense
+6: Benoni Defense; Bird’s Opening
+
+# Name a winter Olympic event @games
+1: ski jumping; figure skating
+2: hockey; curling
+3: bobsled; snowboarding
+4: luge; speed skating
+5: biathlon; skeleton
+6: nordic combined; short track relay
+
+# Name a swimming stroke @games
+1: freestyle; backstroke
+2: breaststroke; butterfly
+3: front crawl; sidestroke
+4: dog paddle; elementary backstroke
+5: inverted breaststroke; trudgen
+6: combat sidestroke; indian stroke
+
+# Name a baseball team position in the outfield @games
+1: left fielder; center fielder
+2: right fielder; outfielder
+3: left field; center field
+4: right field; extra outfielder
+5: left center fielder; right center fielder
+6: rover; short fielder
+
+# Name a type of bicycle race @games
+1: road race; track race
+2: time trial; mountain bike race
+3: BMX race; cyclocross
+4: criterium; gravel race
+5: hill climb; team pursuit
+6: madison; omnium
+
+# Name a playing card rank @games
+1: ace; king
+2: queen; jack
+3: ten; nine
+4: eight; seven
+5: six; five
+6: four; three
+
+# Name a golf term @games
+1: birdie; bogey
+2: par; eagle
+3: putt; drive
+4: bunker; albatross
+5: fade; draw
+6: stymie; condor
+
+# Name something in a backpack @everyday
+1: book; pencil
+2: notebook; water bottle
+3: eraser; charger
+4: lunch box; calculator
+5: binder; highlighter
+6: protractor; compass
+
+# Name something in a living room @everyday
+1: sofa; television
+2: chair; table
+3: lamp; rug
+4: bookshelf; cushion
+5: ottoman; curtain
+6: sideboard; fire screen
+
+# Name something in a laundry room @everyday
+1: washer; dryer
+2: detergent; clothes
+3: basket; iron
+4: ironing board; bleach
+5: dryer sheets; stain remover
+6: lint roller; mesh laundry bag
+
+# Name something in a garage @everyday
+1: car; bicycle
+2: tools; ladder
+3: shelving; paint
+4: rake; shovel
+5: workbench; air compressor
+6: socket set; shop vacuum
+
+# Name something in a bakery @everyday
+1: bread; cake
+2: cookies; pastries
+3: flour; rolling pin
+4: muffins; bagels
+5: tart; pie crust
+6: proofing basket; pastry brush
+
+# Name something in a hotel room @everyday
+1: bed; television
+2: pillow; towel
+3: desk; chair
+4: minibar; closet
+5: safe; iron
+6: luggage rack; do not disturb sign
+
+# Name something in a library @everyday
+1: books; chairs
+2: tables; computer
+3: shelves; magazines
+4: newspapers; library card
+5: reference desk; book cart
+6: microfilm reader; book drop
+
+# Name something used on Shabbat @jewish
+1: candles; challah
+2: wine; kiddush cup
+3: candlesticks; prayer book
+4: challah cover; havdalah candle
+5: spice box; besamim
+6: kiddush tray; becher
+
+# Name something associated with Hanukkah @jewish
+1: menorah; latkes
+2: dreidel; donuts
+3: gelt; shamash
+4: sufganiyot; hanukkiah
+5: olive oil; hanukkah candles
+6: maoz tzur; al hanissim
+
+# Name something associated with Purim @jewish
+1: hamantaschen; megillah
+2: costumes; gragger
+3: carnival; mask
+4: mishloach manot; groggers
+5: queen esther; purim spiel
+6: matanot laevyonim; seudah
+
+# Name something associated with Sukkot @jewish
+1: sukkah; lulav
+2: etrog; branches
+3: fruit; willow
+4: myrtle; palm frond
+5: schach; ushpizin
+6: hadassim; aravot
+
+# Name a food served at a Jewish celebration @jewish
+1: challah; brisket
+2: chicken soup; bagels
+3: kugel; knishes
+4: rugelach; blintzes
+5: babka; kreplach
+6: kasha varnishkes; mandelbrot
+
+# Name something used at a synagogue service @jewish
+1: Torah; tallit
+2: kippah; prayer book
+3: siddur; ark
+4: shofar; yad
+5: torah mantle; haftarah scroll
+6: gabbai table; torah breastplate
+
+# Name a food served at a Passover seder @jewish
+1: matzo; brisket
+2: gefilte fish; matzo ball soup
+3: charoset; hard boiled egg
+4: horseradish; parsley
+5: potato kugel; roast chicken
+6: chopped liver; macaroons
