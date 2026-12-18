@@ -23,12 +23,12 @@
 6: benitoite; painite; taaffeite; grandidierite; jadeite; kunzite; iolite; chrysoberyl; sunstone; labradorite; rhodochrosite; sodalite; chrysoprase; carnelian; larimar; ammolite; musgravite; red beryl|bixbite; demantoid; tsavorite; spessartine; hiddenite; sugilite; charoite
 
 # Name a type of footwear @everyday
-1: sneakers|sneaker; boots|boot; sandals|sandal; heels|high heels; flip flops
-2: slippers; loafers; flats; crocs; cleats; running shoes
-3: moccasins; clogs; wedges; stilettos; rain boots|wellies|wellingtons; cowboy boots; oxfords
-4: espadrilles; mules; pumps; platforms; hiking boots; slingbacks; boat shoes|docksiders; uggs
-5: mary janes; brogues; chelsea boots; ballet flats; huaraches; jellies; birkenstocks; galoshes; snowshoes
-6: geta; zori; sabots; jutti|mojari; opanci; tabi; chopines; pattens; buskins; brothel creepers; winklepickers; monk straps; desert boots; jodhpur boots; mukluks; kamik; waraji; poulaines; caligae; espadrille; valenki
+1: sneakers|sneaker; boots|boot; sandals|sandal; heels|high heels; flip flops; Nike|Nikes; Adidas; tennis shoes; shoes; New Balance|New Balances; gym shoes
+2: slippers; loafers; flats; crocs; cleats; running shoes; Keds|Kedds|Ked's; Hoka|Hokas|Hoka One One; On|On Cloud|On Clouds|On Running|OnCloud; Converse|Chuck Taylors|Chucks; Skechers|Sketchers; Vans; Jordans|Air Jordans; dress shoes; high tops; walking shoes
+3: moccasins; clogs; wedges; stilettos; rain boots|wellies|wellingtons; cowboy boots; oxfords; APL|APLs|A.P.L.|A.P.L.s|Athletic Propulsion Labs; Brooks; ASICS; Saucony; Reebok; Puma; Allbirds; Lululemon; Dr Martens|Doc Martens|Docs; Timberland|Timbs; work boots; soccer cleats; ballet shoes; ski boots; snow boots; water shoes; slip ons; track spikes; slides; basketball shoes; golf shoes
+4: espadrilles; mules; pumps; platforms; hiking boots; slingbacks; boat shoes|docksiders; uggs; Veja; Merrell; Sorel; Teva; Keen; Sperry; Clarks; Cole Haan; Ecco; Rothy's; Toms; Under Armour; Mizuno; Salomon; Dansko; Jimmy Choo; Christian Louboutin|Louboutins; Manolo Blahnik; Gucci; Prada; ballet slippers; riding boots; ankle boots|booties; combat boots; steel toe boots; tap shoes; pointe shoes; ice skates; roller skates
+5: mary janes; brogues; chelsea boots; ballet flats; huaraches; jellies; birkenstocks; galoshes; snowshoes; Altra; Nobull; Vionic; New Balance Fresh Foam; Golden Goose; Steve Madden; Sam Edelman; Tory Burch; Stuart Weitzman; Chaco; Oofos; Olukai; Reef; Havaianas; Blundstone; Air Force Ones|Air Force 1; Nike Air Max; Yeezys; Stan Smiths; trail runners; boxing shoes; climbing shoes; bowling shoes; driving shoes; saddle shoes; penny loafers; kitten heels; knee high boots; thigh high boots; dance shoes; jazz shoes
+6: geta; zori; sabots; jutti|mojari; opanci; tabi; chopines; pattens; buskins; brothel creepers; winklepickers; monk straps; desert boots; jodhpur boots; mukluks; kamik; waraji; poulaines; caligae; espadrille; valenki; bouldering shoes; split sole shoes; spats; waders; chukka boots; ghillies; alpargatas; creepers; wingtips; Vibram FiveFingers; Vivobarefoot; La Sportiva; Karhu; Onitsuka Tiger; Aquazzura; Ferragamo; Mephisto; Naot; Arche; Pikolinos
 
 # Name a hat @everyday
 1: baseball cap|cap; cowboy hat; beanie; top hat

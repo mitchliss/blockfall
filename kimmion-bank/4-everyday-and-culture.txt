@@ -81,18 +81,18 @@
 # Name a word that rhymes with cat @words
 1: hat; bat; rat; mat; sat; fat
 2: flat; that; pat; chat; vat; splat
-3: brat; spat; gnat; slat; scat; tat
-4: format; combat; acrobat; doormat; diplomat; thermostat; aristocrat
-5: habitat; democrat; bureaucrat; laundromat; copycat; wildcat; nonfat; tomcat; begat
-6: autocrat; technocrat; plutocrat; hydrostat; rheostat; heliostat; cravat; caveat; ziggurat; muskrat; ratatat; pussycat; hellcat; polecat; kittycat; aerostat; dingbat; fiat; mazurkat; cervelat; samizdat; habitat
+3: brat; spat; gnat; slat; scat; tat; matt; patte; nat; scrat; batt; dat; strat; slatt
+4: format; combat; acrobat; doormat; diplomat; thermostat; aristocrat; stat; sprat; chitchat; wombat; scatt; butterfat; babysat
+5: habitat; democrat; bureaucrat; laundromat; copycat; wildcat; nonfat; tomcat; begat; gat; platt; kat; bobcat; blatt; latke; kitcat
+6: autocrat; technocrat; plutocrat; hydrostat; rheostat; heliostat; cravat; caveat; ziggurat; muskrat; ratatat; pussycat; hellcat; polecat; kittycat; aerostat; dingbat; fiat; mazurkat; cervelat; samizdat; habitat; matte; patt; pratt; brickbat; gatt; platte; schmatte
 
 # Name a word that starts with Z @words
 1: zoo; zebra; zero; zipper; zip
 2: zone; zombie; zigzag; zucchini; zap; zest
-3: zeal; zinc; zodiac; zen; zany; zoom; zilch
-4: zenith; zeppelin; zinnia; zircon; zoology; zygote; zebu
-5: zealot; zephyr; zither; ziggurat; zucchetto; zany; zeitgeist; zydeco
-6: zymurgy; zugzwang; zibeline; zarf; zemstvo; zoetrope; zori; zabaglione; zaftig; zloty; zarzuela; zooid; zwieback; zinfandel; zygomatic; zymase; zoysia; zaibatsu; zenana
+3: zeal; zinc; zodiac; zen; zany; zoom; zilch; zealous; zizz; zetetic; zealousness; zilant; zotheca; zoophilia; zeale; zoophilism; zigger; zoological; zonked; zufolo; zwinger; zoophage; zoic
+4: zenith; zeppelin; zinnia; zircon; zoology; zygote; zebu; zing; zoar; zoftig; zephyrous; zealously; zephyrette; zenithal; zealousy; ziff; zamzummim; zymology; zealots; zelig; zumology; zenonism; zygomorphic
+5: zealot; zephyr; zither; ziggurat; zucchetto; zany; zeitgeist; zydeco; zealotry; zoomorphism; zipperhead; zinger; zorro; zeugma; zestless; zeta; zubr; zeus; zamboni; zigzagging; zoot; zabernism; zingless; zymotic
+6: zymurgy; zugzwang; zibeline; zarf; zemstvo; zoetrope; zori; zabaglione; zaftig; zloty; zarzuela; zooid; zwieback; zinfandel; zygomatic; zymase; zoysia; zaibatsu; zenana; zesty; zestful; zealotism; zazen; zephyrs; zion; zeroa; zep; zastruga; zona; zeroth; zerda; zoism; zelant; zee
 
 # Name a word with a double letter @words
 1: book; apple; ball; tree; moon; balloon; letter

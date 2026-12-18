@@ -33,18 +33,18 @@
 # Name a word that rhymes with moon @words
 1: spoon; soon; noon; tune; june
 2: balloon; raccoon; cartoon; baboon; dune; loon
-3: monsoon; lagoon; cocoon; macaroon; swoon; prune; boon
-4: platoon; harpoon; typhoon; maroon; buffoon; saloon; croon; spittoon
-5: honeymoon; afternoon; bassoon; pontoon; lampoon; festoon; dragoon; doubloon
-6: rigadoon; rune; tribune; commune; immune; opportune; jejune; strewn; hewn; picayune; poltroon; quadroon; simoon; sardoon; tycoon; cocoon; triune
+3: monsoon; lagoon; cocoon; macaroon; swoon; prune; boon; noone; attune; midafternoon; tablespoon; saskatoon; koon; ramune; bethune; brune; calhoun; cohoon; disharoon; heun; joon; keune; kuhn
+4: platoon; harpoon; typhoon; maroon; buffoon; saloon; croon; spittoon; impugn; suine; choon; contrabassoon; shoon; yoon; aoun; boone; bruun; cameroon; coon; gruen; hoon; karbassioun; koone; laffoon
+5: honeymoon; afternoon; bassoon; pontoon; lampoon; festoon; dragoon; doubloon; inopportune; pantaloon; antoon; galloon; muldoon; ducommun; banoun; broun; cahoon; cancun; corroon; hamdoon; huntoon; karoun; kuehn; liqun
+6: rigadoon; rune; tribune; commune; immune; opportune; jejune; strewn; hewn; picayune; poltroon; quadroon; simoon; sardoon; tycoon; cocoon; triune; goon; moone; cardoon; teaspoon; kroon; shewn; coone; barloon; bruen; calhoon; clune; dekroon; harroun; jeune; karun; kuehne
 
 # Name a word that ends in -ology @words
 1: biology; psychology; technology; geology
 2: zoology; sociology; theology; astrology; archaeology|archeology
-3: anthropology; ecology; mythology; meteorology; cardiology; neurology; dermatology
-4: criminology; radiology; oncology; pathology; entomology; ornithology; paleontology; mineralogy
-5: etymology; ichthyology; herpetology; seismology; cosmology; numerology; virology; immunology; toxicology
-6: oology; speleology; dendrology; myrmecology; vexillology; campanology; oenology; deltiology; cryptozoology; eschatology; phrenology; limnology; mycology; graphology; cetology; nephrology; selenology; malacology; tegestology; glaciology
+3: anthropology; ecology; mythology; meteorology; cardiology; neurology; dermatology; tautology; chronology; philology; bacteriology; herbology; fetology; ethnology; topology; uranology; acology; evilology; tocology; venereology; anaesthesiology; ponerology
+4: criminology; radiology; oncology; pathology; entomology; ornithology; paleontology; mineralogy; ideology; scatology; morology; terminology; aetiology; logology; praxeology; penology; necrology; somatology; foetology; omenology; iconology; pseudology; semeiology; helcology
+5: etymology; ichthyology; herpetology; seismology; cosmology; numerology; virology; immunology; toxicology; physiology; phraseology; etiology; symbology; gerontology; nosology; polemology; andrology; posology; parasitology; hexiology; pharmacology; psychopathology; stomatology; iamatology; epidemiology
+6: oology; speleology; dendrology; myrmecology; vexillology; campanology; oenology; deltiology; cryptozoology; eschatology; phrenology; limnology; mycology; graphology; cetology; nephrology; selenology; malacology; tegestology; glaciology; methodology; epistemology; anthology; ontology; pedology; axiology; morphology; magicology; cryptology; glossology; politology; lexicology; iridology; suicidology; syphilology
 
 # Name a palindrome @words
 1: racecar; mom; dad; level; kayak
@@ -65,10 +65,10 @@
 # Name a word that starts with Q @words
 1: queen; quiet; quick; quiz; question
 2: quilt; quarter; quack; quit; quote; quest
-3: quail; quarrel; quality; quantity; quartz; quiche; quirky
-4: quarry; quench; quaint; quiver; quinoa; quarantine; quasar; quibble
-5: quagmire; quandary; quixotic; quorum; quintessential; quintuplet; quill; quokka
-6: qwerty; quetzal; quidnunc; quincunx; quodlibet; quotidian; querulous; quisling; quahog; quango; quatrain; quaff; quiescent; quinine; quoin; quire; quoit; quokka
+3: quail; quarrel; quality; quantity; quartz; quiche; quirky; quipped; quintessence; quondam; queried; quivering; queasy; quieten; quean; quad; quod; quantify; queue; qualification; qualify; quinquennial; queme
+4: quarry; quench; quaint; quiver; quinoa; quarantine; quasar; quibble; quip; quietude; quizzical; quash; qualm; quiff; questionable; querent; quaternary; qualms; quintet; quay; quite; quadrate; quelled; quislingism
+5: quagmire; quandary; quixotic; quorum; quintessential; quintuplet; quill; quokka; quell; quaver; quiescence; quetch; quiesce; quake; queasiness; quicksilver; quirk; quesited; qualities; qualified; quasi; quackery; quivered; quillon
+6: qwerty; quetzal; quidnunc; quincunx; quodlibet; quotidian; querulous; quisling; quahog; quango; quatrain; quaff; quiescent; quinine; quoin; quire; quoit; quokka; query; queer; quietus; quavering; questioning; quaking; quid; quietly; quelling; quartet; quavered; quaker; quince; quaggy; quandaries
 
 # Name an onomatopoeia @words
 1: boom; bang; buzz; meow; woof
@@ -375,9 +375,9 @@
 6: international museum of surgical science; leather archives and museum; national veterans art museum; museum of ice cream; polish museum of america; ukrainian national museum; intuit; chicago sports museum; garfield park conservatory; frank lloyd wright home and studio; glessner house; clarke house; jane addams hull-house museum|hull house
 
 # Name a Chicago suburb @chicago
-1: evanston; naperville; oak park; schaumburg
-2: wilmette; skokie; aurora; joliet; highland park; arlington heights
-3: winnetka; glencoe; northbrook; glenview; lake forest; elgin; oak brook
-4: deerfield; palatine; downers grove; wheaton; hinsdale; park ridge; des plaines; orland park
-5: kenilworth; lincolnwood; buffalo grove; libertyville; lombard; elmhurst; western springs; la grange
-6: riverside; berwyn; cicero; blue island; south holland; homewood; flossmoor; lake bluff; barrington; inverness; bannockburn; mettawa; forest park; river forest; burr ridge; oak lawn; tinley park; harvey; calumet city; lansing
+1: evanston; naperville; oak park; schaumburg; Highwood; Lincolnshire; Riverwoods; Lake Zurich; Vernon Hills; Long Grove; Mundelein
+2: wilmette; skokie; aurora; joliet; highland park; arlington heights; Mount Prospect; Wheeling; Prospect Heights; Northfield; Golf; Morton Grove; Lake Barrington; Grayslake; Lake Villa; Waukegan; Gurnee; Round Lake; Zion; Antioch; Wauconda
+3: winnetka; glencoe; northbrook; glenview; lake forest; elgin; oak brook; Park City; North Chicago; Green Oaks; Indian Creek; Hawthorn Woods; Tower Lakes; Kildeer; Deer Park; Barrington Hills; Lake in the Hills; Fox River Grove; Cary; Algonquin; Crystal Lake; McHenry; Lakewood; East Dundee; West Dundee
+4: deerfield; palatine; downers grove; wheaton; hinsdale; park ridge; des plaines; orland park; Hoffman Estates; Hanover Park; Streamwood; Bartlett; Roselle; Bloomingdale; Carol Stream; Itasca; Addison; Wood Dale; Bensenville; Elk Grove Village; Schiller Park; Franklin Park; River Grove; Norridge; Harwood Heights; Rosemont; Melrose Park; Maywood; Bellwood; Broadview; Westchester
+5: kenilworth; lincolnwood; buffalo grove; libertyville; lombard; elmhurst; western springs; la grange; Northlake; Villa Park; Glen Ellyn; Warrenville; West Chicago; Batavia; Geneva; St Charles|Saint Charles; Winfield; Woodridge; Bolingbrook; Romeoville; Lemont; Lockport; New Lenox; Plainfield; Oswego; Lisle; Darien; Willowbrook; Westmont; Clarendon Hills; Brookfield; La Grange Park
+6: riverside; berwyn; cicero; blue island; south holland; homewood; flossmoor; lake bluff; barrington; inverness; bannockburn; mettawa; forest park; river forest; burr ridge; oak lawn; tinley park; harvey; calumet city; lansing; Lyons; Stickney; Forest View; Summit; Justice; Burbank; Bedford Park; Bridgeview; Chicago Ridge; Worth; Palos Heights; Palos Park; Palos Hills; Evergreen Park; Alsip; Crestwood; Midlothian; Country Club Hills; Hazel Crest; Matteson; Richton Park; Olympia Fields; Frankfort; Mokena

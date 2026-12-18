@@ -51,3 +51,23 @@ assert.equal(run("freePrompts('jewish')"),null,'exhaustion is explicit');
 now=new Date(2027,1,5,12).getTime();
 assert.ok(run("freePrompts('jewish')"),'free pool resets next month');
 console.log('Monthly schedule, legacy days, free exhaustion and rollover passed.');
+// Reproduce launch-week free play colliding with Dive #2.
+data.clear();now=new Date(2026,11,18,12).getTime();
+const original=Array.from(run('dailyPrompts(1)'));
+const shoes='Name a type of footwear';
+assert.ok(original.includes(shoes));
+data.set('kmn.seen',[shoes]);
+const adjusted=Array.from(run('freshDaily(1)'));
+assert.equal(new Set(adjusted).size,7);
+assert.ok(!adjusted.includes(shoes));
+assert.equal(adjusted.filter(p=>original.includes(p)).length,6);
+for(let day=2;day<15;day++){
+ const future=Array.from(run('dailyPrompts('+day+')'));
+ assert.ok(!future.some(t=>adjusted.includes(t)));
+}
+data.clear();
+run('rememberPrompt("Name a type of footwear")');
+assert.ok(!run('freshDaily(1)').includes(shoes));
+now=new Date(2027,0,1,12).getTime();
+assert.equal(run('playedThisMonth().size'),0);
+console.log('History across upgrades and abandoned dives passed.');

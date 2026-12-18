@@ -7,12 +7,12 @@
 6: mina de espinaca; pan de siete cielos; boyos; pastelicos; travados; roskas; kaak
 
 # Name a Jewish deli food @jewish
-1: pastrami; corned beef; bagel; matzo ball soup|matzah ball soup; lox; rye bread; pickles
-2: brisket; chopped liver; gefilte fish; cream cheese; potato knish; coleslaw; potato salad
-3: whitefish salad; tuna salad; kishke; kugel|kigel; blintzes|blintz; rugelach; babka
-4: tongue sandwich; egg cream; bialy; kasha varnishkes; salami; hot dog; sour pickles
-5: kishke gravy; stuffed cabbage; herring salad; pickled herring; egg salad; liverwurst; matzo brei|matzah brei
-6: rolled beef; Romanian steak; derma; smoked sable; smoked chub; p'tcha|pitcha; cheese bagel
+1: pastrami; corned beef; bagel; matzo ball soup|matzah ball soup; lox; rye bread; pickles; matzo ball|matzah ball; pastrami on rye; corned beef on rye; chicken soup; Reuben|Reuben sandwich; latkes|latke|potato pancakes; bagel and lox|lox and bagels; knish
+2: brisket; chopped liver; gefilte fish; cream cheese; potato knish; coleslaw; potato salad; schmear; chicken salad; smoked salmon; nova lox|nova; brisket sandwich; roast beef; turkey sandwich; half sour pickles; kosher dill; dill pickle; onion bagel; everything bagel; sesame bagel; marble rye; challah; matzo|matzah; black and white cookie
+3: whitefish salad; tuna salad; kishke; kugel|kigel; blintzes|blintz; rugelach; babka; smoked whitefish; noodle kugel; potato kugel; cheese blintzes; kreplach; chicken noodle soup; split pea soup; mushroom barley soup; cabbage soup; Russian dressing; sauerkraut; mustard; sour cream; applesauce; liver sandwich; chopped herring; carrot cake; cheesecake; chocolate babka
+4: tongue sandwich; egg cream; bialy; kasha varnishkes; salami; hot dog; sour pickles; schmaltz; kasha knish; spinach knish; egg bagel; poppy seed bagel; pumpernickel; chicken in the pot; pickle spear; french fries; onion rings; garlic bagel; chopped salad; salami and eggs; roast turkey; stuffed derma; borscht; kishka; Cel Ray; Dr Browns|Dr Browns soda; cream soda
+5: kishke gravy; stuffed cabbage; herring salad; pickled herring; egg salad; liverwurst; matzo brei|matzah brei; gribenes; lokshen; farfel; pickled tongue; pickled tomatoes; schmaltz herring; mandel bread|mandelbrot; honey cake; hamantaschen; rainbow cookies; coconut macaroons; chocolate egg cream; prune danish; cheese danish; lox eggs and onions|LEO; corned beef hash; barley soup; liver knish
+6: rolled beef; Romanian steak; derma; smoked sable; smoked chub; p'tcha|pitcha; cheese bagel; kishke stuffing; kippered salmon; sablefish; matjes herring; belly lox; sable plate; sour cherry soup; sweet and sour cabbage; tzimmes|tsimmes; sour rye; onion roll; bow tie cookies; marble halvah|halva; rugelach cookies; cucumber salad; beet salad; garlic pickles
 
 # Name something on a Passover seder plate or table @jewish
 1: matzo|matzah; wine; parsley; horseradish; egg; shank bone; charoset|haroset
@@ -23,28 +23,28 @@
 6: beet shank bone; date charoset; raisin wine; matzo meal; parsley sprig; beet greens; romaine heart
 
 # Name a Yiddish word used in English @jewish
-1: schlep|shlep; chutzpah|chutzpa; nosh; klutz; mensch; oy; kibitz
-2: schmooze|shmooze; kvetch; schmutz; shtick; glitch; schlock; schnoz
-3: bubbe|bubba; zaftig; meshuggah|meshuga; spiel; bagel; schmaltz; nudnik
-4: verklempt; bupkis; mishmash; kvell; nebbish; menschlichkeit; schlepper
-5: verkakte|farkakte; goy; dreck; schlemiel; schlimazel; shpilkes; luftmensch
-6: tchotchke|tsatske; zaide; meshugana; ongepotchket; farshtinkene; gantse megillah; oy gevalt
+1: schlep|shlep; chutzpah|chutzpa; nosh; klutz; mensch; oy; kibitz; oy vey|oy vay; mazel tov; schmuck|shmuck; kosher; tush|tuchus|tuchis; schmear|shmear; lox; yenta|yente; putz; schmo|shmo; schvitz|shvitz
+2: schmooze|shmooze; kvetch; schmutz; shtick|schtick; glitch; schlock; schnoz; schmuck; schmaltzy; schmoozing; schnook; schtickle|shtikl; schnorrer; mamala|mamele; shayna punim|shayna ponim; heimish|haimish; shul; shtetl; schmatte|shmatte|schmata; schmendrick
+3: bubbe|bubba|bubbie; zaftig; meshuggah|meshuga; spiel; bagel; schmaltz; nudnik; mishpocheh|mishpocha; nachas|naches; kvetching; schmoozy; matzo; blintz; knish; challah; babka; kugel|kigel; latke|latkes; kreplach; kasha; kishke; gefilte fish; rugelach; cholent; chutzpah; shiksa; goyim
+4: verklempt; bupkis; mishmash; kvell; nebbish; menschlichkeit; schlepper|shlepper; chutzpadik; gonif|ganef; schlub|shlub; schnapps; schmutzy; schlump; schlocky; schlumpy; tzimmes; kishkes; meshuggeneh; shtup; dreidel; shabbos; yiddishkeit; tsuris|tzuris; punim; alta kaker|alter kaker
+5: verkakte|farkakte; goy; dreck; schlemiel; schlimazel; shpilkes; luftmensch; maven; mishegoss|mishigas|meshugas; schnitzel; chazer; kvetcher; shanda; rebbe; yarmulke; nosher; kibitzer; schmutzig; shmatta; boychik; bubeleh|bubbeleh; balabusta; gelt; nebbishy; kvetchy; landsman; machatunim; shmegegge; borscht; bialy; kvelled; tachlis|tachles; schmoozed; farklempt; kishka; schmoozers; yahrzeit; kaddish; shiva; shmoosh; chutzpahdik; shlimazl; frailach; megillah; shayna; balebos; chutzpahnik; lokshen; schluff; shnorrer; schlepping; schvitzing
+6: tchotchke|tsatske; zaide|zayde; meshugana; ongepotchket; farshtinkene; gantse megillah; oy gevalt; bubbe meise; feh; fress; fresser; menschlich; potch; pupik; shtark; macher; tsatskele; shvigger; goyish; shayna maidel; gezuntheit; zay gezunt
 
 # Name a Hebrew word or phrase @jewish
-1: shalom; amen; mazel tov|mazal tov; l'chaim|lechaim; todah|toda; shabbat|shabbos; shalom aleichem
-2: boker tov; erev tov; laila tov; toda rabah; bevakasha; sababa; yalla
-3: ken; lo; mayim; lechem; bayit; sefer; kelev
-4: chaver|haver; mishpacha; simcha; mitzvah; tikun olam|tikkun olam; chag sameach; shana tova
-5: anachnu; ani; ata; at; eifo; kama; lama
-6: lehitraot; slicha|selicha; naim meod; ma nishma; hakol beseder; kol hakavod; yom huledet
+1: shalom; amen; mazel tov|mazal tov; l'chaim|lechaim; todah|toda; shabbat|shabbos; shalom aleichem; Shabbat shalom|shabbos shalom; challah|challah bread; ima|imma; abba|aba; Torah; bar mitzvah; bat mitzvah; Israel|Yisrael; adonai; shema; kosher|kasher
+2: boker tov; erev tov; laila tov; toda rabah; bevakasha; sababa; yalla; ahava; chaim|hayim; mitzvot; chutzpah; chaverim|haverim; chai; shalom chaverim; chag; Pesach|Passover; Chanukah|Hanukkah; Purim; Rosh Hashanah; Yom Kippur; Shavuot; Sukkot; matzah|matzo; menorah; shofar; rabbi|rav; seder; Israel chai|am yisrael chai
+3: ken; lo; mayim; lechem; bayit; sefer; kelev; yom tov; tov; tov meod; ma shlomcha|ma shlomech; beseder; baruch hashem; amen selah; yerushalayim; savta|safta; saba; yeled; yalda; toda raba|todah rabah; nes; chesed; tzedakah|tzedaka; shuk; ivrit; bruchim habaim; elohim; kedushah; ruach; shalom bayit
+4: chaver|haver; mishpacha; simcha; mitzvah; tikun olam|tikkun olam; chag sameach; shana tova; echad; shtayim|shnayim; shalosh; arba; chamesh; shesh; sheva; shmoneh; tesha; eser; melech; lev; ach; achot; chalom; tikvah; emet; or; shemesh; yareach; yam; etz; gan; tapuach; hatul|chatul; dag; ohel
+5: anachnu; ani; ata; at; eifo; kama; lama; hinei; hineh ma tov; ani ohev otach|ani ohevet otcha; ani maamin; b'teavon|beteavon; refuah shlema|refuah shleimah; b'hatzlacha|behatzlacha; chag sameah; yom nifla; motek; kapara; neshama; cheder; kehilah; karov; rachok; sod; milah
+6: lehitraot; slicha|selicha; naim meod; ma nishma; hakol beseder; kol hakavod; yom huledet; bli neder; hakarat hatov; gam zu letovah; kol tuv; derech eretz; mishloach manot; tikkun chatzot; shmirat halashon; pikuach nefesh; erev shabbat; shavua tov; mazel u'vracha; eyn beaya; tov ladaat
 
 # Name a city or town in Israel @jewish
-1: Jerusalem; Tel Aviv; Haifa; Eilat; Nazareth; Beersheba; Tiberias
-2: Netanya; Ashdod; Herzliya; Ramat Gan; Petah Tikva; Rishon LeZion; Acre|Akko
-3: Ashkelon; Rehovot; Hadera; Safed|Tzfat; Kfar Saba; Holon; Bat Yam
-4: Afula; Nahariya; Ra'anana|Raanana; Modiin|Modi'in; Lod; Ramla; Givatayim
-5: Kiryat Shmona; Dimona; Zikhron Yaakov; Mitzpe Ramon; Arad; Maalot Tarshiha; Yokneam
-6: Pardes Hanna Karkur; Binyamina Givat Ada; Kiryat Tivon; Rosh Pina; Sderot; Beit Shean; Karmiel
+1: Jerusalem; Tel Aviv; Haifa; Eilat; Nazareth; Beersheba|Beer Sheva|Be'er Sheva; Tiberias
+2: Netanya; Ashdod; Herzliya; Ramat Gan; Petah Tikva|Petah Tiqva; Rishon LeZion|Rishon LeTsiyyon; Acre|Akko
+3: Ashkelon; Rehovot; Hadera; Safed|Tzfat; Kfar Saba; Holon; Bat Yam; Bnei Brak; Beit Shemesh|Bet Shemesh; Rosh Ha'Ayin; Rahat; Kiryat Gat; Hod HaSharon; Qiryat Ata; Umm el Fahm; Yavne; Netivot; Qiryat Motsqin; El'ad; Ness Ziona; Ramat HaSharon; Qiryat Bialik; Et Taiyiba; Nof HaGalil|Nazareth Illit; Kiryat Ono
+4: Afula; Nahariya|Nahariyya; Ra'anana|Raanana; Modiin|Modi'in; Lod; Ramla; Givatayim; Shefar'am; Qiryat Yam; Or Yehuda; Ofaqim; Be'er Ya'aqov; Tamra; Sakhnin; Tirat Karmel; Gedera; Baqa el Gharbiya; Kfar Yona; Giv'at Shmuel; Yehud-Monosson; Migdal Ha'Emeq; Kafr Qasim; Qiryat Mal'akhi; Et Tira; Mevasseret Tsiyyon; Or Akiva; Ganei Tikva; Gan Yavne; Daliyat al Karmel
+5: Kiryat Shmona|Qiryat Shmona; Dimona; Zikhron Yaakov|Zikhron Ya'aqov; Mitzpe Ramon; Arad; Maalot Tarshiha; Yokneam|Yoqne'am 'Illit; 'Ara-'Ar'ara; Tel Sheva'; Shoham; Maghar; Hura; Nesher; Kafr Kanna; Kadima Zoran; Kafr Manda; 'Ar'ara BaNegev; Kuseifa; Kafr Qari'; Ar Rayna; Judeida Makr; Laqiyya; Yafa; Yirka
+6: Pardes Hanna Karkur; Binyamina Givat Ada; Kiryat Tivon|Qiryat Tiv'on; Rosh Pina; Sderot; Beit Shean|Bet She'an; Karmiel; Qalansuwa; Segev Shalom; Mazkeret Batya; Jisr ez Zarqa; Maale Iron; Majd el Kurum; Even Yehuda; Rekhasim
 
 # Name a place to visit in Israel @jewish
 1: Western Wall; Dead Sea; Jerusalem Old City|Old City of Jerusalem; Masada; Tel Aviv beach; Sea of Galilee|Kinneret; Yad Vashem

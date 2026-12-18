@@ -113,10 +113,10 @@
 # Name a city in Spain @places
 1: Madrid; Barcelona
 2: Seville; Valencia
-3: Malaga; Bilbao
-4: Granada; Toledo
-5: Cordoba; Zaragoza
-6: Salamanca; Segovia
+3: Malaga; Bilbao; Sevilla; Murcia; Palma; Las Palmas de Gran Canaria; Alicante; Valladolid; Vigo; Gijon; L'Hospitalet de Llobregat; A Coruna; Elche; Ciudad Lineal; Oviedo; Terrassa; Badalona; Cartagena; Jerez de la Frontera; Sabadell; Santa Cruz de Tenerife; Pamplona; Mostoles; Almeria; Alcala de Henares
+4: Granada; Toledo; Fuenlabrada; Leganes; Getafe; San Sebastian; Castello de la Plana; Burgos; Santander; Albacete; Alcorcon; Marbella; Logrono; La Laguna; Badajoz; Huelva; Tarragona; Lleida; Chamartin; Mataro; Leon; Telde; Dos Hermanas; Algeciras; Santa Coloma de Gramenet
+5: Cordoba; Zaragoza; Torrejon de Ardoz; Cadiz; Alcobendas; Parla; Jaen; Ourense; Reus; Orihuela; Barakaldo; Girona; Santiago de Compostela; Lugo; Caceres; Las Rozas de Madrid; San Fernando; Roquetas de Mar; Guadalajara; Lorca; Talavera de la Reina; El Puerto de Santa Maria; Cornella de Llobregat; Melilla; El Ejido
+6: Salamanca; Segovia; Chiclana de la Frontera; Ceuta; Pontevedra; Torrevieja; Sant Boi de Llobregat; Pozuelo de Alarcon; Coslada; Getxo; Mijas; Sant Cugat del Valles; Aviles; Palencia; Arona; Torrent; Manresa; San Sebastian de los Reyes; Valdemoro; Ciudad Real; Velez-Malaga; Gandia; Rubi; Santa Lucia; Fuengirola; Benidorm; Alcala de Guadaira; Ponferrada; Rivas-Vaciamadrid; Majadahonda; Sanlucar de Barrameda; Campina; Estepona; Ferrol; Castelldefels; Viladecans; Sagunto; Vilanova i la Geltru; Torremolinos; La Linea de la Concepcion; Molina de Segura; Paterna; El Prat de Llobregat; Collado-Villalba; Grao de Murviedro; Irun
 
 # Name a city in Italy on the coast @places
 1: Venice; Naples
@@ -129,10 +129,10 @@
 # Name a city in Germany @places
 1: Berlin; Munich
 2: Hamburg; Frankfurt
-3: Cologne; Stuttgart
-4: Dresden; Leipzig
-5: Dusseldorf; Bremen
-6: Lubeck; Regensburg
+3: Cologne; Stuttgart; Koeln; Frankfurt am Main; Duesseldorf; Essen; Dortmund; Nuremberg; Hannover; Duisburg; Bochum; Wuppertal; Bielefeld; Bonn; Muenster; Mannheim; Augsburg; Wiesbaden; Karlsruhe; Gelsenkirchen; Aachen; Moenchengladbach; Kiel; Chemnitz; Braunschweig
+4: Dresden; Leipzig; Magdeburg; Krefeld; Freiburg; Mainz; Oberhausen; Erfurt; Luebeck; Hagen; Rostock; Kassel; Potsdam; Saarbruecken; Hamm; Muelheim; Herne; Darmstadt; Osnabrueck; Solingen; Ludwigshafen am Rhein; Leverkusen; Oldenburg; Neuss; Heidelberg
+5: Dusseldorf; Bremen; Paderborn; Wuerzburg; Fuerth; Wolfsburg; Recklinghausen; Goettingen; Heilbronn; Ingolstadt; Ulm; Bottrop; Pforzheim; Offenbach; Bremerhaven; Remscheid; Reutlingen; Koblenz; Siegen; Bergisch Gladbach; Salzgitter; Jena; Gera; Moers; Hildesheim
+6: Lubeck; Regensburg; Erlangen; Trier; Zwickau; Kaiserslautern; Schwerin; Guetersloh; Dueren; Esslingen; Tuebingen; Iserlohn; Witten; Ratingen; Marl; Luenen; Giessen; Hanau am Main; Velbert; Ludwigsburg; Flensburg; Cottbus; Wilhelmshaven; Minden; Norderstedt; Villingen-Schwenningen; Konstanz; Worms; Neumuenster; Dorsten; Luedenscheid; Marburg an der Lahn; Castrop-Rauxel; Rheine; Viersen; Delmenhorst; Gladbeck; Arnsberg; Troisdorf; Wattenscheid; Bocholt; Detmold; Bayreuth; Landshut; Lueneburg; Celle
 
 # Name a city in the United Kingdom @places
 1: London; Edinburgh
@@ -145,26 +145,26 @@
 # Name a city in Mexico @places
 1: Mexico City; Cancun
 2: Guadalajara; Monterrey
-3: Puebla; Merida
-4: Oaxaca; Acapulco
-5: Queretaro; Veracruz
-6: Morelia; Zacatecas
+3: Puebla; Merida; Tijuana; Iztapalapa; Ecatepec de Morelos; Santiago de Queretaro; Leon de los Aldama; Ciudad Juarez; Zapopan; Gustavo Adolfo Madero; Ciudad Nezahualcoyotl; Mexicali; Chihuahua; Naucalpan de Juarez; Hermosillo; Culiacan; Torreon; San Luis Potosi; Aguascalientes; Saltillo; Guadalupe; Acapulco de Juarez; Tlalnepantla; Tlaquepaque; Coyoacan
+4: Oaxaca; Acapulco; Tuxtla; Reynosa; Tlalpan; Cuautitlan Izcalli; Cuauhtemoc; Victoria de Durango; Heroica Matamoros; Toluca; Ciudad Lopez Mateos; Ciudad Apodaca; Ciudad General Escobedo; Ensenada; Xochimilco; Xalapa de Enriquez; Nuevo Laredo; Azcapotzalco; San Nicolas de los Garza; Tonala; Ojo de Agua; Xico; Iztacalco; Mazatlan; Irapuato
+5: Queretaro; Veracruz; Miguel Hidalgo; Benito Juarez; Tapachula de Cordova y Ordonez; Villahermosa; Celaya; Cuernavaca; Tepic; Ciudad Victoria; Soledad de Graciano Sanchez; Ciudad Obregon; Ixtapaluca; Coatzacoalcos; Tampico; Ciudad Benito Juarez; Tlahuac; Santa Catarina; Uruapan; Cholula; Villa Nicolas Romero; Zumpango; San Francisco Coacalco; Nogales; Gomez Palacio
+6: Morelia; Zacatecas; Los Mochis; Pachuca de Soto; La Paz; Tehuacan; Magdalena Contreras; Puerto Vallarta; Campeche; Buenavista; Ciudad Acuna; San Cristobal de las Casas; Jiutepec; Monclova; Cordoba; Cabo San Lucas; Ciudad Madero; Ciudad Lazaro Cardenas; Ciudad del Carmen; Chilpancingo; Zamora de Hidalgo; Poza Rica de Hidalgo; Cuautitlan; San Luis Rio Colorado; San Miguel de Allende; Chicoloapan de Juarez; Chetumal; Chalco de Diaz Covarrubias; Comitan; Salamanca; Delegacion Cuajimalpa de Morelos; Manzanillo; Tuxtepec; Cuautla; San Pablo de las Salinas; Piedras Negras; Playa del Carmen; Ciudad Delicias; Colima; Fresnillo; San Juan del Rio; San Jose del Cabo; San Pedro Garza Garcia; Huixquilucan; Ciudad Valles; Orizaba
 
 # Name a city in India @places
 1: Mumbai; Delhi
 2: Bengaluru; Kolkata
-3: Chennai; Hyderabad
-4: Jaipur; Agra
-5: Pune; Lucknow
-6: Udaipur; Mysuru
+3: Chennai; Hyderabad; Ahmedabad; Surat; Kanpur; Nagpur; Coimbatore; Indore; Thane; Vadodara; Bhopal; Rasapudipalem; Pimpri-Chinchwad; Patna; Kallakurichi; Ludhiana; Nashik; Madurai; Tirunelveli; Faridabad; Rajkot; Najafgarh; Jamshedpur; Pimpri; Kalyan
+4: Jaipur; Agra; Dombivali; Meerut; Virar; Nowrangapur; Srinagar; Ghaziabad; Dhanbad; Aurangabad; Varanasi; Amritsar; Vijayawada; Ranchi; Jabalpur; Prayagraj; Visakhapatnam; Jodhpur; Gwalior; Howrah; Raipur; Tiruchirappalli; Kota; Sholapur; Chandigarh
+5: Pune; Lucknow; Tiruppur; Guwahati; Hubballi; Salem; Gurugram; Bhubaneswar; Bhiwandi; Jalandhar; Kanayannur; Bhayandar; Narela; Thiruvananthapuram; Aligarh; Bareilly; Moradabad; Warangal; Gorakhpur; Guntur; Puducherry; Amravati; Bikaner; Kochi; Bhilai
+6: Udaipur; Mysuru; Cuttack; Borivli; Bhavnagar; Sangli; Jamnagar; Jammu; Bokaro; Nanded; Kozhikode; Kolhapur; Nellore; Kalaburagi; Ajmer; Dehradun; Erode; Durgapur; Ulhasnagar; Loni; Siliguri; Ujjain; Bilimora; Asansol; Mangaluru; Belagavi; Saharanpur; Vellore; Bhatpara; Malegaon; Modinagar; Gaya; Ambattur; Jalgaon; Kurnool; Ramgundam; Maheshtala; Patiala; Shyamnagar; Davangere; Akola; Rajpur Sonarpur; Korba; Jhansi; Thoothukudi; Ballari
 
 # Name a city in Brazil @places
 1: Rio de Janeiro; Sao Paulo
 2: Brasilia; Salvador
-3: Recife; Fortaleza
-4: Curitiba; Porto Alegre
-5: Manaus; Belem
-6: Goiania; Florianopolis
+3: Recife; Fortaleza; Belo Horizonte; Guarulhos; Maceio; Campinas; Sao Luis; Campo Grande; Natal; Teresina; Duque de Caxias; Nova Iguacu; Sao Bernardo do Campo; Joao Pessoa; Sorocaba; Uberlandia; Osasco; Sao Jose dos Campos; Ribeirao Preto; Aracaju; Joinville; Santo Andre; Jaboatao dos Guararapes; Contagem; Cuiaba
+4: Curitiba; Porto Alegre; Feira de Santana; Londrina; Porto Velho; Juiz de Fora; Ananindeua; Aparecida de Goiania; Serra; Belford Roxo; Niteroi; Macapa; Campos dos Goytacazes; Sao Jose do Rio Preto; Caxias do Sul; Sao Joao de Meriti; Campina Grande; Jundiai; Piracicaba; Montes Claros; Barra da Tijuca; Boa Vista; Rio Branco; Santos; Petrolina
+5: Manaus; Belem; Maua; Maringa; Diadema; Caruaru; Vitoria da Conquista; Vila Velha; Bauru; Carapicuiba; Betim; Caucaia; Cariacica; Itaquaquecetuba; Cascavel; Praia Grande; Franca; Olinda; Blumenau; Santarem; Uberaba; Sao Jose dos Pinhais; Ribeirao das Neves; Paulista; Sao Vicente
+6: Goiania; Florianopolis; Pelotas; Canoas; Mogi das Cruzes; Taubate; Camacari; Suzano; Anapolis; Barueri; Vitoria; Palmas; Parauapebas; Juazeiro do Norte; Varzea Grande; Foz do Iguacu; Sao Jose; Petropolis; Guaruja; Itajai; Ponta Grossa; Limeira; Ceilandia; Sao Goncalo; Maraba; Chapeco; Volta Redonda; Sumare; Taboao da Serra; Imperatriz; Santa Maria; Parnamirim; Governador Valadares; Sao Carlos; Gravatai; Mossoro; Macae; Dourados; Rondonopolis; Embu das Artes; Sao Jose de Ribamar; Indaiatuba; Juazeiro; Novo Hamburgo; Cotia; Maracanau
 
 # Name a Chicago community area @chicago
 1: Lincoln Park; Hyde Park
@@ -225,34 +225,34 @@
 # Name a word that starts with M @words
 1: moon; milk
 2: mouse; music
-3: mirror; market
-4: meadow; mosaic
-5: mirth; marble
-6: mellifluous; moonstone
+3: mirror; market; melancholy; meticulous; mean; merit; meridian; meliorate; merriment; mercurial; meandering; meandered; menace; merited; malefactor; melodrama; measured; malapert; megalomania; malapropism; metier; mechanical; melee; mewling; malediction; member; memorandum; methodical
+4: meadow; mosaic; malevolent; melancholic; mendacious; metaphysical; meander; mentation; menacing; mettle; mental; mellisonant; menagerie; methodically; merciless; mezzanine; melancholia; metaphor; merely; measly; malaprop; means; memento; melliloquent; meditative; message; merry; mettlesome
+5: mirth; marble; malaise; mewl; meticulously; meretricious; melodramatic; meek; maledict; medium; malefic; methodology; maladroit; mephistophelean; meagre; mercenary; mendacity; meet; melange; malapropos; mesmerized; medley; melodic; median; meaningless; meaning; meddle; maleficent
+6: mellifluous; moonstone; mellow; malign; malady; malignant; meager; mentor; metamorphosis; malevolence; mechanism; metropolis; meaningful; mend; measure; melody; melodious; merge; menage; melisma; mess; menial; meekly; mere; mesmerizing; metallic; meritorious
 
 # Name a word that starts with T @words
 1: tree; table
 2: time; tiger
-3: train; turtle
-4: thimble; twilight
-5: tangle; tundra
-6: tessellate; tenebrous
+3: train; turtle; torrid; tenacious; touch; torpid; tough; tense; tonic; totter; tortuous; temptress; tension; tower; tortious; tousle; tolerant; temerously; told; total; tore; tormented; tempt; tottering; tomgirl; totally; tensity; tort
+4: thimble; twilight; tenacity; tenuous; temporal; token; tempestuous; temperament; torpor; tenebrious; tempo; tempting; tolerance; toll; tenderness; tenets; tempered; tongue; totality; tenure; towering; topography; toady; tending; topical; tolerate; torpidly; tom
+5: tangle; tundra; tender; tentative; torment; torrent; tone; temperamental; tousled; top; toss; tenebrific; totem; toot; toothsome; torque; tendre; town; torrential; toy; tosh; temperance; topple; tenaciousness; torture; tootle; tenacy; topic
+6: tessellate; tenebrous; tempest; tenet; temper; temerity; tout; tenderly; tool; tenor; toddle; temple; temperate; touchy; torturous; toxic; tenebrose; tenable; toiling; tomb; temerarious; temporary; tenuity; tendance; torus; totemic; tenerity
 
 # Name a word that rhymes with blue @words
 1: you; do
 2: two; shoe
-3: true; clue
-4: glue; crew
-5: adieu; renew
-6: taboo; bamboo
+3: true; clue; slew; construe; imbue; through; new; debut; undue; ensue; shrew; cuckoo; strew; lulu; ewe; moo; krewe; barbecue; revue; ingenue; residue; shoo; devalue; sue; goo; threw; lou; pew
+4: glue; crew; subdue; hitherto; coo; guru; review; lew; cue; hullabaloo; shew; into; yahoo; misconstrue; anew; few; tattoo; statue; grew; tew; emu; overdo; baku; canoe; corkscrew; pooh; tatu; too
+5: adieu; renew; pursue; eschew; rendezvous; overview; accrue; screw; flue; ballyhoo; due; queue; overdue; dew; bugaboo; woo; mildew; untrue; marabou; hewe; horseshoe; outdo; perdue; yew; preview; miscue; overthrew; roux
+6: taboo; bamboo; view; purview; skew; retinue; breakthrough; askew; lieu; avenue; coup; boo; stew; interview; hue; gumshoe; loo; fescue; hairdo; tissue; undo; redo; thankyou; sprue; knew; withdrew; gnu
 
 # Name a word that rhymes with snow @words
 1: go; no
 2: show; glow
-3: grow; slow
-4: below; throw
-5: outgrow; forego
-6: indigo; folio
+3: grow; slow; apropos; low; beau; portfolio; undergo; know; yobbo; though; inflow; cameo; flowe; overflow; falsetto; outgo; allegro; braggadocio; zydeco; micro; tornado; ortho; ratio; legato; nouveau; aloe; manifesto; crossbow
+4: below; throw; flow; bestow; forgo; throe; vertigo; archipelago; pro; emo; aglow; floe; torpedo; torso; piccolo; hollo; undertow; bozo; dunno; solo; stow; escrow; buffalo; medico; chateaux; plough; hello; romeo
+5: outgrow; forego; fallow; afterglow; tableau; aficionado; mow; woe; row; bungalow; doe; patio; audio; trio; virago; veto; memo; gizmo; airglow; tow; kowtow; rainbow; rococo; sideshow; toe; photo; poe; akimbo
+6: indigo; folio; although; grotto; tempo; winnow; gusto; paseo; staccato; fandango; radio; impresario; lumbago; combo; chateau; dynamo; commando; bordello; furlow; calico; overthrow; elbow; studio; politico; borrow; sew; bongo
 
 # Name a word that means small @words
 1: tiny; little
@@ -273,10 +273,10 @@
 # Name a word that starts with QU @words
 1: queen; quick
 2: quiet; question
-3: quilt; quit
-4: quiver; quack
-5: quaint; quorum
-6: quokka; quintessence
+3: quilt; quit; quiescent; quell; quest; quaver; quizzical; quash; quivering; quiesce; quake; questionable; querent; quad; quirk; quesited; quintet; quay; qualification; quasi; quackery; quelled; quislingism; quiz; quickening; quenched; qualifications; quavery
+4: quiver; quack; quandary; quarry; quixotic; queer; quiescence; quetch; quail; questioning; quaking; queasiness; quantity; quire; quelling; quartet; qualities; qualified; quite; quince; querulous; quivered; quillon; quadrangle; quickly; quale; quave; quelch
+5: quaint; quorum; quipped; query; quietude; quirky; quietus; quagmire; qualm; queasy; quieten; quid; quicksilver; quarrel; quod; quaff; quavered; quoin; quisling; qualify; quaggy; quandaries; querulent; quibble; quarters; quiescency; quassation; querk
+6: quokka; quintessence; quip; quotidian; quality; quondam; queried; quavering; quintessential; quiff; quarter; quean; quietly; quaternary; qualms; quantify; queue; quaker; quarantine; quadrate; quinquennial; queme; quadrant; quint; quartermaster; questioned; quim
 
 # Name an ancient city @history
 1: Rome; Athens
