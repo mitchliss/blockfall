@@ -1,0 +1,95 @@
+# Name a Jewish holiday food @jewish
+1: latkes|latke; matzo ball soup|matzah ball soup; brisket; challah; gefilte fish; kugel|kigel; sufganiyot|jelly doughnuts; Chanukah gelt|Hanukkah gelt
+2: matzo|matzah; apples and honey; hamantaschen|hamentashen; honey cake; potato pancakes; blintzes|blintz; rugelach
+3: charoset|haroset; noodle kugel; matzo brei|matzah brei; cholent|chulent; babka; brisket sandwich; tsimmes|tzimmes
+4: kreplach; kasha varnishkes; round challah; chopped liver; kishke; stuffed cabbage; mandelbrot
+5: bimuelos|bunuelo; burmuelo; pomegranate salad; leek patties; spinach fritada; mina de carne; fish balls in tomato sauce
+6: mina de espinaca; pan de siete cielos; boyos; pastelicos; travados; roskas; kaak
+
+# Name a Jewish deli food @jewish
+1: pastrami; corned beef; bagel; matzo ball soup|matzah ball soup; lox; rye bread; pickles
+2: brisket; chopped liver; gefilte fish; cream cheese; potato knish; coleslaw; potato salad
+3: whitefish salad; tuna salad; kishke; kugel|kigel; blintzes|blintz; rugelach; babka
+4: tongue sandwich; egg cream; bialy; kasha varnishkes; salami; hot dog; sour pickles
+5: kishke gravy; stuffed cabbage; herring salad; pickled herring; egg salad; liverwurst; matzo brei|matzah brei
+6: rolled beef; Romanian steak; derma; smoked sable; smoked chub; p'tcha|pitcha; cheese bagel
+
+# Name something on a Passover seder plate or table @jewish
+1: matzo|matzah; wine; parsley; horseradish; egg; shank bone; charoset|haroset
+2: salt water; Haggadah|Haggadah book; bitter herbs; romaine lettuce; grape juice; matzo ball soup; brisket
+3: gefilte fish; maror; karpas; beitzah|beitzah egg; zeroa; matzo cover; Elijah's cup
+4: afikoman; Miriam's cup; matzo kugel; chicken soup; potato kugel; tsimmes|tzimmes; roasted egg
+5: chazeret; celery; potato; orange; cinnamon; walnuts; apple
+6: beet shank bone; date charoset; raisin wine; matzo meal; parsley sprig; beet greens; romaine heart
+
+# Name a Yiddish word used in English @jewish
+1: schlep|shlep; chutzpah|chutzpa; nosh; klutz; mensch; oy; kibitz
+2: schmooze|shmooze; kvetch; schmutz; shtick; glitch; schlock; schnoz
+3: bubbe|bubba; zaftig; meshuggah|meshuga; spiel; bagel; schmaltz; nudnik
+4: verklempt; bupkis; mishmash; kvell; nebbish; menschlichkeit; schlepper
+5: verkakte|farkakte; goy; dreck; schlemiel; schlimazel; shpilkes; luftmensch
+6: tchotchke|tsatske; zaide; meshugana; ongepotchket; farshtinkene; gantse megillah; oy gevalt
+
+# Name a Hebrew word or phrase @jewish
+1: shalom; amen; mazel tov|mazal tov; l'chaim|lechaim; todah|toda; shabbat|shabbos; shalom aleichem
+2: boker tov; erev tov; laila tov; toda rabah; bevakasha; sababa; yalla
+3: ken; lo; mayim; lechem; bayit; sefer; kelev
+4: chaver|haver; mishpacha; simcha; mitzvah; tikun olam|tikkun olam; chag sameach; shana tova
+5: anachnu; ani; ata; at; eifo; kama; lama
+6: lehitraot; slicha|selicha; naim meod; ma nishma; hakol beseder; kol hakavod; yom huledet
+
+# Name a city or town in Israel @jewish
+1: Jerusalem; Tel Aviv; Haifa; Eilat; Nazareth; Beersheba; Tiberias
+2: Netanya; Ashdod; Herzliya; Ramat Gan; Petah Tikva; Rishon LeZion; Acre|Akko
+3: Ashkelon; Rehovot; Hadera; Safed|Tzfat; Kfar Saba; Holon; Bat Yam
+4: Afula; Nahariya; Ra'anana|Raanana; Modiin|Modi'in; Lod; Ramla; Givatayim
+5: Kiryat Shmona; Dimona; Zikhron Yaakov; Mitzpe Ramon; Arad; Maalot Tarshiha; Yokneam
+6: Pardes Hanna Karkur; Binyamina Givat Ada; Kiryat Tivon; Rosh Pina; Sderot; Beit Shean; Karmiel
+
+# Name a place to visit in Israel @jewish
+1: Western Wall; Dead Sea; Jerusalem Old City|Old City of Jerusalem; Masada; Tel Aviv beach; Sea of Galilee|Kinneret; Yad Vashem
+2: Jerusalem market|Mahane Yehuda; Jaffa; Bahai Gardens|Baháʼí Gardens; Israel Museum; Mount Carmel; Ramon Crater; Caesarea
+3: Ein Gedi; Timna Park; Negev Desert; Golan Heights; Acre Old City; Banias waterfall; Tel Aviv Museum of Art
+4: Beit Shean National Park; Rosh Hanikra; Hermon Mountain|Mount Hermon; Eilat Coral Beach; Gamla; Beit Guvrin; Hula Nature Reserve
+5: Beit Shearim; Sde Boker; Ein Avdat; Tel Megiddo; Mount Tabor; Ein Gedi botanical garden; Apollonia
+6: Shivta; Avdat; Nimrod Fortress; Tel Dan; Ein Hemed; Nahal Sorek; Dor HaBonim Beach
+
+# Name an Israeli food @jewish
+1: hummus; falafel; pita; shakshuka; Israeli salad; shawarma; bourekas|borekas
+2: tahini; sabich; schnitzel; matbucha; laffa; malawach|malawah; rugelach
+3: jachnun; zhug|schug; ptitim; labneh; mujaddara; kubbeh|kibbeh; amba
+4: sufganiyot|sufganiyah; malabi; knafeh|kunafa; bouza; arayes; freekeh; stuffed grape leaves
+5: shakshuka sandwich; sambusak; burekitas; lachmagine; Jerusalem mixed grill; hamin; bissara
+6: lachuch|lahoh; cholent|chulent; kibbeh soup; semolina cake; orange basbousa; hamin eggs; sfinge
+
+# Name something you'd find at a bar or bat mitzvah @jewish
+1: Torah; cake; party; rabbi; dancing; tallit; family
+2: hora; music; invitations; DJ; balloons; candy; synagogue
+3: candle lighting; speeches; kippah|yarmulke; prayer book; challah; kiddush cup; aliyah
+4: Torah pointer|yad; centerpieces; photo booth; sign in board; blessing; hora chair; place cards
+5: haftarah; ark; bimah; tallit bag; service booklet; candy toss; montage
+6: Torah mantle; breastplate; yad case; luncheon buffet; engraved favors; torah reading schedule; prayer shawl clips
+
+# Name something in a Jewish grandmother's kitchen @jewish
+1: chicken soup; matzo balls|matzah balls; brisket; challah; kugel|kigel; bagels; candles
+2: gefilte fish; rolling pin; soup pot; potatoes; onions; aprons|apron; mixing bowl
+3: dill; schmaltz; grater; matzo|matzah; baking sheet; honey; cinnamon
+4: noodle kugel; kasha; cream cheese; rye bread; rugelach; chopped liver; soup ladle
+5: kreplach; tsimmes|tzimmes; mandelbrot; babka; kishke; cabbage rolls; pastry brush
+6: p'tcha|pitcha; kasha varnishkes; lokshen|lokshin; farfel; chopper bowl; blintzes|blintz; challah cover
+
+# Name a Jewish summer camp activity @jewish
+1: swimming; arts and crafts; campfire; hiking; singing; soccer; canoeing
+2: Shabbat services; swimming lessons; kayaking; basketball; archery; bonfire; talent show
+3: Israeli dancing; color war; tie dye; boating; camp songs; baking challah; ropes course
+4: song session; gaga ball; folk dancing; nature walk; pottery; volleyball; camp musical
+5: havdalah; songleading; nature scavenger hunt; bracelet making; team relay; lake sailing; Hebrew games
+6: rikkudim; shira; camp newspaper; outdoor theater; orienteering; friendship bracelet workshop; bunk skit
+
+# Name something used at a Jewish wedding @jewish
+1: ring; chuppah|huppah; wine; glass; ketubah; rabbi; wedding dress
+2: kiddush cup; challah; tallit; flowers; wedding canopy; wedding band; candles
+3: marriage contract; veil; wedding bouquet; wine glass; kippah|yarmulke; hora chair; wedding music
+4: wedding band musicians; chuppah poles; ring pillow; bridal veil; groom's suit; benchers; wedding program
+5: ketubah frame; glass breaking pouch; ceremonial goblet; woven canopy; challah cover; wedding invitation; place cards
+6: circling procession; sheva brachot booklet; ketubah pen; ring box; bedeken veil; canopy weights; wedding canopy cloth

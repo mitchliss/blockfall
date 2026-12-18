@@ -1,0 +1,431 @@
+# Name a breakfast pastry @food
+1: muffin; croissant
+2: doughnut|donut; cinnamon roll
+3: danish; scone
+4: bear claw; turnover
+5: kouign amann; cruller
+6: canelé; ensaimada
+
+# Name a kind of potato preparation @food
+1: French fries; mashed potatoes
+2: baked potato; potato chips
+3: hash browns; potato salad
+4: scalloped potatoes; rösti
+5: duchess potatoes; pommes anna
+6: aligot; pommes boulangère
+
+# Name a kind of noodle dish @food
+1: spaghetti; ramen
+2: lasagna; pad thai
+3: lo mein; fettuccine alfredo
+4: carbonara; pho
+5: japchae; cacio e pepe
+6: strozzapreti; hand pulled biang biang noodles
+
+# Name a fruit juice @food
+1: orange juice; apple juice
+2: grape juice; cranberry juice
+3: pineapple juice; grapefruit juice
+4: pomegranate juice; mango juice
+5: guava juice; passion fruit juice
+6: soursop juice; tamarind juice
+
+# Name a food served on a stick @food
+1: popsicle; corn dog
+2: kebab; lollipop
+3: shish kebab; satay
+4: yakitori; corn on the cob
+5: dango; arrosticini
+6: kushiyaki; skewered paneer tikka
+
+# Name a kind of pie filling @food
+1: apple; pumpkin
+2: cherry; blueberry
+3: pecan; lemon meringue
+4: key lime; peach
+5: mince; rhubarb
+6: shoofly; chess pie
+
+# Name a nocturnal animal @animals
+1: owl; bat
+2: raccoon; opossum
+3: skunk; porcupine
+4: badger; aardvark
+5: civet; kinkajou
+6: aye aye; kakapo
+
+# Name an animal with a long neck @animals
+1: giraffe; swan
+2: ostrich; camel
+3: goose; llama
+4: alpaca; emu
+5: okapi; gerenuk
+6: gerenuk antelope|gerenuk; secretary bird
+
+# Name a type of whale @animals
+1: blue whale; humpback whale
+2: killer whale|orca; sperm whale
+3: gray whale; beluga whale
+4: fin whale; minke whale
+5: bowhead whale; right whale
+6: sei whale; pygmy right whale
+
+# Name an animal with horns @animals
+1: cow; goat
+2: rhinoceros; ram
+3: buffalo; moose
+4: bison; antelope
+5: ibex; oryx
+6: markhor; chamois
+
+# Name a kind of butterfly @animals
+1: monarch; swallowtail
+2: painted lady; blue morpho
+3: cabbage white; red admiral
+4: mourning cloak; buckeye
+5: fritillary; hairstreak
+6: glasswing; zebra longwing
+
+# Name an animal that lives underground @animals
+1: mole; rabbit
+2: earthworm; groundhog
+3: gopher; prairie dog
+4: badger; armadillo
+5: naked mole rat; wombat
+6: olm; pocket gopher
+
+# Name a capital city in South America @places
+1: Buenos Aires; Lima
+2: Bogotá; Santiago
+3: Brasília; Montevideo
+4: Quito; Caracas
+5: Asunción; Georgetown
+6: Paramaribo; Sucre
+
+# Name a city in Canada @places
+1: Toronto; Vancouver
+2: Montreal; Ottawa
+3: Calgary; Edmonton
+4: Winnipeg; Quebec City
+5: Halifax; Victoria
+6: Whitehorse; Yellowknife
+
+# Name a city in Japan @places
+1: Tokyo; Kyoto
+2: Osaka; Hiroshima
+3: Sapporo; Nagasaki
+4: Yokohama; Kobe
+5: Nara; Fukuoka
+6: Kanazawa; Matsumoto
+
+# Name a city in France @places
+1: Paris; Marseille
+2: Lyon; Nice
+3: Bordeaux; Toulouse
+4: Strasbourg; Nantes
+5: Lille; Montpellier
+6: Annecy; Avignon
+
+# Name a city in Australia @places
+1: Sydney; Melbourne
+2: Brisbane; Perth
+3: Adelaide; Canberra
+4: Darwin; Hobart
+5: Cairns; Gold Coast
+6: Launceston; Bendigo
+
+# Name a U.S. national monument @places
+1: Statue of Liberty; Mount Rushmore
+2: Washington Monument|Washington Monument National Memorial; Devils Tower
+3: Muir Woods; Grand Canyon Parashant
+4: Bears Ears; Cabrillo
+5: Montezuma Castle; Bandelier
+6: Hovenweep; El Morro
+
+# Name a type of cloud @science
+1: cumulus; cirrus
+2: stratus; thundercloud
+3: cumulonimbus; fog
+4: altostratus; cirrostratus
+5: nimbostratus; stratocumulus
+6: altocumulus; mammatus
+
+# Name a source of energy @science
+1: sunlight; wind
+2: coal; natural gas
+3: oil; water
+4: uranium; geothermal heat
+5: biomass; tidal energy
+6: wave energy; hydrogen fuel
+
+# Name a unit of measurement @science
+1: inch; foot
+2: meter; centimeter
+3: mile; kilometer
+4: yard; millimeter
+5: nautical mile; furlong
+6: fathom; angstrom
+
+# Name a type of rock @science
+1: granite; marble
+2: limestone; sandstone
+3: slate; obsidian
+4: basalt; pumice
+5: gneiss; schist
+6: dacite; peridotite
+
+# Name a part of a plant @science
+1: leaf; root
+2: stem; flower
+3: seed; petal
+4: bark; bud
+5: pollen; sepal
+6: stamen; pistil
+
+# Name a tool used in a laboratory @science
+1: microscope; test tube
+2: beaker; flask
+3: pipette; thermometer
+4: centrifuge; petri dish
+5: spectrometer; burette
+6: spectrophotometer; desiccator
+
+# Name a board game piece @games
+1: pawn; king
+2: queen; rook
+3: knight; bishop
+4: checker; die
+5: domino; meeple
+6: mancala stone; backgammon checker
+
+# Name a tennis term @games
+1: ace; serve
+2: volley; match point
+3: deuce; forehand
+4: backhand; tiebreak
+5: lob; slice
+6: let; approach shot
+
+# Name a basketball term @games
+1: dunk; rebound
+2: free throw; three pointer
+3: layup; assist
+4: foul; steal
+5: pick and roll; alley oop
+6: goaltending; box out
+
+# Name a baseball position @games
+1: pitcher; catcher
+2: first baseman; shortstop
+3: second baseman; third baseman
+4: center fielder; left fielder
+5: right fielder; designated hitter
+6: relief pitcher; utility infielder
+
+# Name an Olympic event in the pool @games
+1: freestyle swimming; diving
+2: backstroke; butterfly
+3: breaststroke; water polo
+4: individual medley; synchronized swimming
+5: platform diving; freestyle relay
+6: artistic swimming duet; mixed medley relay
+
+# Name a type of race @games
+1: marathon; sprint
+2: relay; bicycle race
+3: horse race; hurdles
+4: triathlon; cross country race
+5: steeplechase; time trial
+6: orienteering race; ekiden
+
+# Name a percussion instrument @arts
+1: drum; tambourine
+2: cymbals; triangle
+3: xylophone; snare drum
+4: maracas; timpani
+5: güiro; claves
+6: cabasa; slapstick
+
+# Name a woodwind instrument @arts
+1: flute; clarinet
+2: saxophone; oboe
+3: bassoon; piccolo
+4: English horn; recorder
+5: contrabassoon; alto flute
+6: heckelphone; bass clarinet
+
+# Name an art material @arts
+1: paint; pencil
+2: clay; ink
+3: charcoal; watercolor
+4: pastel; plaster
+5: encaustic; gouache
+6: silverpoint; casein
+
+# Name a type of poem @arts
+1: haiku; sonnet
+2: limerick; ode
+3: elegy; ballad
+4: villanelle; acrostic
+5: sestina; pantoum
+6: rondeau; triolet
+
+# Name a theater role @arts
+1: actor; director
+2: producer; stage manager
+3: playwright; costume designer
+4: lighting designer; sound designer
+5: dramaturg; scenic designer
+6: fly operator; dialect coach
+
+# Name a film genre @screen
+1: comedy; horror
+2: romance; action
+3: thriller; documentary
+4: western; musical
+5: noir; adventure
+6: mockumentary; neo noir
+
+# Name a word that starts with B @words
+1: banana; book
+2: boat; bread
+3: bridge; button
+4: breeze; basket
+5: burrow; bramble
+6: bumbershoot; bougainvillea
+
+# Name a word that starts with S @words
+1: sun; ship
+2: sand; snow
+3: silver; spoon
+4: shelter; sparkle
+5: saffron; spindle
+6: susurrus; spindrift
+
+# Name a word that rhymes with light @words
+1: night; bright
+2: flight; white
+3: sight; right
+4: tight; kite
+5: blight; smite
+6: contrite; stalactite
+
+# Name a word that rhymes with day @words
+1: way; play
+2: say; stay
+3: may; pay
+4: tray; gray
+5: away; array
+6: ballet; chalet
+
+# Name a word that ends in -ing @words
+1: running; walking
+2: jumping; swimming
+3: singing; dancing
+4: reading; writing
+5: whistling; wandering
+6: meandering; shimmering
+
+# Name a word that starts with CH @words
+1: chair; cheese
+2: chocolate; chicken
+3: cherry; child
+4: chimney; chest
+5: chisel; chime
+6: chortle; chicanery
+
+# Name something in a school classroom @everyday
+1: desk; chair
+2: chalkboard; pencil
+3: notebook; ruler
+4: whiteboard; globe
+5: protractor; stapler
+6: overhead projector; abacus
+
+# Name something in a garden @everyday
+1: flowers; grass
+2: shovel; watering can
+3: tomato; hose
+4: trowel; compost
+5: trellis; pruning shears
+6: cloche; dibber
+
+# Name something in a suitcase @everyday
+1: clothes; shoes
+2: toothbrush; socks
+3: pajamas; shampoo
+4: charger; passport
+5: packing cubes; travel adapter
+6: shoe bag; luggage scale
+
+# Name something at a picnic @everyday
+1: blanket; sandwiches
+2: basket; lemonade
+3: chips; napkins
+4: potato salad; fruit
+5: thermos; frisbee
+6: gingham tablecloth; citronella candle
+
+# Name something in a toolbox @everyday
+1: hammer; screwdriver
+2: wrench; nails
+3: pliers; tape measure
+4: level; socket wrench
+5: hex key; wire stripper
+6: spudger; screw extractor
+
+# Name something in a refrigerator @everyday
+1: milk; eggs
+2: cheese; butter
+3: yogurt; juice
+4: ketchup; mustard
+5: leftovers; pickles
+6: capers; miso paste
+
+# Name a Chicago train station near downtown @chicago
+1: Union Station; Ogilvie
+2: Clark and Lake; State and Lake
+3: Washington Wabash; Roosevelt
+4: Quincy; Monroe
+5: LaSalle; Harold Washington Library
+6: Washington Wells; Adams Wabash
+
+# Name a Chicago park @chicago
+1: Grant Park; Lincoln Park
+2: Millennium Park; Humboldt Park
+3: Jackson Park; Garfield Park
+4: Washington Park; Montrose Harbor
+5: Ping Tom Park; Winnemac Park
+6: Horner Park; Douglas Park
+
+# Name a Chicago theater @chicago
+1: Chicago Theatre; Steppenwolf
+2: Goodman Theatre; Second City
+3: CIBC Theatre; Cadillac Palace
+4: Auditorium Theatre; Lookingglass Theatre
+5: Victory Gardens Theater; Court Theatre
+6: Chopin Theatre; Athenaeum Center
+
+# Name a Chicago river bridge @chicago
+1: Michigan Avenue Bridge; State Street Bridge
+2: DuSable Bridge|DuSable Michigan Avenue Bridge; Wells Street Bridge
+3: Dearborn Street Bridge; Clark Street Bridge
+4: Lake Street Bridge; Franklin Street Bridge
+5: LaSalle Street Bridge; Kinzie Street Bridge
+6: Cortland Street Bridge; Wells Street Railroad Bridge
+
+# Name a Chicago sports venue @chicago
+1: Wrigley Field; Soldier Field
+2: United Center; Guaranteed Rate Field|Rate Field
+3: Wrigley Field bleachers; Wintrust Arena
+4: Allstate Arena; SeatGeek Stadium
+5: Chicago Stadium; UIC Pavilion|Credit Union 1 Arena
+6: Comiskey Park; Chicago Coliseum
+
+# Name a Chicago neighborhood festival @chicago
+1: Taste of Chicago; Lollapalooza
+2: Chicago Blues Festival; Chicago Jazz Festival
+3: Northalsted Market Days; Printers Row Lit Fest
+4: Chinatown Summer Fair; Andersonville Midsommarfest
+5: Wicker Park Fest; Square Roots Festival
+6: Mole de Mayo; Hyde Park Jazz Festival
