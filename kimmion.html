@@ -196,9 +196,15 @@ button,input{font:inherit;color:inherit}
   font:800 14px var(--ui);transition:opacity .25s,transform .25s;pointer-events:none;display:flex;align-items:center;gap:8px;max-width:92vw;box-shadow:0 10px 30px rgba(0,10,30,.4)}
 #toast canvas{width:44px;height:30px}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-@media (prefers-reduced-motion:reduce){.pearl,.squares i.cur,.prompt.in,.reveal,.sheet .pane{animation:none}}
+@media (prefers-reduced-motion:reduce){.pearl,.squares i.cur,.prompt.in,.reveal,.sheet .pane,.badge.stamp{animation:none}}
+
+@keyframes tierStamp{0%{transform:scale(1.55) rotate(-9deg);opacity:0}65%{transform:scale(.95) rotate(2deg)}100%{transform:scale(1) rotate(0)}}
+.badge.stamp{animation:tierStamp .42s cubic-bezier(.2,.8,.2,1) both}
+
+.dive-profile{margin:12px auto 0;max-width:320px}
+.dive-profile svg{display:block;width:100%;height:auto;overflow:visible}
 </style>
-<script>window.KG_VERSION="v7.14";</script>
+<script>window.KG_VERSION="v7.15";</script>
 <link rel="apple-touch-icon" sizes="180x180" href="icon-v2-180.png">
 <link rel="icon" type="image/png" sizes="180x180" href="icon-v2-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -229,7 +235,7 @@ button,input{font:inherit;color:inherit}
     </div>
     <div class="row3">
       <button class="tile" id="fBtn" type="button" title="Seven fresh prompts, any time."><span class="ic">∞</span><b>Unlimited</b><span id="fSub">FRESH PROMPTS</span></button>
-      <button class="tile" id="pkBtn" type="button" title="Dives on one theme: food, words, Chicago and more."><span class="ic">🧭</span><b>Themes</b><span>11 PACKS</span></button>
+      <button class="tile" id="pkBtn" type="button" title="Dives on one theme: food, words, Chicago and more."><span class="ic">🧭</span><b>Themes</b><span id="packCount">12 PACKS</span></button>
       <button class="tile" id="arBtn" type="button" title="Play any earlier daily dive."><span class="ic">🗓️</span><b>Archive</b><span id="arSub">PAST DIVES</span></button>
     </div>
     <div class="row3">
@@ -284,6 +290,7 @@ button,input{font:inherit;color:inherit}
       <div class="card total">
         <div class="big" id="tBig">0 m</div><div class="rank" id="tRank"></div><div class="sub" id="tSub"></div>
         <div class="duel" id="tDuel"></div>
+        <div id="diveProfile" class="dive-profile" aria-label="Dive depth by round"></div>
       </div>
       <div class="host" id="doneHost" style="--ps:52px"><div class="pearl"></div><div class="bubble"><b>PEARL</b><span></span></div></div>
       <div class="btnrow"><button class="btn" id="tShare" type="button" title="Send a picture of your dive. Depths only, no answers.">Share dive</button><button class="btn sea" id="tAgain" type="button" title="Seven fresh prompts.">Dive again</button></div>
@@ -592,7 +599,23 @@ window.KIMMION_BANK=[["Name a fruit",["apple;banana;orange;strawberry;grape","ma
 ["Name something a doctor carries",["stethoscope;clipboard;thermometer;pen","bag|doctor's bag;badge;pager;phone;tongue depressor","otoscope;reflex hammer;penlight;gloves;scrubs;lab coat","blood pressure cuff;prescription pad;syringe;hand sanitizer;mask;tablet","pulse oximeter;ophthalmoscope;tuning fork;ultrasound;ekg;coffee","tourniquet;trauma shears;scalpel;caduceus;sphygmomanometer;head mirror;snacks;spare batteries;sharpie;tape;alcohol swabs;granola bar;a sense of humor;dictaphone;reading glasses;lanyard"],"everyday"],
 ["Name a Chicago street",["michigan avenue|michigan ave;state street;lake shore drive|lsd;wacker drive","clark street;halsted street;division street;rush street;wabash avenue","lasalle street;north avenue;addison street;belmont avenue;fullerton avenue;ashland avenue;western avenue","milwaukee avenue;armitage avenue;damen avenue;madison street;roosevelt road;randolph street;dearborn street","cicero avenue;pulaski road;diversey parkway;lawrence avenue;irving park road;ogden avenue;archer avenue;cermak road","devon avenue;touhy avenue;howard street;kedzie avenue;harlem avenue;halsted;63rd street;95th street;stony island avenue;king drive|martin luther king drive;pershing road;garfield boulevard;logan boulevard;sheridan road;broadway;lincoln avenue;elston avenue;grand avenue;chicago avenue"],"chicago"],
 ["Name a Chicago museum",["art institute|art institute of chicago;field museum;museum of science and industry|msi;shedd aquarium","adler planetarium;museum of contemporary art|mca;chicago history museum","peggy notebaert nature museum|nature museum;dusable museum|dusable black history museum;national museum of mexican art","oriental institute|institute for the study of ancient cultures;driehaus museum;museum of broadcast communications;american writers museum","museum of contemporary photography;smart museum;national hellenic museum;swedish american museum;chicago architecture center","international museum of surgical science;leather archives and museum;national veterans art museum;museum of ice cream;polish museum of america;ukrainian national museum;intuit;chicago sports museum;garfield park conservatory;frank lloyd wright home and studio;glessner house;clarke house;jane addams hull-house museum|hull house"],"chicago"],
-["Name a Chicago suburb",["evanston;naperville;oak park;schaumburg","wilmette;skokie;aurora;joliet;highland park;arlington heights","winnetka;glencoe;northbrook;glenview;lake forest;elgin;oak brook","deerfield;palatine;downers grove;wheaton;hinsdale;park ridge;des plaines;orland park","kenilworth;lincolnwood;buffalo grove;libertyville;lombard;elmhurst;western springs;la grange","riverside;berwyn;cicero;blue island;south holland;homewood;flossmoor;lake bluff;barrington;inverness;bannockburn;mettawa;forest park;river forest;burr ridge;oak lawn;tinley park;harvey;calumet city;lansing"],"chicago"]];
+["Name a Chicago suburb",["evanston;naperville;oak park;schaumburg","wilmette;skokie;aurora;joliet;highland park;arlington heights","winnetka;glencoe;northbrook;glenview;lake forest;elgin;oak brook","deerfield;palatine;downers grove;wheaton;hinsdale;park ridge;des plaines;orland park","kenilworth;lincolnwood;buffalo grove;libertyville;lombard;elmhurst;western springs;la grange","riverside;berwyn;cicero;blue island;south holland;homewood;flossmoor;lake bluff;barrington;inverness;bannockburn;mettawa;forest park;river forest;burr ridge;oak lawn;tinley park;harvey;calumet city;lansing"],"chicago"],
+["Name a Jewish holiday food",["latkes|latke;matzo ball soup|matzah ball soup;brisket;challah;gefilte fish;kugel|kigel;sufganiyot|jelly doughnuts;Chanukah gelt|Hanukkah gelt","matzo|matzah;apples and honey;hamantaschen|hamentashen;honey cake;potato pancakes;blintzes|blintz;rugelach","charoset|haroset;noodle kugel;matzo brei|matzah brei;cholent|chulent;babka;brisket sandwich;tsimmes|tzimmes","kreplach;kasha varnishkes;round challah;chopped liver;kishke;stuffed cabbage;mandelbrot","bimuelos|bunuelo;burmuelo;pomegranate salad;leek patties;spinach fritada;mina de carne;fish balls in tomato sauce","mina de espinaca;pan de siete cielos;boyos;pastelicos;travados;roskas;kaak"],"jewish"],
+["Name a Jewish deli food",["pastrami;corned beef;bagel;matzo ball soup|matzah ball soup;lox;rye bread;pickles","brisket;chopped liver;gefilte fish;cream cheese;potato knish;coleslaw;potato salad","whitefish salad;tuna salad;kishke;kugel|kigel;blintzes|blintz;rugelach;babka","tongue sandwich;egg cream;bialy;kasha varnishkes;salami;hot dog;sour pickles","kishke gravy;stuffed cabbage;herring salad;pickled herring;egg salad;liverwurst;matzo brei|matzah brei","rolled beef;Romanian steak;derma;smoked sable;smoked chub;p'tcha|pitcha;cheese bagel"],"jewish"],
+["Name something on a Passover seder plate or table",["matzo|matzah;wine;parsley;horseradish;egg;shank bone;charoset|haroset","salt water;Haggadah|Haggadah book;bitter herbs;romaine lettuce;grape juice;matzo ball soup;brisket","gefilte fish;maror;karpas;beitzah|beitzah egg;zeroa;matzo cover;Elijah's cup","afikoman;Miriam's cup;matzo kugel;chicken soup;potato kugel;tsimmes|tzimmes;roasted egg","chazeret;celery;potato;orange;cinnamon;walnuts;apple","beet shank bone;date charoset;raisin wine;matzo meal;parsley sprig;beet greens;romaine heart"],"jewish"],
+["Name a Yiddish word used in English",["schlep|shlep;chutzpah|chutzpa;nosh;klutz;mensch;oy;kibitz","schmooze|shmooze;kvetch;schmutz;shtick;glitch;schlock;schnoz","bubbe|bubba;zaftig;meshuggah|meshuga;spiel;bagel;schmaltz;nudnik","verklempt;bupkis;mishmash;kvell;nebbish;menschlichkeit;schlepper","verkakte|farkakte;goy;dreck;schlemiel;schlimazel;shpilkes;luftmensch","tchotchke|tsatske;zaide;meshugana;ongepotchket;farshtinkene;gantse megillah;oy gevalt"],"jewish"],
+["Name a Hebrew word or phrase",["shalom;amen;mazel tov|mazal tov;l'chaim|lechaim;todah|toda;shabbat|shabbos;shalom aleichem","boker tov;erev tov;laila tov;toda rabah;bevakasha;sababa;yalla","ken;lo;mayim;lechem;bayit;sefer;kelev","chaver|haver;mishpacha;simcha;mitzvah;tikun olam|tikkun olam;chag sameach;shana tova","anachnu;ani;ata;at;eifo;kama;lama","lehitraot;slicha|selicha;naim meod;ma nishma;hakol beseder;kol hakavod;yom huledet"],"jewish"],
+["Name a city or town in Israel",["Jerusalem;Tel Aviv;Haifa;Eilat;Nazareth;Beersheba;Tiberias","Netanya;Ashdod;Herzliya;Ramat Gan;Petah Tikva;Rishon LeZion;Acre|Akko","Ashkelon;Rehovot;Hadera;Safed|Tzfat;Kfar Saba;Holon;Bat Yam","Afula;Nahariya;Ra'anana|Raanana;Modiin|Modi'in;Lod;Ramla;Givatayim","Kiryat Shmona;Dimona;Zikhron Yaakov;Mitzpe Ramon;Arad;Maalot Tarshiha;Yokneam","Pardes Hanna Karkur;Binyamina Givat Ada;Kiryat Tivon;Rosh Pina;Sderot;Beit Shean;Karmiel"],"jewish"],
+["Name a place to visit in Israel",["Western Wall;Dead Sea;Jerusalem Old City|Old City of Jerusalem;Masada;Tel Aviv beach;Sea of Galilee|Kinneret;Yad Vashem","Jerusalem market|Mahane Yehuda;Jaffa;Bahai Gardens|Baháʼí Gardens;Israel Museum;Mount Carmel;Ramon Crater;Caesarea","Ein Gedi;Timna Park;Negev Desert;Golan Heights;Acre Old City;Banias waterfall;Tel Aviv Museum of Art","Beit Shean National Park;Rosh Hanikra;Hermon Mountain|Mount Hermon;Eilat Coral Beach;Gamla;Beit Guvrin;Hula Nature Reserve","Beit Shearim;Sde Boker;Ein Avdat;Tel Megiddo;Mount Tabor;Ein Gedi botanical garden;Apollonia","Shivta;Avdat;Nimrod Fortress;Tel Dan;Ein Hemed;Nahal Sorek;Dor HaBonim Beach"],"jewish"],
+["Name an Israeli food",["hummus;falafel;pita;shakshuka;Israeli salad;shawarma;bourekas|borekas","tahini;sabich;schnitzel;matbucha;laffa;malawach|malawah;rugelach","jachnun;zhug|schug;ptitim;labneh;mujaddara;kubbeh|kibbeh;amba","sufganiyot|sufganiyah;malabi;knafeh|kunafa;bouza;arayes;freekeh;stuffed grape leaves","shakshuka sandwich;sambusak;burekitas;lachmagine;Jerusalem mixed grill;hamin;bissara","lachuch|lahoh;cholent|chulent;kibbeh soup;semolina cake;orange basbousa;hamin eggs;sfinge"],"jewish"],
+["Name something you'd find at a bar or bat mitzvah",["Torah;cake;party;rabbi;dancing;tallit;family","hora;music;invitations;DJ;balloons;candy;synagogue","candle lighting;speeches;kippah|yarmulke;prayer book;challah;kiddush cup;aliyah","Torah pointer|yad;centerpieces;photo booth;sign in board;blessing;hora chair;place cards","haftarah;ark;bimah;tallit bag;service booklet;candy toss;montage","Torah mantle;breastplate;yad case;luncheon buffet;engraved favors;torah reading schedule;prayer shawl clips"],"jewish"],
+["Name something in a Jewish grandmother's kitchen",["chicken soup;matzo balls|matzah balls;brisket;challah;kugel|kigel;bagels;candles","gefilte fish;rolling pin;soup pot;potatoes;onions;aprons|apron;mixing bowl","dill;schmaltz;grater;matzo|matzah;baking sheet;honey;cinnamon","noodle kugel;kasha;cream cheese;rye bread;rugelach;chopped liver;soup ladle","kreplach;tsimmes|tzimmes;mandelbrot;babka;kishke;cabbage rolls;pastry brush","p'tcha|pitcha;kasha varnishkes;lokshen|lokshin;farfel;chopper bowl;blintzes|blintz;challah cover"],"jewish"],
+["Name a Jewish summer camp activity",["swimming;arts and crafts;campfire;hiking;singing;soccer;canoeing","Shabbat services;swimming lessons;kayaking;basketball;archery;bonfire;talent show","Israeli dancing;color war;tie dye;boating;camp songs;baking challah;ropes course","song session;gaga ball;folk dancing;nature walk;pottery;volleyball;camp musical","havdalah;songleading;nature scavenger hunt;bracelet making;team relay;lake sailing;Hebrew games","rikkudim;shira;camp newspaper;outdoor theater;orienteering;friendship bracelet workshop;bunk skit"],"jewish"],
+["Name something used at a Jewish wedding",["ring;chuppah|huppah;wine;glass;ketubah;rabbi;wedding dress","kiddush cup;challah;tallit;flowers;wedding canopy;wedding band;candles","marriage contract;veil;wedding bouquet;wine glass;kippah|yarmulke;hora chair;wedding music","wedding band musicians;chuppah poles;ring pillow;bridal veil;groom's suit;benchers;wedding program","ketubah frame;glass breaking pouch;ceremonial goblet;woven canopy;challah cover;wedding invitation;place cards","circling procession;sheva brachot booklet;ketubah pen;ring box;bedeken veil;canopy weights;wedding canopy cloth"],"jewish"],
+["Name a Chicago-area deli or diner",["Manny's;Lou Mitchell's;Kasama;The Original Pancake House;Ann Sather;Eleven City Diner","The Bagel;Kaufman's;Walker Bros;Golden Nugget;Palace Grill;The Grill on the Alley","Valois;Tempo Cafe;Little Goat Diner;Diner Grill;White Palace Grill;Hollywood Grill","Huck Finn Restaurant;Nookies;Yolk;Wildberry Pancakes and Cafe;Kanela Breakfast Club;Batter and Berries","The Breakfast Club and Grill;Meli Cafe;Beatrix;Dove's Luncheonette;S&G Restaurant;Jeri's Grill","Alps East;Bryn Mawr Breakfast Club;Alexander's Restaurant;Stax Cafe;Dapper's East;The Alps;Irving's for Red Hot Lovers"],"chicago"],
+["Name a Chicago L line or stop",["Red Line;Blue Line;Brown Line;Green Line;Purple Line;Pink Line;Orange Line","Yellow Line;State and Lake;Clark and Lake;Chicago;Belmont;Jackson;Roosevelt","Fullerton;Damen;Western;Addison;Clark and Division;Grand;Washington","Monroe;Adams and Wabash;Merchandise Mart;Washington Wabash;Southport;Diversey;Armitage","Sedgwick;LaSalle;Quincy;Harold Washington Library;Morgan;Ashland;Howard","Linden;Dempster;Kostner;Kedzie;Pulaski;Cermak McCormick Place;Oakton Skokie"],"chicago"],
+["Name a Chicago beach",["North Avenue Beach;Oak Street Beach;Montrose Beach;Foster Beach;12th Street Beach","Margaret T Burroughs Beach|31st Street Beach;63rd Street Beach;Ohio Street Beach;Rainbow Beach;57th Street Beach","Loyola Beach;Osterman Beach|Kathy Osterman Beach;Leone Beach;Oakwood Beach;South Shore Beach","Hartigan Beach;Juneway Beach;Rogers Beach;Howard Beach;Calumet Beach","Lane Beach;North Shore Beach;Marion Mahony Griffin Beach","Fargo Beach;Helen Doria Beach;Tobey Prinz Beach;Humboldt Beach"],"chicago"],
+["Name a North Shore town near Chicago",["Evanston;Wilmette;Winnetka;Glencoe;Highland Park;Lake Forest;Northbrook","Deerfield;Kenilworth;Lake Zurich","Lake Bluff;Highwood;Glenview;Skokie;Morton Grove;Lincolnwood;Northfield","Bannockburn;Riverwoods;Lincolnshire;Buffalo Grove;Wheeling","Vernon Hills;Long Grove;Deer Park;Kildeer;Mettawa;Prairie View;Fort Sheridan","Niles;Golf;Lake Villa;Hawthorn Woods"],"chicago"]];
 /*BANK-END*/
 </script>
 
@@ -630,7 +653,7 @@ const FLOOR=8400;
 /* ================= the bank ================= */
 const BANK=(window.KIMMION_BANK||[]).map(([text,tiers,tag])=>({text,tiers,tag:tag||'everyday'}));
 const BYTEXT=new Map(BANK.map((p,i)=>[p.text,i]));
-const PACKS=[['food','Food & Drink','🍝'],['animals','Creatures','🐾'],['places','Around the World','🌍'],['chicago','Chicago','🌭'],['words','Wordplay','🔤'],
+const PACKS=[['food','Food & Drink','🍝'],['animals','Creatures','🐾'],['places','Around the World','🌍'],['chicago','Chicago','🌭'],['jewish','Jewish & Israel','🕎'],['words','Wordplay','🔤'],
   ['history','History','🏛️'],['science','Science & Nature','🔬'],['arts','Arts & Stories','🎨'],['screen','Screen & Stage','🎬'],['games','Games & Sports','🎲'],['everyday','Around the House','🏠']];
 function norm(s){
   return String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/['’`]/g,'')
@@ -804,7 +827,7 @@ function pearlSVG(mood,talk){
   const arm=(d,c)=>`<path d="${d}" stroke="${c||'#ff7f9b'}" stroke-width="10" fill="none" stroke-linecap="round"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs>
 <radialGradient id="pb" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#ffc4d2"/><stop offset=".55" stop-color="#ff8ea8"/><stop offset="1" stop-color="#ef5f84"/></radialGradient></defs>
-${arm('M34 78q-14 8-18 22q-2 8 6 8','#f06d8e')}${arm('M86 78q14 8 18 22q2 8-6 8','#f06d8e')}
+${arm(mood==='laugh'?'M34 78q-18 0-23-22':mood==='wow'?'M34 78q-18 3-20-10':'M34 78q-14 8-18 22q-2 8 6 8','#f06d8e')}${arm(mood==='laugh'?'M86 78q18 0 23-22':mood==='wink'?'M86 78q18 0 22-18':'M86 78q14 8 18 22q2 8-6 8','#f06d8e')}
 ${arm('M44 84q-6 14-14 18q-6 4-2 9')}${arm('M76 84q6 14 14 18q6 4 2 9')}${arm('M53 88q-2 14 -8 20')}${arm('M67 88q2 14 8 20')}
 <g fill="#ffd0dc" opacity=".9"><circle cx="26" cy="104" r="2"/><circle cx="94" cy="104" r="2"/><circle cx="33" cy="106" r="1.8"/><circle cx="87" cy="106" r="1.8"/></g>
 <path d="M60 12c26 0 40 20 40 44c0 22-16 34-40 34S20 78 20 56C20 32 34 12 60 12z" fill="url(#pb)"/>
@@ -821,6 +844,7 @@ const MOODS=['happy','wow','think','laugh','sad','wink'];
 const PIMG={};
 for(const m of MOODS){const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(pearlSVG(m,false));PIMG[m]=im;}
 const HOSTS={home:$('#homeHost'),play:$('#playHost'),done:$('#doneHost')};
+let impact=null, heroReveal=null;
 let pearlMood='happy';
 function say(where,text,mood){
   mood=mood||'happy';pearlMood=mood;
@@ -881,8 +905,8 @@ const FACTS=[[40,'most scuba divers stay above here'],[200,'TWILIGHT ZONE · sun
   [6000,'HADAL ZONE · named for Hades'],[6500,'the Alvin submarine can reach here'],[7000,'a perfect dive ends here'],[8336,'deepest fish ever filmed: a snailfish'],[8400,'the trench floor']];
 // scenery is fixed in the world, so it scrolls past as the dive descends
 const R0=rng(77);
-const KELP=[...Array(14)].map((_,i)=>({x:i<7?R0()*.16:.84+R0()*.16,h:120+R0()*170,ph:R0()*6,c:R0()}));
-const CORAL=[...Array(46)].map(()=>{const left=R0()<.5;return{d:160+R0()*480,left,k:Math.floor(R0()*4),s:12+R0()*22,c:['#ff7d6e','#ffb347','#d97cff','#5fe0c2','#ff8fd0','#ffd36e'][Math.floor(R0()*6)]};});
+const KELP=[...Array(22)].map((_,i)=>({x:i<11?R0()*.16:.84+R0()*.16,h:120+R0()*170,ph:R0()*6,c:R0()}));
+const CORAL=[...Array(72)].map(()=>{const left=R0()<.5;return{d:160+R0()*480,left,k:Math.floor(R0()*4),s:12+R0()*22,c:['#ff7d6e','#ffb347','#d97cff','#5fe0c2','#ff8fd0','#ffd36e'][Math.floor(R0()*6)]};});
 const VENTS=[...Array(10)].map((_,i)=>({d:4300+i*400+R0()*200,left:i%2===0,h:30+R0()*40}));
 const LIFE=[];
 (function(){const r=rng(5);
@@ -893,7 +917,9 @@ const LIFE=[];
   for(let i=0;i<8;i++)LIFE.push({k:'angler',d:1500+r()*5500,x:.15+r()*.7,v:(r()<.5?-1:1)*.006,s:16+r()*8,ph:r()*6});
   for(let i=0;i<70;i++)LIFE.push({k:'glow',d:1000+r()*7300,x:r(),v:(r()-.5)*.004,s:1.2+r()*2,ph:r()*6,c:['#7ff7ff','#9dff9a','#c3a0ff','#ffd36e','#ff9fd0'][Math.floor(r()*5)]});
 })();
-const SNOW=[...Array(80)].map(()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.4,v:.01+Math.random()*.02,ph:Math.random()*6}));
+const DISTANT=[{d:460,x:.45,s:42,kind:'whale'},{d:1540,x:.55,s:54,kind:'wreck'},{d:3100,x:.4,s:63,kind:'whale'}];
+const LOWFX=REDUCED||((navigator.hardwareConcurrency||4)<=4);
+const SNOW=[...Array(LOWFX?32:64)].map(()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.4,v:.01+Math.random()*.02,ph:Math.random()*6}));
 const CLOUDS=[...Array(6)].map(()=>({x:Math.random(),y:.12+Math.random()*.6,s:.6+Math.random()*.7,v:.004+Math.random()*.006}));
 const FX=[];        // bubbles and sparkles: {x, d (world depth), vx, vy, life, k}
 let T=0,lastCam=CAM.cam;
@@ -911,8 +937,8 @@ function wallX(d,left){ // how far the cliff walls reach in from the edge, in sc
   return base+noise(d,left?1:4)*SW*.035*w;
 }
 function draw(dt){
-  T+=dt;
-  const k=Math.min(1,dt*3.2);
+  if(!REDUCED)T+=dt;
+  const k=REDUCED?1:Math.min(1,dt*3.2);
   if(CAM.follow!=null)CAM.tcam=CAM.follow;
   CAM.cam+=(CAM.tcam-CAM.cam)*(CAM.follow!=null?Math.min(1,dt*9):k);CAM.Z+=(CAM.tZ-CAM.Z)*k;CAM.Y0+=(CAM.tY0-CAM.Y0)*k;
   SUB.d+=(SUB.td-SUB.d)*Math.min(1,dt*2.4);
@@ -926,7 +952,7 @@ function draw(dt){
     const sx=SW*.82,syy=surf-Math.min(surf*.78,SH*.36);
     const sg=cx.createRadialGradient(sx,syy,4,sx,syy,90);sg.addColorStop(0,'rgba(255,250,215,1)');sg.addColorStop(.25,'rgba(255,240,170,.9)');sg.addColorStop(1,'rgba(255,240,170,0)');
     cx.fillStyle=sg;cx.beginPath();cx.arc(sx,syy,90,0,7);cx.fill();
-    for(const c of CLOUDS){c.x+=c.v*dt*(REDUCED?.2:1);if(c.x>1.3)c.x=-.3;const x=c.x*SW,y=surf-c.y*Math.min(surf,SH*.55),s=c.s*42;
+    for(const c of CLOUDS){c.x+=c.v*dt*(REDUCED?0:1);if(c.x>1.3)c.x=-.3;const x=c.x*SW,y=surf-c.y*Math.min(surf,SH*.55),s=c.s*42;
       cx.fillStyle='rgba(255,255,255,.92)';cx.beginPath();cx.ellipse(x,y,s*1.6,s*.45,0,0,7);cx.ellipse(x-s*.6,y-s*.25,s*.7,s*.5,0,0,7);cx.ellipse(x+s*.4,y-s*.35,s*.8,s*.6,0,0,7);cx.fill();}
   }
   // --- water: a gradient sampled through the visible depths ---
@@ -943,6 +969,28 @@ function draw(dt){
     for(let i=0;i<6;i++){const x=SW*(.08+i*.17)+Math.sin(T*.25+i*1.7)*SW*.05,w=SW*.07,y0=Math.max(surf,0),y1=Math.min(SH,sy(420));
       if(y1<=y0)continue;const rg=cx.createLinearGradient(0,y0,0,y1);rg.addColorStop(0,'rgba(220,250,255,'+a*(.6+.4*Math.sin(T*.6+i))+')');rg.addColorStop(1,'rgba(220,250,255,0)');
       cx.fillStyle=rg;cx.beginPath();cx.moveTo(x-w*.3,y0);cx.lineTo(x+w*.3,y0);cx.lineTo(x+w*1.6-SW*.1,y1);cx.lineTo(x-w*.5-SW*.1,y1);cx.fill();}
+    cx.restore();
+  }
+  // Distant silhouettes move more slowly than the foreground cliffs.
+  if(detail>.35&&top<4600){
+    cx.save();
+    for(const scene of DISTANT){
+      if(scene.d<top-180||scene.d>bot+180)continue;
+      const x=((scene.x*SW-CAM.cam*.035)%(SW+220)+SW+220)%(SW+220)-110;
+      const y=sy(scene.d), z=scene.s*detail;
+      cx.save();cx.translate(x,y);cx.scale(z,z);
+      cx.fillStyle='rgba(4,35,66,.19)';
+      if(scene.kind==='whale'){
+        cx.beginPath();cx.moveTo(-1.4,0);cx.quadraticCurveTo(-.8,-.55,.45,-.42);
+        cx.quadraticCurveTo(1.1,-.4,1.2,0);cx.quadraticCurveTo(1,.42,.15,.37);
+        cx.lineTo(-.2,.65);cx.lineTo(-.1,.25);cx.quadraticCurveTo(-.8,.18,-1.25,.05);
+        cx.lineTo(-1.7,-.35);cx.lineTo(-1.65,0);cx.lineTo(-1.9,.25);cx.closePath();cx.fill();
+      }else{
+        cx.beginPath();cx.moveTo(-1,0);cx.lineTo(1,0);cx.lineTo(.7,.35);cx.lineTo(-.7,.35);cx.closePath();cx.fill();
+        cx.fillRect(-.08,-.85,.06,.9);cx.beginPath();cx.moveTo(-.13,-.8);cx.lineTo(-.13,-.08);cx.lineTo(-.8,-.08);cx.closePath();cx.fill();
+      }
+      cx.restore();
+    }
     cx.restore();
   }
   // --- cliff walls ---
@@ -965,7 +1013,7 @@ function draw(dt){
   if(bot>FLOOR-50){const y=sy(FLOOR);const g=cx.createLinearGradient(0,y-30,0,y+60);g.addColorStop(0,'rgba(40,30,60,0)');g.addColorStop(.4,'#1b1a2e');g.addColorStop(1,'#0e0d1a');
     cx.fillStyle=g;cx.fillRect(0,y-30,SW,SH);drawChest(SW*.5,y,Math.max(detail,.4));}
   // ambient life
-  for(const a of LIFE){if(a.d<top-60||a.d>bot+60)continue;a.x+=a.v*dt*(REDUCED?.2:1);if(a.x>1.15)a.x=-.15;if(a.x<-.15)a.x=1.15;drawLife(a,a.x*SW,sy(a.d)+Math.sin(T*.8+a.ph)*6,detail);}
+  for(const a of LIFE){if(a.d<top-60||a.d>bot+60)continue;a.x+=a.v*dt*(REDUCED?0:1);if(a.x>1.15)a.x=-.15;if(a.x<-.15)a.x=1.15;drawLife(a,a.x*SW,sy(a.d)+Math.sin(T*.8+a.ph)*6,detail);}
   // depth facts and zone names
   cx.textBaseline='middle';
   if(detail>.45&&screen!=='home')FACTS.forEach(([d,txt],i)=>{if(d<top-20||d>bot+20)return;const y=sy(d),left=i%2===0,big=/^[A-Z]{3}/.test(txt);
@@ -985,7 +1033,13 @@ function draw(dt){
   if(G&&screen!=='home'){
     cx.strokeStyle='rgba(220,235,245,.55)';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(subX,Math.max(-5,surf));cx.lineTo(subX,subY-24*Math.max(detail,.5));cx.stroke();cx.lineWidth=1;
     drawSub(subX,subY,Math.max(detail,.5));
-    if(CFG.pearl&&PIMG[pearlMood].complete){const ps=44*Math.max(detail,.6);cx.drawImage(PIMG[pearlMood],subX+30*Math.max(detail,.6),subY-ps*.55+Math.sin(T*2)*4,ps,ps);}
+    if(CFG.pearl&&PIMG[pearlMood].complete&&PIMG[pearlMood].naturalWidth){
+      const ps=44*Math.max(detail,.6), follow=token?clamp(token.t/.4,0,1):0;
+      const px=lerp(subX+30*Math.max(detail,.6),SW*.5+30,follow);
+      const py=lerp(subY-ps*.55,token?sy(token.d)-ps*.5:subY-ps*.55,follow);
+      cx.save();cx.translate(px+ps/2,py+ps/2);cx.rotate(REDUCED?0:Math.sin(T*(phase==='reveal'?7:2))*.09);
+      cx.drawImage(PIMG[pearlMood],-ps/2,-ps/2+Math.sin(T*2)*3,ps,ps);cx.restore();
+    }
   }
   if(screen==='home')drawBoat(SW*.7,surf);
   // the falling lantern
@@ -993,23 +1047,45 @@ function draw(dt){
     token.t+=dt;const u=clamp(token.t/token.dur,0,1),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
     const d=lerp(token.from,token.to,e);token.d=d;CAM.follow=d;
     if(tierLines)TIERS.slice(0,6).forEach((t,i)=>{const ld=tierLines.base+t.pts*10*tierLines.mult;if(!token.crossed[i]&&d>=ld-1&&ld<=token.to+1){token.crossed[i]=1;SFX.tick(i);}});
-    if(Math.random()<.5)FX.push({x:SW*.5+(Math.random()-.5)*30,d:d-10,vx:(Math.random()-.5)*20,vy:-30-Math.random()*40,life:1,k:'b',r:1.5+Math.random()*3});
+    if(!REDUCED&&FX.length<70&&Math.random()<.65)FX.push({x:SW*.5+(Math.random()-.5)*30,d:d-10,vx:(Math.random()-.5)*20,vy:-30-Math.random()*40,life:1,k:'b',r:1.5+Math.random()*3});
     drawLantern(token.text,SW*.5,sy(d),token.col,1.1);
     if(u>=1){const f=token.done;token=null;CAM.follow=null;CAM.tcam=d;f&&f();}
+  }
+  if(impact){
+    impact.t+=dt;const u=clamp(impact.t/.85,0,1),y=sy(impact.d);
+    cx.save();cx.globalCompositeOperation='lighter';cx.globalAlpha=(1-u)*.65;
+    const g=cx.createRadialGradient(SW/2,y,1,SW/2,y,70+u*95);
+    g.addColorStop(0,impact.col);g.addColorStop(1,'transparent');cx.fillStyle=g;
+    cx.fillRect(0,y-170,SW,340);cx.strokeStyle=impact.col;cx.lineWidth=2;
+    for(let j=0;j<2;j++){cx.beginPath();cx.ellipse(SW/2,y,12+u*95+j*12,3+u*19+j*3,0,0,7);cx.stroke();}
+    cx.restore();if(u>=1)impact=null;
   }
   // creatures that came for the reveal
   for(let i=actors.length-1;i>=0;i--){const a=actors[i];a.t+=dt;a.x+=a.vx*dt;if(a.t>a.life){actors.splice(i,1);continue;}
     const y=sy(a.d)+Math.sin(a.t*2+a.ph)*10;cx.save();cx.globalAlpha=clamp(Math.min(a.t*2,(a.life-a.t)*1.5),0,1);
     drawCreature(cx,a.k,a.x,y,a.s,a.t,a.vx>0?1:-1);cx.restore();
-    if(a.k==='kimmion'&&Math.random()<.8)FX.push({x:a.x-(a.vx>0?1:-1)*a.s*1.3,d:a.d+(Math.random()-.5)*30/Z,vx:-(a.vx>0?1:-1)*(30+Math.random()*30),vy:(Math.random()-.5)*20,life:1,k:'s',r:1.5+Math.random()*2.5});}
+    if(a.k==='kimmion'&&!REDUCED&&FX.length<70&&Math.random()<.8)FX.push({x:a.x-(a.vx>0?1:-1)*a.s*1.3,d:a.d+(Math.random()-.5)*30/Z,vx:-(a.vx>0?1:-1)*(30+Math.random()*30),vy:(Math.random()-.5)*20,life:1,k:'s',r:1.5+Math.random()*2.5});}
+  // The rarest find pauses in the open water between the prompt and the answer card.
+  if(heroReveal){
+    heroReveal.t+=dt;const u=clamp(heroReveal.t/3.2,0,1),a=clamp(Math.min(u*6,(1-u)*5),0,1);
+    const x=SW*.5+Math.sin(u*5)*SW*.08,y=heroReveal.y+Math.sin(T*2)*3;
+    cx.save();cx.globalAlpha=a;
+    const g=cx.createRadialGradient(x,y,2,x,y,85);g.addColorStop(0,'rgba(255,220,130,.4)');g.addColorStop(1,'rgba(255,220,130,0)');
+    cx.fillStyle=g;cx.fillRect(x-85,y-85,170,170);
+    drawCreature(cx,'kimmion',x,y,Math.min(62,SW*.16),T,1);
+    if(!REDUCED)for(let i=0;i<8;i++){const q=(u*2+i/8)%1;
+      cx.fillStyle='rgba(255,225,145,'+(1-q)*.8+')';cx.beginPath();
+      cx.arc(x-35-q*75,y+Math.sin(i*2+T)*12*q,1+(1-q)*2,0,7);cx.fill();}
+    cx.restore();if(u>=1)heroReveal=null;
+  }
   // bubbles and sparkles
   for(let i=FX.length-1;i>=0;i--){const f=FX[i];f.life-=dt*(f.k==='s'?1.1:.6);if(f.life<=0){FX.splice(i,1);continue;}
     f.x+=f.vx*dt;f.d+=f.vy*dt/Z;if(f.k==='b')f.vy-=20*dt;const y=sy(f.d);
-    if(f.k==='s'){cx.save();cx.globalCompositeOperation='lighter';cx.globalAlpha=f.life;cx.fillStyle='#ffd36e';cx.shadowColor='#ffd36e';cx.shadowBlur=10;cx.beginPath();cx.arc(f.x,y,f.r,0,7);cx.fill();cx.restore();}
+    if(f.k==='s'){cx.save();cx.globalCompositeOperation='lighter';cx.globalAlpha=f.life;cx.fillStyle='#ffd36e';cx.shadowColor='#ffd36e';cx.shadowBlur=LOWFX?0:6;cx.beginPath();cx.arc(f.x,y,f.r,0,7);cx.fill();cx.restore();}
     else{cx.strokeStyle='rgba(230,250,255,'+f.life*.8+')';cx.beginPath();cx.arc(f.x,y,f.r,0,7);cx.stroke();}}
   // marine snow drifts up past the camera as the dive goes down
   const deep=clamp(top/2500,0,1);
-  if(surf<SH)for(const s of SNOW){s.y+=(s.v*dt*(REDUCED?.3:1))-dCam*Z/SH*.85;if(s.y>1.05)s.y=-.05;if(s.y<-.05)s.y=1.05;const y=s.y*SH;if(y<surf)continue;
+  if(surf<SH)for(const s of SNOW){s.y+=(s.v*dt*(REDUCED?0:1))-dCam*Z/SH*.85;if(s.y>1.05)s.y=-.05;if(s.y<-.05)s.y=1.05;const y=s.y*SH;if(y<surf)continue;
     cx.fillStyle='rgba(220,240,255,'+(.1+.35*deep)+')';cx.beginPath();cx.arc(s.x*SW+Math.sin(T*.5+s.ph)*8,y,s.r,0,7);cx.fill();}
   // surface waves
   if(surf>-20&&surf<SH+20){cx.fillStyle='rgba(255,255,255,.55)';cx.beginPath();cx.moveTo(0,surf);
@@ -1091,7 +1167,7 @@ function drawLife(a,x,y,detail){
   else if(a.k==='jelly'){drawCreature(cx,'jelly',x,y,s*1.4,T+a.ph,1,a.c,.5);}
   else if(a.k==='lantern'){cx.fillStyle='rgba(30,40,70,.9)';fishShape(x,y,s,dir);cx.save();cx.globalCompositeOperation='lighter';cx.fillStyle='#7ff7ff';for(let i=0;i<3;i++){cx.beginPath();cx.arc(x+dir*(s*.4-i*s*.35),y+s*.25,1.4,0,7);cx.fill();}cx.restore();}
   else if(a.k==='angler'){drawCreature(cx,'angler',x,y,s,T+a.ph,dir,null,.8);}
-  else if(a.k==='glow'){const al=.4+.6*Math.abs(Math.sin(T*.8+a.ph));cx.save();cx.globalCompositeOperation='lighter';cx.globalAlpha=al;cx.fillStyle=a.c;cx.shadowColor=a.c;cx.shadowBlur=8;cx.beginPath();cx.arc(x,y,a.s,0,7);cx.fill();cx.restore();}
+  else if(a.k==='glow'){const al=.4+.6*Math.abs(Math.sin(T*.8+a.ph));cx.save();cx.globalCompositeOperation='lighter';cx.globalAlpha=al;cx.fillStyle=a.c;cx.shadowColor=a.c;cx.shadowBlur=LOWFX?0:5;cx.beginPath();cx.arc(x,y,a.s,0,7);cx.fill();cx.restore();}
 }
 function fishShape(x,y,s,dir){cx.beginPath();cx.ellipse(x,y,s,s*.45,0,0,7);cx.moveTo(x-dir*s*.8,y);cx.lineTo(x-dir*s*1.5,y-s*.45);cx.lineTo(x-dir*s*1.5,y+s*.45);cx.fill();}
 
@@ -1101,13 +1177,14 @@ function fishShape(x,y,s,dir){cx.beginPath();cx.ellipse(x,y,s,s*.45,0,0,7);cx.mo
 function drawCreature(c,k,x,y,s,t,dir,col,alpha){
   c.save();c.translate(x,y);if(dir<0)c.scale(-1,1);if(alpha!=null)c.globalAlpha*=alpha;
   const fill=f=>{c.fillStyle=f;c.fill();};
-  const eye=(ex,ey,r)=>{c.fillStyle='#fff';c.beginPath();c.arc(ex,ey,r,0,7);c.fill();c.fillStyle='#10202e';c.beginPath();c.arc(ex+r*.25,ey,r*.55,0,7);c.fill();};
+  const eye=(ex,ey,r)=>{c.fillStyle='#fff';c.beginPath();c.arc(ex,ey,r,0,7);c.fill();c.fillStyle='#10202e';c.beginPath();c.arc(ex+r*.25,ey,r*.55,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(ex+r*.38,ey-r*.25,r*.18,0,7);c.fill();};
+  const glaze=(top,mid,low)=>{const g=c.createLinearGradient(0,-s*.45,0,s*.45);g.addColorStop(0,top);g.addColorStop(.48,mid);g.addColorStop(1,low);return g;};
   if(k==='sardines'){for(let i=0;i<5;i++){c.save();c.translate((i%3)*s*.9-s,(i-2)*s*.32+Math.sin(t*3+i)*2);
       const g=c.createLinearGradient(0,-s*.2,0,s*.2);g.addColorStop(0,'#5c8fb8');g.addColorStop(1,'#e6f4ff');c.fillStyle=g;
       c.beginPath();c.ellipse(0,0,s*.5,s*.15,0,0,7);c.moveTo(-s*.4,0);c.lineTo(-s*.7,-s*.17);c.lineTo(-s*.7,s*.17);c.fill();c.fillStyle='#10202e';c.beginPath();c.arc(s*.32,-s*.03,s*.04,0,7);c.fill();c.restore();}}
   else if(k==='clownfish'){const w=Math.sin(t*8)*.15,bands=[[.22,.11],[-.12,.1],[-.42,.08]];
     c.beginPath();c.moveTo(-s*.5,0);c.lineTo(-s*.85,-s*.28+w*s);c.lineTo(-s*.8,s*.3+w*s);c.closePath();fill('#ff8a2a');
-    c.beginPath();c.ellipse(0,0,s*.55,s*.33,0,0,7);fill('#ff8a2a');
+    c.beginPath();c.ellipse(0,0,s*.55,s*.33,0,0,7);fill(glaze('#d95117','#ff9138','#ffd894'));
     c.save();c.beginPath();c.ellipse(0,0,s*.55,s*.33,0,0,7);c.clip();c.fillStyle='#fff';bands.forEach(([bx,bw])=>c.fillRect(s*bx-s*bw/2,-s,s*bw,s*2));
     c.strokeStyle='#1a1a1a';c.lineWidth=s*.025;bands.forEach(([bx,bw])=>c.strokeRect(s*bx-s*bw/2,-s,s*bw,s*2));c.restore();
     c.beginPath();c.ellipse(0,-s*.32,s*.2,s*.08,0,0,7);fill('#ff8a2a');eye(s*.36,-s*.06,s*.08);}
@@ -1119,21 +1196,21 @@ function drawCreature(c,k,x,y,s,t,dir,col,alpha){
   else if(k==='turtle'){const f=Math.sin(t*3)*.5;
     c.fillStyle='#7cc58a';[[s*.25,-s*.28,-.6+f],[s*.25,s*.28,.6-f],[-s*.35,-s*.22,-.4-f*.5],[-s*.35,s*.22,.4+f*.5]].forEach(([fx,fy,a])=>{c.save();c.translate(fx,fy);c.rotate(a);c.beginPath();c.ellipse(0,0,s*.26,s*.08,0,0,7);c.fill();c.restore();});
     c.beginPath();c.ellipse(s*.55,0,s*.16,s*.12,0,0,7);fill('#7cc58a');eye(s*.62,-s*.04,s*.04);
-    c.beginPath();c.ellipse(0,0,s*.48,s*.34,0,0,7);fill('#4f8a55');c.strokeStyle='#2f5e36';c.lineWidth=s*.03;
+    c.beginPath();c.ellipse(0,0,s*.48,s*.34,0,0,7);fill(glaze('#a5c879','#598d55','#315d46'));c.strokeStyle='#2f5e36';c.lineWidth=s*.03;
     c.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3;c.lineTo(Math.cos(a)*s*.16,Math.sin(a)*s*.14);}c.closePath();c.stroke();
     for(let i=0;i<6;i++){const a=i*Math.PI/3;c.beginPath();c.moveTo(Math.cos(a)*s*.16,Math.sin(a)*s*.14);c.lineTo(Math.cos(a)*s*.44,Math.sin(a)*s*.31);c.stroke();}}
   else if(k==='jelly'){const p=Math.sin(t*2.4)*.08;col=col||'#bfa8ff';
     c.save();c.globalCompositeOperation='lighter';const g=c.createRadialGradient(0,-s*.1,1,0,-s*.1,s*.8);g.addColorStop(0,col+'88');g.addColorStop(1,col+'00');c.fillStyle=g;c.beginPath();c.arc(0,-s*.1,s*.8,0,7);c.fill();c.restore();
     c.strokeStyle=col;c.globalAlpha*=.8;c.lineWidth=Math.max(1,s*.04);for(let i=0;i<5;i++){c.beginPath();const bx=(i-2)*s*.14;c.moveTo(bx,0);for(let j=1;j<=8;j++)c.lineTo(bx+Math.sin(t*2+j*.8+i)*s*.07,j*s*.11);c.stroke();}
-    c.beginPath();c.ellipse(0,0,s*(.45+p),s*(.36-p),0,Math.PI,0);c.quadraticCurveTo(0,s*.1,-s*(.45+p),0);c.fillStyle=col;c.fill();
+    c.beginPath();c.ellipse(0,0,s*(.45+p),s*(.36-p),0,Math.PI,0);c.quadraticCurveTo(0,s*.1,-s*(.45+p),0);c.fillStyle=glaze('#f0eaff',col,'#7771bb');c.fill();
     c.fillStyle='rgba(255,255,255,.4)';c.beginPath();c.ellipse(-s*.12,-s*.2,s*.12,s*.06,-.4,0,7);c.fill();}
   else if(k==='lanternfish'){c.beginPath();c.ellipse(0,0,s*.5,s*.2,0,0,7);c.moveTo(-s*.4,0);c.lineTo(-s*.7,-s*.2);c.lineTo(-s*.7,s*.2);fill('#3a4a7a');eye(s*.3,-s*.03,s*.08);
-    c.save();c.globalCompositeOperation='lighter';c.fillStyle='#7ff7ff';c.shadowColor='#7ff7ff';c.shadowBlur=8;for(let i=0;i<5;i++){c.beginPath();c.arc(s*.25-i*s*.15,s*.1,s*.035,0,7);c.fill();}c.restore();}
+    c.save();c.globalCompositeOperation='lighter';c.fillStyle='#7ff7ff';c.shadowColor='#7ff7ff';c.shadowBlur=LOWFX?0:5;for(let i=0;i<5;i++){c.beginPath();c.arc(s*.25-i*s*.15,s*.1,s*.035,0,7);c.fill();}c.restore();}
   else if(k==='angler'){
     c.strokeStyle='#6a5a7a';c.lineWidth=s*.05;c.beginPath();c.moveTo(s*.2,-s*.38);c.quadraticCurveTo(s*.55,-s*.9,s*.85,-s*.55);c.stroke();
     c.save();c.globalCompositeOperation='lighter';const lg=c.createRadialGradient(s*.85,-s*.52,1,s*.85,-s*.52,s*.5);lg.addColorStop(0,'rgba(220,255,200,.95)');lg.addColorStop(.3,'rgba(150,255,190,.45)');lg.addColorStop(1,'rgba(150,255,190,0)');
     c.fillStyle=lg;c.beginPath();c.arc(s*.85,-s*.52,s*.5,0,7);c.fill();c.restore();
-    c.beginPath();c.ellipse(0,0,s*.55,s*.42,0,0,7);c.moveTo(-s*.45,0);c.lineTo(-s*.85,-s*.3+Math.sin(t*4)*s*.06);c.lineTo(-s*.85,s*.3+Math.sin(t*4)*s*.06);fill('#4a3d66');
+    c.beginPath();c.ellipse(0,0,s*.55,s*.42,0,0,7);c.moveTo(-s*.45,0);c.lineTo(-s*.85,-s*.3+Math.sin(t*4)*s*.06);c.lineTo(-s*.85,s*.3+Math.sin(t*4)*s*.06);fill(glaze('#87759e','#514469','#28213e'));
     c.beginPath();c.moveTo(s*.55,-s*.05);c.lineTo(s*.12,s*.08);c.lineTo(s*.5,s*.28);fill('#0b0812');
     c.fillStyle='#f4f0e6';for(let i=0;i<4;i++){c.beginPath();c.moveTo(s*(.48-i*.09),-s*.03);c.lineTo(s*(.45-i*.09),s*.07);c.lineTo(s*(.42-i*.09),-s*.02);c.fill();c.beginPath();c.moveTo(s*(.46-i*.09),s*.24);c.lineTo(s*(.43-i*.09),s*.13);c.lineTo(s*(.4-i*.09),s*.22);c.fill();}
     eye(s*.28,-s*.18,s*.07);}
@@ -1156,6 +1233,13 @@ function drawCreature(c,k,x,y,s,t,dir,col,alpha){
     const N=22;for(let i=N;i>=0;i--){const u=i/N,px=s*.6-u*s*2.2,py=Math.sin(t*3-u*6)*s*.28*u,r=s*(.2*(1-u*.8));
       c.fillStyle=`hsl(${44-u*20},100%,${62+u*10}%)`;c.beginPath();c.arc(px,py,r,0,7);c.fill();
       if(i%4===2){c.fillStyle='rgba(255,150,190,.85)';c.beginPath();c.moveTo(px,py-r*.6);c.lineTo(px-r*1.2,py-r*2.2);c.lineTo(px+r*.6,py-r*.8);c.fill();}}
+    c.strokeStyle='rgba(255,247,196,.85)';c.lineWidth=s*.018;
+    for(let i=2;i<18;i++){const u=i/22,px=s*.6-u*s*2.2,py=Math.sin(t*3-u*6)*s*.28*u;
+      c.beginPath();c.arc(px,py,s*.085*(1-u*.7),-.9,1.1);c.stroke();}
+    c.fillStyle='#ffa3c8';c.beginPath();c.moveTo(s*.35,s*.08);
+    c.quadraticCurveTo(s*.15,s*.5,-s*.18,s*.45);c.quadraticCurveTo(s*.03,s*.16,s*.35,s*.08);c.fill();
+    c.strokeStyle='#fff0ad';c.lineWidth=s*.023;
+    for(const h of [-1,1]){c.beginPath();c.moveTo(s*.63,-s*.1);c.quadraticCurveTo(s*.55,-s*.38,s*(.38+h*.12),-s*(.54+h*.07));c.stroke();}
     c.fillStyle='#ffe7a6';c.beginPath();c.ellipse(s*.75,0,s*.28,s*.18,0,0,7);c.fill();
     c.fillStyle='#ff8fb5';c.beginPath();c.moveTo(s*.6,-s*.14);c.quadraticCurveTo(s*.5,-s*.5,s*.3,-s*.48);c.quadraticCurveTo(s*.55,-s*.3,s*.55,-s*.12);c.fill();
     c.strokeStyle='#ffe7a6';c.lineWidth=s*.025;c.beginPath();c.moveTo(s*1,s*.02);c.quadraticCurveTo(s*1.2,s*.2+Math.sin(t*4)*s*.05,s*1.3,s*.1);c.stroke();
@@ -1375,23 +1459,27 @@ function commit(r,why){
   const to=from+metres(r);
   if(r.t<0){finishReveal(r,why,from,to);return;}
   tierLines={base:from,mult:anch?2:1};
-  token={text:title(r.show),from,to,d:from,t:0,dur:REDUCED?.3:1.1+Math.min(1.6,(to-from)/700),col:tierOf(r.t).c,crossed:[],done:()=>finishReveal(r,why,from,to)};
+  token={text:title(r.show),from,to,d:from,t:0,dur:REDUCED?.01:1.1+Math.min(1.6,(to-from)/700),col:tierOf(r.t).c,crossed:[],done:()=>finishReveal(r,why,from,to)};
   CAM.tZ=zPlay();CAM.tY0=.52;
 }
 function finishReveal(r,why,from,to){
   if(!G)return;
-  phase='reveal';const T0=tierOf(r.t),p=BANK[BYTEXT.get(r.p)],i=G.res.length-1;
+  phase='reveal';tierLines=null;if(!REDUCED&&r.t>=0)impact={t:0,d:to,col:tierOf(r.t).c};const T0=tierOf(r.t),p=BANK[BYTEXT.get(r.p)],i=G.res.length-1;
   lanterns.push({text:r.t<0?'—':title(r.show),d:to,col:T0.c,side:i%2});
   SUB.td=to;CAM.follow=null;CAM.tcam=to;CAM.tY0=.42;paintHud();
   // the creature for this depth swims in
   if(r.t>=0){const k=T0.cr,dir=Math.random()<.5?1:-1,s=k==='kimmion'?46:k==='sardines'?24:k==='angler'?34:30;
-    actors.push({k,d:to+(k==='kimmion'?0:55/CAM.Z),x:dir>0?-90:SW+90,vx:dir*(SW+180)/(k==='kimmion'?3.2:4.4),t:0,life:k==='kimmion'?3.4:4.6,s,ph:Math.random()*6});
+    if(k!=='kimmion')actors.push({k,d:to+(k==='kimmion'?0:55/CAM.Z),x:dir>0?-90:SW+90,vx:dir*(SW+180)/(k==='kimmion'?3.2:4.4),t:0,life:k==='kimmion'?3.4:4.6,s,ph:Math.random()*6});
     SFX.ping();setTimeout(()=>SFX.tier(r.t),180);buzz(r.t>=4?[30,60,30,60,40]:25);
-    if(r.t>=4)for(let j=0;j<(r.t===5?60:30);j++)FX.push({x:SW*.5+(Math.random()-.5)*60,d:to,vx:(Math.random()-.5)*160,vy:-60-Math.random()*140,life:1,k:r.t===5?'s':'b',r:1.5+Math.random()*3});
+    if(!REDUCED&&r.t>=4)for(let j=0;j<(r.t===5?60:30);j++)FX.push({x:SW*.5+(Math.random()-.5)*60,d:to,vx:(Math.random()-.5)*160,vy:-60-Math.random()*140,life:1,k:r.t===5?'s':'b',r:1.5+Math.random()*3});
   }else SFX.miss();
   // the reveal card: what it was worth, the sonar ladder, and Pearl's own answer
   panel('pReveal');
-  const b=$('#rBadge');b.textContent=T0.name;b.style.background=T0.c;
+  if(r.t===5){
+    const top=$('#pCard').getBoundingClientRect().bottom, bottom=$('#pReveal').getBoundingClientRect().top;
+    if(!REDUCED)heroReveal={t:0,y:(top+bottom)/2};
+  }
+  const b=$('#rBadge');b.textContent=T0.name;b.style.background=T0.c;b.classList.remove('stamp');void b.offsetWidth;b.classList.add('stamp');
   $('#rSaid').innerHTML=r.t<0?(why==='pass'?'Passed':'Out of time'):esc(title(r.show))+(r.fixed&&norm(r.said)!==norm(r.show)?`<small>auto-corrected from “${esc(r.said)}”</small>`:r.how&&r.how!=='vouched'?`<small>checked on ${esc(r.how)}</small>`:'');
   $('#rPts').textContent=r.t<0?'0 m':'+'+fmt(to-from)+' m'+(r.anch?' ⚓':'');
   const rows=[5,4,3,2,1,0].map(t=>{const T=TIERS[t],as=answers(p,t).filter(a=>norm(a)!==norm(r.a||''));const me=r.t===t;
@@ -1437,6 +1525,13 @@ function results(){
   $('#tTitle').textContent=label();
   $('#tBig').textContent=fmt(m)+' m';$('#tRank').textContent=rankFor(m);
   $('#tSub').textContent=(G.newBest?'NEW DEEPEST DIVE · ':'')+(G.mode==='daily'?'DAY STREAK '+(STATS.streak||0):'DEEPEST '+fmt(STATS.best||0)+' M');
+  const points=[[12,12]], spanDepth=Math.max(1,m);
+  G.res.forEach((r,i)=>points.push([12+(i+1)*40,12+52*depthAfter(i)/spanDepth]));
+  const path=points.map(([x,y],i)=>(i?'L':'M')+x+' '+y).join(' ');
+  $('#diveProfile').innerHTML='<svg viewBox="0 0 304 80" role="img" aria-label="Depth increases across seven rounds"><defs><linearGradient id="profileFill" x2="0" y2="1"><stop stop-color="#48e0bc" stop-opacity=".55"/><stop offset="1" stop-color="#48e0bc" stop-opacity=".05"/></linearGradient></defs>'+
+    '<path d="M12 12 H292 M12 38 H292 M12 64 H292" stroke="#bceafa" stroke-opacity=".22" stroke-dasharray="3 4"/>'+
+    '<path d="'+path+' L292 12 Z" fill="url(#profileFill)"/><path d="'+path+'" stroke="#48e0bc" stroke-width="3" fill="none" stroke-linejoin="round"/>'+
+    points.slice(1).map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+tierOf(G.res[i].t).c+'"/>').join('')+'</svg>';
   const vs=store.get('kmn.vs',null),vsOn=vs&&vs.no===G.no&&G.mode!=='free';
   $('#tDuel').innerHTML=`<div><b>${fmt(m)} m</b><span>${esc((CFG.name||'YOU').toUpperCase())}</span></div><i>vs</i><div><b>${fmt(vsOn?vs.m:pm)} m</b><span>${vsOn?esc(vs.name.toUpperCase()):'PEARL'}</span></div>`;
   $('#tRows').innerHTML=G.list.map((t,i)=>{const r=G.res[i]||{t:-1},T=tierOf(r.t);
@@ -1464,6 +1559,9 @@ function shareImage(){
     x.fillStyle=T.c;rrect(x,150,y,Math.min(780,w),68,24);x.fill();
     x.textAlign='left';x.font='800 32px Nunito, system-ui';x.fillStyle=w>330?'#06142a':'#fff';x.fillText(T.name,w>330?175:170+w,y+46);
     x.textAlign='right';x.fillStyle='#fff';x.fillText(fmt(metres(r))+' m'+(r.anch?' ⚓':''),910,y+46);});
+  x.strokeStyle='#5fe0c2';x.lineWidth=5;x.beginPath();x.moveTo(150,1160);
+  G.res.forEach((r,i)=>x.lineTo(150+(i+1)*780/7,1160+Math.min(45,depthAfter(i)/Math.max(m,1)*45)));
+  x.stroke();
   const best=G.res.reduce((a,r)=>r.t<0?a:(a<0?r.t:(r.t===6?(a>=4?a:6):(a===6?(r.t>=4?r.t:6):Math.max(a,r.t)))),-1);
   if(best>=0)drawCreature(x,tierOf(best).cr,W/2,1190,best===5?100:80,1,1);
   x.textAlign='center';x.font='800 30px Nunito, system-ui';x.fillStyle='rgba(220,240,255,.75)';x.fillText("Kim's Game Center",W/2,H-34);
@@ -1548,6 +1646,14 @@ function drawTank(dt){
   tx.save();tx.globalCompositeOperation='lighter';for(let i=0;i<4;i++){const x=w*(.15+i*.25)+Math.sin(T*.3+i)*20;const rg=tx.createLinearGradient(0,0,0,h);rg.addColorStop(0,'rgba(220,250,255,.12)');rg.addColorStop(1,'rgba(220,250,255,0)');tx.fillStyle=rg;tx.beginPath();tx.moveTo(x-10,0);tx.lineTo(x+14,0);tx.lineTo(x+40,h);tx.lineTo(x-20,h);tx.fill();}tx.restore();
   tx.fillStyle='#d8c08a';tx.beginPath();tx.moveTo(0,h);for(let x=0;x<=w;x+=10)tx.lineTo(x,h-16-Math.sin(x*.05)*5);tx.lineTo(w,h);tx.fill();
   for(let i=0;i<6;i++){const x=w*(.08+i*.17);tx.strokeStyle='rgba(60,150,80,.8)';tx.lineWidth=4;tx.lineCap='round';tx.beginPath();tx.moveTo(x,h-14);for(let j=1;j<8;j++)tx.lineTo(x+Math.sin(T+j*.6+i)*6,h-14-j*12);tx.stroke();}
+  for(let i=0;i<5;i++){
+    const x=w*(.08+i*.21),y=h-15;tx.save();tx.translate(x,y);
+    tx.strokeStyle=['#ff897c','#ffbf69','#d891f5'][i%3];tx.lineWidth=4;tx.lineCap='round';
+    for(let j=-2;j<=2;j++){const dx=j*8,dy=26+(2-Math.abs(j))*11;
+      tx.beginPath();tx.moveTo(0,0);tx.quadraticCurveTo(dx,-dy*.4,dx*1.2,-dy);tx.stroke();
+      tx.beginPath();tx.moveTo(dx*.7,-dy*.55);tx.lineTo(dx*1.5+3,-dy*.8);tx.stroke();}
+    tx.restore();
+  }
   for(const f of fishes){f.x+=f.v*dt;if(f.x<-40)f.v=Math.abs(f.v);if(f.x>w+40)f.v=-Math.abs(f.v);
     const s=f.k==='kimmion'?24:f.k==='whale'?36:f.k==='sardines'?20:24;drawCreature(tx,f.k,f.x,f.y+Math.sin(T+f.ph)*6,s,T+f.ph,f.v>0?1:-1);}
   if(!fishes.length){tx.fillStyle='rgba(255,255,255,.7)';tx.font='800 14px Nunito, system-ui';tx.textAlign='center';tx.fillText('Your reef is waiting for its first fish',w/2,h/2);}

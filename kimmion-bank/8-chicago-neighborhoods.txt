@@ -1,0 +1,31 @@
+# Name a Chicago-area deli or diner @chicago
+1: Manny's; Lou Mitchell's; Kasama; The Original Pancake House; Ann Sather; Eleven City Diner
+2: The Bagel; Kaufman's; Walker Bros; Golden Nugget; Palace Grill; The Grill on the Alley
+3: Valois; Tempo Cafe; Little Goat Diner; Diner Grill; White Palace Grill; Hollywood Grill
+4: Huck Finn Restaurant; Nookies; Yolk; Wildberry Pancakes and Cafe; Kanela Breakfast Club; Batter and Berries
+5: The Breakfast Club and Grill; Meli Cafe; Beatrix; Dove's Luncheonette; S&G Restaurant; Jeri's Grill
+6: Alps East; Bryn Mawr Breakfast Club; Alexander's Restaurant; Stax Cafe; Dapper's East; The Alps; Irving's for Red Hot Lovers
+
+# Name a Chicago L line or stop @chicago
+1: Red Line; Blue Line; Brown Line; Green Line; Purple Line; Pink Line; Orange Line
+2: Yellow Line; State and Lake; Clark and Lake; Chicago; Belmont; Jackson; Roosevelt
+3: Fullerton; Damen; Western; Addison; Clark and Division; Grand; Washington
+4: Monroe; Adams and Wabash; Merchandise Mart; Washington Wabash; Southport; Diversey; Armitage
+5: Sedgwick; LaSalle; Quincy; Harold Washington Library; Morgan; Ashland; Howard
+6: Linden; Dempster; Kostner; Kedzie; Pulaski; Cermak McCormick Place; Oakton Skokie
+
+# Name a Chicago beach @chicago
+1: North Avenue Beach; Oak Street Beach; Montrose Beach; Foster Beach; 12th Street Beach
+2: Margaret T Burroughs Beach|31st Street Beach; 63rd Street Beach; Ohio Street Beach; Rainbow Beach; 57th Street Beach
+3: Loyola Beach; Osterman Beach|Kathy Osterman Beach; Leone Beach; Oakwood Beach; South Shore Beach
+4: Hartigan Beach; Juneway Beach; Rogers Beach; Howard Beach; Calumet Beach
+5: Lane Beach; North Shore Beach; Marion Mahony Griffin Beach
+6: Fargo Beach; Helen Doria Beach; Tobey Prinz Beach; Humboldt Beach
+
+# Name a North Shore town near Chicago @chicago
+1: Evanston; Wilmette; Winnetka; Glencoe; Highland Park; Lake Forest; Northbrook
+2: Deerfield; Kenilworth; Lake Zurich
+3: Lake Bluff; Highwood; Glenview; Skokie; Morton Grove; Lincolnwood; Northfield
+4: Bannockburn; Riverwoods; Lincolnshire; Buffalo Grove; Wheeling
+5: Vernon Hills; Long Grove; Deer Park; Kildeer; Mettawa; Prairie View; Fort Sheridan
+6: Niles; Golf; Lake Villa; Hawthorn Woods
