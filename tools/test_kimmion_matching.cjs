@@ -25,11 +25,32 @@ for(const p of bank){
  ctx.chart(p);
  for(const f of p.forms)assert.equal(ctx.match(f.k,p)?.a,f.v.a,f.k);
 }
+for(const [part,guesses] of [
+ ['famous author',['Blume','Judy Blume','Patterson','Wiesel']],
+ ["that's purple",['purple grapes','eggplant']],
+ ['in a garage',['Porsche','a red Porsche 911','my Porsche','Porsche 911 turbo']],
+ ['historical document',['the Bible','Holy Bible','Torah','Torah scroll','Tanakh','Sefer Torah']],
+ ["find in a kitchen",['spork','a plastic spork','a silver fork','matzah ball soup']],
+ ['farm animal',['baby goat','cow']],
+ ['animal found in Africa',['African lion','giraffe']],
+ ['musical instrument',['violin','oboe']],
+ ['in a refrigerator',['lox','hummus']],
+ ['in a bakery',['babka','challah']],
+ ["grandmother's kitchen",['spork','kugel']],
+ ['food served at a Jewish celebration',['kugel','brisket']]
+]){
+ const p=find(part);
+ assert.ok(p.answerCount>=200,p.text+' '+p.answerCount);
+ for(const guess of guesses)assert.ok(ctx.match(guess,p)?.exact,p.text+': '+guess);
+}
+assert.equal(ctx.match('a red Porsche and a giraffe',find('in a garage')),null);
+assert.equal(ctx.match('Torah',find('in a garage')),null);
+assert.equal(ctx.match('Porsche',find('historical document')),null);
 (async()=>{
  const p=find('type of cheese');let calls=0;
- ctx.getJSON=async url=>{calls++;assert.match(url,/srlimit=150/);return {query:{search:Array.from({length:150},(_,i)=>({title:'Example '+i}))}}};
+ ctx.getJSON=async url=>{calls++;assert.match(url,/srlimit=200/);return {query:{search:Array.from({length:200},(_,i)=>({title:'Example '+i}))}}};
  await ctx.warmAnswers(p);await ctx.warmAnswers(p);
- assert.equal(calls,1);assert.equal(vm.runInContext("leads.get(BANK[2]).size",ctx),150);
+ assert.equal(calls,1);assert.equal(vm.runInContext("leads.get(BANK[2]).size",ctx),200);
  assert.equal(ctx.match('Example 99',p),null);
  ctx.getJSON=async()=>({query:{pages:{1:{ns:0,title:'Oboe',extract:'The oboe is a woodwind instrument.',categories:[{title:'Category:Woodwind instruments'}]}}}});
  assert.equal((await ctx.onlineCheck('oboe',strings)).ok,false);
@@ -49,3 +70,6 @@ assert.equal(ctx.match('violn',strings).near,true);
 assert.equal(ctx.match('violin',strings).t,0);
 assert.equal(ctx.match('zzzzzzzy',{tiers:[Array.from({length:100},(_,i)=>'choice'+i).concat('zzzzzzzz').join(';')]}),null);
 assert.doesNotMatch(html,/It counts|honorOrRetry|G\.honor/);
+for(const [topic,guess] of [['type of cheese','cheddar cheese'],['kind of cookie','chocolate chip cookie'],['type of whale','humpback'],['synagogue service','Torah scroll'],['associated with Hanukkah','Chanukah candles'],['food served at a Passover seder','matzah']]){
+ assert.ok(ctx.match(guess,find(topic))?.exact,guess);
+}

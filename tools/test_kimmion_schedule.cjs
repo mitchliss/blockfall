@@ -100,3 +100,18 @@ for(let month=0;month<24;month++){
   }
 }
 console.log('Actual daily deals, duplicate topics and exhausted reserves passed.');
+// A stale tab resumes after another dive has used one of its pending questions.
+data.clear();
+const list=Array.from(run('dailyPrompts(dayIndex())'));
+ctx.game={mode:'daily',list:list.slice(),res:[{p:list[0],t:2}]};
+data.set('kmn.daily',ctx.game);
+data.set('kmn.log',[{day:'2026-12-18',playedOn:run('dayKey()'),res:[{p:list[0]},{p:list[1]}]}]);
+assert.deepEqual(Array.from(run('refreshPending(game)')),[1]);
+assert.equal(ctx.game.list[0],list[0]);
+assert.ok(!list.includes(ctx.game.list[1]));
+assert.equal(new Set(ctx.game.list).size,7);
+assert.deepEqual(Array.from(run('refreshPending(game)')),[]);
+assert.ok(!ctx.game.list.includes(run('replacementFor(game)')));
+ctx.game.mode='archive';ctx.game.list=list;
+assert.deepEqual(Array.from(run('refreshPending(game)')),[]);
+console.log('Saved progress, updated history and archive replay passed.');

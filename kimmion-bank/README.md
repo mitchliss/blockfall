@@ -55,3 +55,25 @@ Daily replacements use unassigned questions first, followed by unused past
 slots and the free reserve. If seven fresh questions are unavailable, a new
 dive won't start. Resuming or replaying a dive keeps its original questions.
 History is local to this browser.
+
+## Creative answers and repeat handling in v7.21
+
+The December 19 daily set has over 200 entries per question before aliases.
+The expanded lists include named products, breeds, prepared foods and historical
+texts. Tiers are editorial estimates. Reference lists include the
+[National Archives milestone documents](https://www.archives.gov/milestone-documents/list),
+[Library of Congress Hebrew book exhibition](https://loc.gov/exhibits/words-like-sapphires/people-of-the-book.html)
+and [Livestock Conservancy breed directory](https://livestockconservancy.org/heritage-breeds/).
+
+The online search target is now 200 candidates, including local entries.
+A candidate still requires verification. This is a target, not a minimum number
+of valid answers. Spelling suggestions remain limited to the top 100.
+Some charts allow a unique surname, an optional category word, or familiar
+descriptors before a complete listed answer.
+
+A resumed dive checks unanswered slots against completed games on this browser.
+Future slots also check recently displayed questions. The log records the actual
+play date separately from the archive date. When an unused replacement exists,
+“Seen this?” switches one question per daily or free dive without resetting the
+clock or double-depth selection. The replacement respects the selected theme.
+Archive replay and completed results stay unchanged.
