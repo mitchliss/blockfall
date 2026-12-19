@@ -71,3 +71,32 @@ assert.ok(!run('freshDaily(1)').includes(shoes));
 now=new Date(2027,0,1,12).getTime();
 assert.equal(run('playedThisMonth().size'),0);
 console.log('History across upgrades and abandoned dives passed.');
+// More collisions than the six spare prompts in a 31-day month.
+data.clear();
+const firstDay=Array.from(run('dailyPrompts(dayIndex())'));
+data.set('kmn.freeMonth',{month:'2027-01',prompts:firstDay});
+const replacement=Array.from(run('freshDaily(dayIndex())'));
+assert.equal(new Set(replacement).size,7);
+assert.ok(replacement.every(t=>!firstDay.includes(t)));
+data.set('kmn.freeMonth',{month:'2027-01',prompts:bank.map(p=>p.text)});
+assert.equal(run('freshDaily(dayIndex())'),null);
+assert.equal(run('freePrompts()'),null);
+// Actual daily deals, with saved history and an archive visit before each month.
+for(let month=0;month<24;month++){
+  data.clear();
+  const used=new Set();
+  for(let d=1;d<=new Date(2027,month+1,0).getDate();d++){
+    now=new Date(2027,month,d,12).getTime();
+    if(d===1){
+      const archive=run('dailyPrompts(dayIndex()+1)[0]');
+      ctx.visit=archive;run('rememberPrompt(visit)');used.add(archive);
+    }
+    const list=run('freshDaily(dayIndex())');
+    assert.equal(list.length,7);
+    for(const t of list){
+      ctx.visit=t;const key=run('questionKey(visit)');
+      assert.ok(!used.has(key),t);used.add(key);run('rememberPrompt(visit)');
+    }
+  }
+}
+console.log('Actual daily deals, duplicate topics and exhausted reserves passed.');

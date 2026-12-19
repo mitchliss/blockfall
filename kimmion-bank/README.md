@@ -43,3 +43,15 @@ such as card ranks have fewer than 100 valid answers. Run
 An already-seen daily question can be replaced on this device with an unused
 question from the end of the month's shuffled deck. Saved dives keep their
 original lists. The local log supplies the played version for archive replays.
+
+## Scoring and repeats in v7.20
+
+Only unique, close matches to the first 100 answers by tier can prompt a spelling
+confirmation. Exact answers and declared aliases still work at every tier.
+Uncharted credit requires a page in the specific approved category or an English
+dictionary entry matching a testable word rule. Unverified guesses get a retry.
+
+Daily replacements use unassigned questions first, followed by unused past
+slots and the free reserve. If seven fresh questions are unavailable, a new
+dive won't start. Resuming or replaying a dive keeps its original questions.
+History is local to this browser.

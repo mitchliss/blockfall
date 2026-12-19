@@ -431,12 +431,12 @@
 6: pastoral; epistolary novel
 
 # Name a string instrument @arts
-1: guitar; violin
-2: cello; harp
-3: viola; banjo
-4: mandolin; ukulele
-5: sitar; dulcimer
-6: theorbo; nyckelharpa
+1: guitar; violin|fiddle; piano; bass|bass guitar; electric guitar; acoustic guitar
+2: cello|violoncello; harp; double bass|upright bass|string bass|contrabass; electric bass; classical guitar; grand piano
+3: viola; banjo; lute; twelve string guitar|12 string guitar; electric violin; harpsichord; upright piano; steel guitar; zither
+4: mandolin; ukulele|uke|ukelele; autoharp; lyre; balalaika; pedal steel guitar; lap steel guitar; resonator guitar|dobro; hammered dulcimer; harpsichord spinet|spinet; bass violin; electric cello; bouzouki; oud; sitar guitar; hurdy gurdy; koto; erhu; shamisen
+5: sitar; dulcimer|mountain dulcimer; viola da gamba|viol; viola da braccio; viola d'amore; clavichord; virginal; psaltery; musical bow; washtub bass; cigar box guitar; tenor guitar; tenor banjo; banjolele; mandola; mandocello; mandobass; octave mandolin; baritone guitar; harp guitar; electric harp; lever harp; pedal harp; Celtic harp; Hardanger fiddle; rebec; sarod; sarangi; veena|vina; kora; pipa; guzheng; charango; bandura; cimbalom; qanun|kanun; saz|baglama; tambura|tanpura; vihuela; cuatro; tiple
+6: theorbo|chitarrone; nyckelharpa; archlute; cittern; crwth; baryton; violone; pochette; vielle; tromba marina; arpeggione; orpharion; bandora; gittern; kobza; gusli; domra; dombra; kantele; jouhikko; langeleik; tagelharpa; santur|santoor; tar; setar; dotar|dutar; rubab|rabab; kamancheh; morin khuur; komuz; igil; guqin; sanxian; ruan; yangqin; yueqin; liuqin; zhonghu; gaohu; kokyu; biwa; gayageum; geomungo; haegeum; dan bau; valiha; ngoni; berimbau; tres; jarana; vihuela mexicana; guitarron; cavaquinho; cuatro venezolano; ronroco; bandurria; Portuguese guitar; laouto; rebab; esraj; dilruba; saraswati veena; rudra veena; ektara; surbahar
 
 # Name an architectural style @arts
 1: Gothic; modern

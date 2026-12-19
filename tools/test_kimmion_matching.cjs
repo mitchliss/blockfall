@@ -20,7 +20,7 @@ for(const [prompt,answer,cases] of [
 assert.equal(ctx.match('apple',find('footwear'))?.a==='APL',false);
 assert.equal(ctx.match('Max and Benny',find('footwear')),null);
 assert.equal(ctx.match('test',{tiers:['tent;best']}),null);
-assert.equal(ctx.match('phonebook',{tiers:['fonebuk']})?.near,true);
+assert.equal(ctx.match('phonebook',{tiers:['fonebuk']}),null);
 for(const p of bank){
  ctx.chart(p);
  for(const f of p.forms)assert.equal(ctx.match(f.k,p)?.a,f.v.a,f.k);
@@ -31,6 +31,21 @@ for(const p of bank){
  await ctx.warmAnswers(p);await ctx.warmAnswers(p);
  assert.equal(calls,1);assert.equal(vm.runInContext("leads.get(BANK[2]).size",ctx),150);
  assert.equal(ctx.match('Example 99',p),null);
+ ctx.getJSON=async()=>({query:{pages:{1:{ns:0,title:'Oboe',extract:'The oboe is a woodwind instrument.',categories:[{title:'Category:Woodwind instruments'}]}}}});
+ assert.equal((await ctx.onlineCheck('oboe',strings)).ok,false);
+ assert.equal((await ctx.onlineCheck('oboe',find('woodwind instrument'))).ok,true);
+ assert.equal((await ctx.onlineCheck('oboe',find('word that means happy'))).ok,false);
  ctx.CFG.online=false;await ctx.warmAnswers(find('fruit'));assert.equal(calls,1);
  console.log('Offline matching, aliases, phonetics, ambiguity, prefetch and privacy passed.');
 })();
+const strings=find('string instrument');
+assert.ok(strings.answerCount>=100);
+for(const wrong of ['oboe','oboes','bassoon','flute','clarinet','trumpet','a guitar with oboe','random garbage']){
+  assert.equal(ctx.match(wrong,strings),null,wrong);
+}
+assert.equal(ctx.match('oboe',find('woodwind instrument')).a,'oboe');
+assert.equal(ctx.match('violn',strings).a,'violin');
+assert.equal(ctx.match('violn',strings).near,true);
+assert.equal(ctx.match('violin',strings).t,0);
+assert.equal(ctx.match('zzzzzzzy',{tiers:[Array.from({length:100},(_,i)=>'choice'+i).concat('zzzzzzzz').join(';')]}),null);
+assert.doesNotMatch(html,/It counts|honorOrRetry|G\.honor/);
