@@ -24,3 +24,34 @@ resuming an existing dive intentionally keeps its original prompts.
 The scheduler pins the first 307 bank entries. Keep their order stable when
 adding prompts and update the schedule and tests deliberately when expanding
 the pool. Run `node tools/test_kimmion_schedule.cjs` after bank changes.
+
+## Answer coverage in v7.18
+
+City names adapted from [GeoNames cities15000](https://download.geonames.org/export/dump/)
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), filtered by country
+and population and grouped into game tiers. Word and rhyme candidates came from
+[Datamuse](https://www.datamuse.com/api/). Local references include
+[Max & Benny’s](https://www.maxandbennys.com/), [Upper Crust](https://ucbagels.com/deerfield)
+and [Time Out Chicago](https://www.timeout.com/chicago/restaurants/best-bagels-in-chicago).
+
+For prompts with fewer than 100 embedded answers, online mode requests up to
+150 search titles at a time from Wikipedia or Wiktionary. These are untrusted
+spelling candidates. They require a separate check before scoring. Small sets
+such as card ranks have fewer than 100 valid answers. Run
+`node tools/test_kimmion_matching.cjs` to test the offline index and mock lookup.
+
+An already-seen daily question can be replaced on this device with an unused
+question from the end of the month's shuffled deck. Saved dives keep their
+original lists. The local log supplies the played version for archive replays.
+
+## Scoring and repeats in v7.20
+
+Only unique, close matches to the first 100 answers by tier can prompt a spelling
+confirmation. Exact answers and declared aliases still work at every tier.
+Uncharted credit requires a page in the specific approved category or an English
+dictionary entry matching a testable word rule. Unverified guesses get a retry.
+
+Daily replacements use unassigned questions first, followed by unused past
+slots and the free reserve. If seven fresh questions are unavailable, a new
+dive won't start. Resuming or replaying a dive keeps its original questions.
+History is local to this browser.

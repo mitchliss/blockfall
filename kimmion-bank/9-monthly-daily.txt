@@ -105,34 +105,34 @@
 # Name a city in Canada @places
 1: Toronto; Vancouver
 2: Montreal; Ottawa
-3: Calgary; Edmonton
-4: Winnipeg; Quebec City
-5: Halifax; Victoria
-6: Whitehorse; Yellowknife
+3: Calgary; Edmonton; Mississauga; Brampton; Hamilton; Surrey; Quebec; Laval; London; Etobicoke; Markham; Vaughan; Gatineau; Saskatoon; Kitchener; Burnaby; Windsor; Longueuil; Regina; Oakville; Richmond; Richmond Hill; Burlington; Nepean; Oshawa
+4: Winnipeg; Quebec City; Greater Sudbury; Gloucester; Saguenay; Coquitlam; Barrie; Rosemont-La Petite-Patrie; Kelowna; Trois-Rivieres; Guelph; Levis; Mercier-Hochelaga-Maisonneuve; Abbotsford; Whitby; St. Catharines; Milton; Langley; Kingston; Cambridge; Sherbrooke; Orleans; Ottawa South; Saint-Louis-de-Terrebonne; Ajax
+5: Halifax; Victoria; Saanich; Thornhill; Terrebonne; St. John's; Thunder Bay; Sydney; Le Plateau-Mont-Royal; Waterloo; Ville-Marie; Brantford; Kamloops; Lethbridge; Delta; Chilliwack; Dartmouth; Red Deer; Niagara Falls; Saint-Jean-sur-Richelieu; Pickering; Newmarket; Nanaimo; Airdrie; Kanata
+6: Whitehorse; Yellowknife; North Vancouver; Montreal-Nord; Le Sud-Ouest; Moncton; Peterborough; Repentigny; Maple Ridge; Prince George; New Westminster; Caledon; Stoney Creek; Pierrefonds-Roxboro; Sarnia; Sault Ste. Marie; Saint John; Sherwood Park; Grande Prairie; Brossard; Fort McMurray; Granby; Fleetwood; Medicine Hat; Fredericton; Halton Hills; Norfolk County; Drummondville; Pierrefonds; Port Coquitlam; St. Albert; Aylmer; Saint-Michel; Aurora; Saint-Jerome; Welland; Lower Sackville; Belleville; North Bay; Saint-Hyacinthe; Whitchurch-Stouffville; Dollard-Des Ormeaux; Brandon; Cornwall; Langford; Blainville
 
 # Name a city in Japan @places
 1: Tokyo; Kyoto
 2: Osaka; Hiroshima
-3: Sapporo; Nagasaki
-4: Yokohama; Kobe
-5: Nara; Fukuoka
-6: Kanazawa; Matsumoto
+3: Sapporo; Nagasaki; Nagoya; Kawasaki; Saitama; Sendai; Chiba; Kitakyushu; Sakai; Niigata; Hamamatsu; Ota; Kumamoto; Aihara; Okayama; Sagamihara; Shizuoka; Kawaguchi; Kagoshima; Hachioji; Koto; Himeji; Utsunomiya; Matsuyama; Matsudo
+4: Yokohama; Kobe; Higashiosaka; Nishinomiya; Kurashiki; Oita; Fukuyama; Amagasaki; Katsushika; Fujisawa; Kashiwa; Machida; Toyota; Shinagawa; Takamatsu; Toyama; Yokosuka; Hirakata; Gifu; Toyonaka; Miyazaki; Suita; Okazaki; Ichinomiya; Toyohashi
+5: Nara; Fukuoka; Minato; Takasaki; Nagano; Nara-shi; Iwaki; Wakayama; Kawagoe; Takatsuki; Koshigaya; Otsu; Nakano; Tokorozawa; Asahikawa; Maebashi; Kita; Kochi; Koriyama; Naha; Kasugai; Akita; Yokkaichi; Akashi; Kurume
+6: Kanazawa; Matsumoto; Aomori; Fukushima; Morioka; Ibaraki; Ichihara; Hakodate; Tsu; Yao; Kakogawacho-honmachi; Mito; Tokushima; Nagaoka; Shimonoseki; Fuchu; Fukui-shi; Minato City; Hiratsuka; Soka; Yamagata; Fuji; Sasebo; Chigasaki; Chofu; Yamato; Tsukuba; Hachinohe; Neyagawa; Saga; Kasukabe; Ageo; Takarazuka; Minamirinkan; Atsugi; Kure; Isesaki; Nishi-Tokyo-shi; Kishiwada; Matsue; Nagareyama; Yachiyo; Kodaira; Itami; Higashihiroshima; Suzuka
 
 # Name a city in France @places
 1: Paris; Marseille
 2: Lyon; Nice
-3: Bordeaux; Toulouse
-4: Strasbourg; Nantes
-5: Lille; Montpellier
-6: Annecy; Avignon
+3: Bordeaux; Toulouse; Marne La Vallee; Rennes; Reims; Le Havre; Saint-Etienne; Toulon; Angers; Dijon; Grenoble; Nimes; Clermont-Ferrand; Aix-en-Provence; Saint-Quentin-en-Yvelines; Brest; Le Mans; Amiens; Tours; Limoges; Villeurbanne; Besancon; Metz; Orleans; Rouen
+4: Strasbourg; Nantes; Mulhouse; Montreuil; Perpignan; Caen; Boulogne-Billancourt; Nancy; Argenteuil; Roubaix; Tourcoing; Saint-Denis; Asnieres-sur-Seine; Nanterre; Dunkirk; Poitiers; Versailles; Courbevoie; Creteil; Pau; Colombes; Vitry-sur-Seine; Aulnay-sous-Bois; La Rochelle; Champigny-sur-Marne
+5: Lille; Montpellier; Rueil-Malmaison; Antibes; Gare; Saint-Maur-des-Fosses; Cannes; Calais; Beziers; Aubervilliers; Merignac; Bourges; Saint-Nazaire; Colmar; Maison Blanche; Valence; Quimper; Drancy; Noisy-le-Grand; Villeneuve-d'Ascq; La Seyne-sur-Mer; Levallois-Perret; Chambery; Issy-les-Moulineaux; Neuilly-sur-Seine
+6: Annecy; Avignon; Troyes; Juan-les-Pins; Antony; La Roche-sur-Yon; Lorient; Sarcelles; Pessac; Ivry-sur-Seine; Evreux; Venissieux; Cergy; Clichy; Saint-Quentin; Niort; Belfort; Ajaccio; Vannes; Sartrouville; Maisons-Alfort; Meaux; Blois; Brive-la-Gaillarde; Arles; Beauvais; Chateauroux; Cholet; Frejus; Pantin; Saint-Brieuc; Montauban; Charleville-Mezieres; Albi; Tarbes; Fontenay-sous-Bois; Evry; Clamart; Chalons-en-Champagne; Narbonne; Saint-Malo; Laval; Hyeres; Carcassonne; Angouleme; Bondy
 
 # Name a city in Australia @places
 1: Sydney; Melbourne
 2: Brisbane; Perth
-3: Adelaide; Canberra
-4: Darwin; Hobart
-5: Cairns; Gold Coast
-6: Launceston; Bendigo
+3: Adelaide; Canberra; Newcastle; Sunshine Coast; Central Coast; Logan City; Geelong; Wollongong; Townsville; Toowoomba; Ballarat; Mandurah; Caloundra; Maitland; Mackay; Rockhampton; Coffs Harbour; Bunbury; Bundaberg; Adelaide Hills; Hervey Bay; Port Macquarie; Gladstone; Tamworth; Dubbo
+4: Darwin; Hobart; Orange; Wodonga; Geraldton; St Albans; Bathurst; Albany; Mildura; Frankston East; Palmerston; Warrnambool; Shepparton; Liverpool; Kwinana; Parramatta; Wangaratta; Kalgoorlie; Maryborough; Busselton; Traralgon; Devonport; Alice Springs; Mount Gambier; Bacchus Marsh
+5: Cairns; Gold Coast; Goulburn; Cessnock; Hornsby; Gympie; Mount Barker; Armidale; Balwyn North; Narangba; Whyalla; Griffith; Burnie; Gawler; Warragul; Grafton; Torquay; Mount Isa; Capalaba; Bairnsdale; Batemans Bay; Broken Hill; Karratha; Horsham; Taree
+6: Launceston; Bendigo; Muswellbrook; Warwick; Rockingham; Port Hedland; Burwood; Echuca; Wallan
 
 # Name a U.S. national monument @places
 1: Statue of Liberty; Mount Rushmore
@@ -289,50 +289,50 @@
 # Name a word that starts with B @words
 1: banana; book
 2: boat; bread
-3: bridge; button
-4: breeze; basket
-5: burrow; bramble
-6: bumbershoot; bougainvillea
+3: bridge; button; blithe; bleak; befuddled; bear; blue; blunt; blatant; berate; bearing; bellowed; beast; belittle; blight; bestow; bereavement; benumbed; blemished; bewitch; bluff; beauteous; blot; blear; bend; blizzard; begrimed; blurt
+4: breeze; basket; benevolent; besotted; benevolence; benign; blow; beam; bereaved; bemoan; benighted; benefactor; berth; benignant; blossom; bemazed; bestial; beau; blemish; beatific; benediction; beaming; believe; besetting; bent; blessed; begrudgingly; bespoke
+5: burrow; bramble; beguiling; bemused; belligerent; bereft; blaze; black; blase; beseeching; bloom; bespeak; blunder; bemusement; beloved; beseech; benignity; beset; blanch; block; blessing; beguiled; blare; blood; blush; blench; blackguard; beneficent
+6: bumbershoot; bougainvillea; bewildered; beautiful; bleary; bewilderment; beneficial; bellow; bluster; blast; beguile; blithely; bellicose; belief; blazing; befuddlement; blighted; bloodshed; blink; beacon; beldam; beat; blissful; beneficiary; blackout; blather; beget
 
 # Name a word that starts with S @words
 1: sun; ship
 2: sand; snow
-3: silver; spoon
-4: shelter; sparkle
-5: saffron; spindle
-6: susurrus; spindrift
+3: silver; spoon; sardonic; saunter; sallow; sanctuary; sagacious; sapless; solicitous; sanguineous; sapient; sated; sarcastic; solitude; sap; safeguard; sadistic; said; satiated; saga; sashay; sanctify; solidity; safe; saloon; savagery; sanctioned; salutation
+4: shelter; sparkle; solemn; solace; sanguine; sage; savage; sardonically; sanctity; savor; solemnity; salvage; saucy; sanctum; saturated; sappy; sole; sacrosanct; sacrilege; salutary; sol; sauntering; savior; solipsism; sartorial; sadist; sangfroid; solicitation
+5: saffron; spindle; salacious; saccharine; sanction; sacred; sauntered; sanctimonious; sad; sanctified; salve; sable; savvy; sapience; savant; sayang; solution; satisfied; sally; same; sacrifice; save; sapidity; savory; sadness; solemnly; saddle; sacral
+6: susurrus; spindrift; salient; sagacity; saturnine; solitary; solicit; soliloquy; satisfaction; satori; salvation; sanguinary; solid; salience; savour; satiate; satire; sassy; solidarity; satisfactory; saccade; satyr; saporous; sabotage; satrap; saphead; sack
 
 # Name a word that rhymes with light @words
 1: night; bright
 2: flight; white
-3: sight; right
-4: tight; kite
-5: blight; smite
-6: contrite; stalactite
+3: sight; right; insight; twilight; acolyte; trite; spotlight; alight; fright; might; unite; alright; cite; sunlight; anthracite; extradite; skylight; invite; snite; lite; nite; candlelight; write; hematite; shipwright; monzonite; onsite; hermaphrodite
+4: tight; kite; incite; recondite; spite; despite; expedite; knight; bite; bight; limelight; dight; excite; quite; overnight; starlight; tripartite; impolite; satellite; downright; plebiscite; backbite; phagocyte; eyesight; campsite; spight; byte; leukocyte
+5: blight; smite; delight; forthright; oversight; foresight; fight; indite; uptight; rite; socialite; appetite; moonlight; recite; spright; floodlight; indict; outright; dynamite; airtight; flashlight; backlight; underwrite; muscovite; flite; skite; graphite; headlight
+6: contrite; stalactite; erudite; plight; neophyte; highlight; ignite; upright; shright; parasite; daylight; site; fortnight; hindsight; mite; benight; birthright; minorite; finite; overwrite; magnetite; flyte; apartheid; diorite; urbanite; hashemite; lymphocyte
 
 # Name a word that rhymes with day @words
 1: way; play
 2: say; stay
-3: may; pay
-4: tray; gray
-5: away; array
-6: ballet; chalet
+3: may; pay; convey; disarray; portray; splay; stray; passageway; lay; interplay; obey; heyday; foreplay; gourmet; entree; quay; waterway; asea; defray; pathway; archway; stairway; midway; lingerie; weigh; cabriolet; spillway; waylay
+4: tray; gray; display; allay; fray; survey; gainsay; cabaret; fay; relay; faraway; resume; risque; outlay; ray; essay; fiance; spray; walkway; trey; byway; parquet; midday; matinee; cay; today; filet; alleyway
+5: away; array; dismay; gay; soiree; valet; protege; downplay; fey; ricochet; hearsay; dossier; grey; everyday; gateway; yea; abbe; fillet; macrame; straightaway; aaa; souffle; hallway; brae; sorbet; repay; throwaway; horseplay
+6: ballet; chalet; sobriquet; decay; prey; castaway; melee; bay; betray; mainstay; leeway; getaway; headway; runaway; overlay; okay; naivete; doorway; clay; yay; doomsday; passe; hooray; someday; breakaway; neigh; toupee
 
 # Name a word that ends in -ing @words
 1: running; walking
 2: jumping; swimming
-3: singing; dancing
-4: reading; writing
-5: whistling; wandering
-6: meandering; shimmering
+3: singing; dancing; vexing; longing; ravishing; ravening; outstanding; perplexing; sweltering; overwhelming; patronising; revolting; stimulating; rasping; tempting; prickling; suffering; startling; loving; scalding; oscillating; sopping; lurching; sweeping; panting; sprawling; perspiring; offering
+4: reading; writing; notwithstanding; staggering; scouring; sneering; rousing; striking; seething; scorching; perturbing; overweening; lovemaking; overarching; looking; tarrying; tantalizing; terrifying; trifling; scathing; smoldering; lumbering; sauntering; rambling; succeeding; troubling; seeping; piercing
+5: whistling; wandering; preceding; ring; scintillating; teasing; prepossessing; stifling; scrutinizing; soothing; standing; pleasing; searing; sting; pegging; pacifying; stupefying; skulking; scheming; trembling; pertaining; screeching; prevailing; nourishing; rumbling; surging; trudging; towering
+6: meandering; shimmering; patronizing; riveting; spring; raring; probing; taunting; stunning; nurturing; rattling; shortcoming; pondering; rendering; reassuring; opening; provoking; thing; teeming; lurking; pressing; swaggering; promising; piddling; sobering; toiling; nothing
 
 # Name a word that starts with CH @words
 1: chair; cheese
 2: chocolate; chicken
-3: cherry; child
-4: chimney; chest
-5: chisel; chime
-6: chortle; chicanery
+3: cherry; child; chuckle; charge; choler; charming; char; chafe; charade; charitable; chance; chary; change; chemise; churlish; childlike; chatelaine; chicane; charisma; cholo; changeling; challenges; charmed; chronology; chug; chigger; chiding; chancellor
+4: chimney; chest; chromatic; charm; champion; cheerful; chorus; chastise; chaotic; churl; chink; cheeky; chimera; charismatic; churn; chatoyant; chided; chaff; chirrup; chief; chummy; chimo; chagrinned; chiaroscuro; chine; chintzy; chortling; chick
+5: chisel; chime; chagrin; chide; challenging; character; channel; chronicle; chevalier; charnel; chaste; chuffed; chimerical; chaos; charlatan; chronic; chuck; chatter; characteristics; chit; chud; chap; chomo; chic; characterize; chimeric; chanate; chauvinism
+6: chortle; chicanery; chuff; chagrined; chasm; characteristic; chamber; check; challenge; chuckled; choleric; chasseur; chipper; choice; chartreuse; cheer; chapel; chassis; cheekily; charged; chastised; chunk; cheek; chore; chasten; chouse; chord
 
 # Name something in a school classroom @everyday
 1: desk; chair
