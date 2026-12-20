@@ -270,7 +270,9 @@ button,input{font:inherit;color:inherit}
       </div>
     </div>
     <div class="card choice" id="pCheck" hidden><div class="checking"><i></i><span>Pearl is checking the charts online…</span></div></div>
-    <div class="card choice" id="pChoice" hidden><p id="cText"></p><div class="two" id="cBtns"></div></div>
+    <div class="card choice" id="pChoice" hidden><p id="cText"></p><div class="two" id="cBtns"></div>
+      <button type="button" class="chipbtn" style="margin-top:10px" id="shareMiss" hidden>Share missed answer</button>
+    </div>
     <div class="card reveal" id="pReveal" hidden>
       <div class="rtop"><span class="badge" id="rBadge">Reef</span><div class="said" id="rSaid"></div><div class="pts" id="rPts"></div></div>
       <div class="sonar" id="rSonar"></div>
@@ -314,7 +316,7 @@ button,input{font:inherit;color:inherit}
 <section class="sheet" id="shHow" hidden aria-label="How to play"><div class="pane help">
   <h2>How to play</h2>
   <p>Every dive has seven prompts, like <b>Name a fruit</b>. Type one answer for each. Any right answer counts, but the less obvious it is, the deeper it sinks. <i>Apple</i> barely gets wet. <i>Mangosteen</i> goes all the way down.</p>
-  <p>Pearl can fix a small typo or ask you to confirm a close spelling. An answer outside her list earns <b>Uncharted</b> only if she can verify it belongs in this category. Otherwise, try another answer.</p>
+  <p>Pearl can fix a small typo or ask you to confirm a close spelling. An answer outside her list earns <b>Uncharted</b> when she finds it in a related answer list or verifies the category. Use <b>Share missed answer</b> to suggest a correction to Mitch. Otherwise, try another answer.</p>
   <p>Once per dive, tap <b>⚓ Double this one</b> before you answer to make that prompt count twice. Pearl answers every prompt too. Try to out-dive her.</p>
   <div class="tiers" id="howTiers"></div>
   <p style="margin-top:10px">The daily dive changes at midnight. If you’ve already seen a question this month, Pearl swaps in a fresh one when available. Every seven daily dives earns an air pocket, which saves your streak if you miss a day. New sea creatures join your reef as you go.</p>
@@ -806,6 +808,7 @@ function variants(k){
     if(k.endsWith('s')){if(!/(ss|us|is)$/.test(k))out.add(k.slice(0,-1));}else out.add(k+(/(ch|sh|x|z)$/.test(k)?'es':'s'));
     if(k.endsWith('y'))out.add(k.slice(0,-1)+'ies');
   }
+  for(const form of [...out])if(form.includes(' '))out.add(form.replace(/ /g,''));
   return [...out].filter(Boolean);
 }
 // Conservative English sound key. Never use this alone to settle a score.
@@ -865,6 +868,85 @@ function dist(a,b,cap){
 // Finds a typed answer on the prompt's chart. exact: written as on the chart. fixed: a typo that was corrected.
 // near: a looser guess, offered as "Did you mean…?" instead of being taken.
 // A known answer elsewhere is not necessarily a typo here (flute vs lute).
+// Direct, one-way links only. A new cereal counts as breakfast, but breakfast
+// answers do not become cereals. Never inherit fuzzy suggestions or tier ranks.
+const FOOD_SOURCES=['a fruit','a vegetable','a breakfast food','a dessert','a pizza topping',
+  'a spice or herb','a kind of nut','a sandwich','a breakfast cereal','a candy bar',
+  'a Jewish holiday food','a Jewish deli food','an Israeli food','a breakfast pastry',
+  'a kind of potato preparation','a kind of noodle dish','a fruit juice','a kind of dumpling',
+  'a kind of bean','a kind of tea','a food served at a Passover seder'];
+const RELATED={
+  "something you'd find in a kitchen":[...FOOD_SOURCES,"something in a Jewish grandmother's kitchen",'something in a refrigerator'],
+  "something in a Jewish grandmother's kitchen":[...FOOD_SOURCES,"something you'd find in a kitchen",'something in a refrigerator'],
+  'something in a refrigerator':['a fruit','a vegetable','a fruit juice','a sandwich','a kind of salad','a cocktail'],
+  'something at a picnic':['a fruit','a sandwich','a fruit juice','a kind of salad','a food served on a stick','a candy bar'],
+  'a breakfast food':['a breakfast cereal','a breakfast pastry','a fruit','a fruit juice'],
+  'a food served at a Jewish celebration':['a Jewish holiday food','a Jewish deli food','an Israeli food','a food served at a Passover seder'],
+  'a Jewish holiday food':['a food served at a Passover seder'],
+  'something on a Passover seder plate or table':['a food served at a Passover seder'],
+  "something you'd find at a wedding":['something used at a Jewish wedding'],
+  "something you'd find at a bar or bat mitzvah":['something used at a synagogue service'],
+  'something in a garage':['something in a toolbox'],
+  'something in a suitcase':['a type of footwear','a hat'],
+  'something in a school classroom':['something in a backpack','an art material'],
+  "something you'd find in an office":['something in a backpack'],
+  'something in a garden':['a flower','a tree','a vegetable','a kind of butterfly'],
+  'a musical instrument':['a string instrument','a woodwind instrument','a percussion instrument'],
+  'a bird':['a bird of prey'],
+  'an insect':['a kind of butterfly'],
+  'a part of the human body':['a bone in the human body'],
+  'a unit of measurement':['a unit of time'],
+  'a type of race':['a type of bicycle race'],
+  'a baseball position':['a baseball team position in the outfield'],
+  'a sport you can do in winter':['a winter Olympic event'],
+  'an Olympic sport':['a winter Olympic event','an Olympic event in the pool'],
+  'a famous painting':['a famous painting of a woman'],
+  'a city in Italy':['a city in Italy on the coast'],
+  'a world capital city':['a capital city in South America'],
+  'a place to visit in Israel':['a city or town in Israel'],
+  'a Chicago museum':['a Chicago museum of art or history'],
+  'a Chicago park':['a Chicago lakefront park'],
+  'a Chicago landmark or attraction':['a Chicago museum','a Chicago sports venue','a Chicago beach',
+    'a Chicago theater','a Chicago park','a Chicago building in the Loop','a Chicago river bridge'],
+  'a Chicago sports team or legend':['a Chicago sports team other than the Cubs'],
+  'a famous landmark in the United States':['a U.S. national monument'],
+  'a chess term':['a chess opening']
+};
+const sourceCharts=new Map(BANK.map(p=>[p.text.replace(/^Name /,''),p]));
+function sharedAnswer(q,p){
+  const sources=RELATED[p.text?.replace(/^Name /,'')];
+  if(!sources)return null;
+  if(!p.shared){
+    p.shared=new Set();
+    for(const key of sources){
+      const source=sourceCharts.get(key);
+      for(const tier of source.tiers)for(const form of tier.split(/[;|]/)){
+        const k=norm(form);
+        if(k.length>=3)for(const alt of variants(k))p.shared.add(alt);
+      }
+    }
+  }
+  return p.shared.has(q)?{exact:true,t:6,a:q,how:'related'}:null;
+}
+
+// Whole dictionary-like entries only, never pieces of names or spelling aliases.
+let wordEvidence;
+function bankWord(q,p){
+  if(p.tag!=='words'||!/^[a-z]{3,}$/.test(q))return false;
+  const rule=WORDRULES.find(([re])=>re.test(p.text));
+  if(!rule||!rule[1](q,p.text.match(rule[0])))return false;
+  if(!wordEvidence){
+    wordEvidence=new Set();
+    for(const source of BANK){
+      if(!['words','animals','food','everyday','science'].includes(source.tag))continue;
+      for(const tier of source.tiers)for(const item of tier.split(';')){
+        const word=item.split('|')[0];
+        if(/^[a-z]{3,}$/.test(word))wordEvidence.add(word);
+      }
+    }
+  }
+  return wordEvidence.has(q);
+}
 let knownAnswers;
 function match(input,p){
   const q=norm(input);if(!q)return null;
@@ -881,6 +963,9 @@ function match(input,p){
   else if(p.text==='Name an animal found in Africa')noun=q.replace(/^african /,'');
   else if(p.text==='Name a farm animal')noun=q.replace(/^baby /,'');
   if(noun!==q&&m.has(noun))return {exact:true,...m.get(noun)};
+  const related=sharedAnswer(q,p)||(noun!==q&&sharedAnswer(noun,p));
+  if(related)return related;
+  if(bankWord(q,p))return {exact:true,t:6,a:q,how:'word rule'};
   if(!knownAnswers){
     knownAnswers=new Set();
     for(const prompt of BANK)for(const tier of prompt.tiers)
@@ -919,7 +1004,7 @@ const WORDRULES=[
   [/letters in planet$/i,w=>{const pool=[...'planet'];for(const c of w.replace(/ /g,'')){const i=pool.indexOf(c);if(i<0)return false;pool.splice(i,1);}return w.length>=2;}]
 ];
 function subjectOf(p){
-  return norm(p.text.replace(/\(.*?\)/g,'').replace(/^name (a|an|something)\s*/i,'').replace(/^(type|kind|breed|part) of /i,'').replace(/^famous /i,''));
+  return norm(p.text.replace(/\(.*?\)/g,'').replace(/^name (an|a|something)\s+/i,'').replace(/^(type|kind|breed|part) of /i,'').replace(/^famous /i,''));
 }
 async function getJSON(url,ms){
   const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||4500);
@@ -940,6 +1025,41 @@ const SEARCH_CATEGORIES={
   'jewish holiday food':'Jewish cuisine','israeli food':'Israeli cuisine',
   'gemstone':'Gemstones','constellation':'Constellations','chemical element':'Chemical elements'
 };
+// These checks require an exact page title and an explicit category on that
+// page. Text in a search result or in an article is never evidence by itself.
+const EXTRA_CATEGORIES={
+  'kitchen':['Kitchen utensils','Cooking utensils','Kitchen appliances','Cookware and bakeware','Cutlery','Food preparation appliances','Kitchen knives'],
+  'in a refrigerator':['Condiments','Dairy products','Cheeses','Fruit juices','Pickled foods'],
+  'in a garage':['Car brands','Car models','Hand tools','Power tools','Gardening tools','Bicycles','Automotive tools'],
+  'in a toolbox':['Hand tools','Power tools','Woodworking hand tools'],
+  'animal found in africa':['Mammals of Africa','Reptiles of Africa','Birds of Africa','Snakes of Africa','Amphibians of Africa','Insects of Africa','Fauna of Africa'],
+  'historical document':['Historical documents','Constitutions','Declarations of independence','Manuscripts','Religious texts'],
+  'farm animal':['Livestock','Cattle breeds','Chicken breeds','Pig breeds','Horse breeds','Goat breeds','Sheep breeds','Duck breeds'],
+  'musical instrument':['String instruments','Woodwind instruments','Percussion instruments','Brass instruments','Keyboard instruments'],
+  'string instrument':['Bowed string instruments','Plucked string instruments','Guitar family'],
+  'footwear':['Shoe brands','Footwear brands','Types of footwear','Shoes','Boots','Sandals'],
+  'bird':['Birds of prey','Flightless birds','Parrots','Owls','Seabirds'],
+  'reptile':['Snakes','Lizards','Turtles','Crocodilians'],
+  'insect':['Butterflies','Beetles','Ants','Bees','Wasps','Flies'],
+  'author':['American novelists','American writers','American poets','English novelists','British writers','Canadian novelists','Israeli writers'],
+  'flower':['Flowers'],
+  'tree':['Trees','Fruit trees','Ornamental trees'],
+  'chicago landmark or attraction':['Landmarks in Chicago','Tourist attractions in Chicago','Museums in Chicago','Parks in Chicago'],
+  'chicago suburb':['Chicago metropolitan area suburbs'],
+  'city or town in israel':['Cities in Israel','Towns in Israel'],
+  'place to visit in israel':['Tourist attractions in Israel','Cities in Israel','National parks of Israel'],
+  'breakfast food':['Breakfast foods','Breakfast cereals','Pancakes'],
+  'dessert':['Cakes','Cookies','Sweet pies','Ice cream'],
+  'candy bar':['Chocolate bars','Candy bars'],
+  'spice or herb':['Spices','Herbs'],
+  'in a bakery':['Breads','Cakes','Pastries','Cookies'],
+  'hat':['Hats','Caps']
+};
+function verifiedCategories(p){
+  const subject=subjectOf(p);
+  const kitchen=/kitchen$/.test(subject);
+  return [SEARCH_CATEGORIES[subject],...(EXTRA_CATEGORIES[kitchen?'kitchen':subject]||[])].filter(Boolean);
+}
 const leads=new Map();
 let vocabulary;
 function wordPool(p){
@@ -972,10 +1092,11 @@ async function warmAnswers(p){
   }
   if(!CFG.online||navigator.onLine===false){leads.delete(p);return;}
   const subject=subjectOf(p).replace(/^youd find (in|at|on) /,'').replace(/^associated with /,'');
+  if(p.tag!=='words'&&!verifiedCategories(p).length)return;
   const host=p.tag==='words'?'en.wiktionary.org':'en.wikipedia.org';
   const url='https://'+host+'/w/api.php?action=query&format=json&origin=*&list=search&srnamespace=0&srprop=&srlimit=200&srsearch=';
   try{
-    const category=SEARCH_CATEGORIES[subject];
+    const category=verifiedCategories(p)[0];
     const queries=category?['incategory:"'+category+'"',subject]:[subject];
     for(const query of queries){
       if(!CFG.online||navigator.onLine===false)break;
@@ -1001,14 +1122,14 @@ async function onlineCheck(input,p){
     const ok=norm(j.parse?.title)===q&&j.parse?.sections?.some(x=>x.line==='English'&&+x.level===2);
     return {ok:!!ok,how:'Wiktionary'};
   }
-  const category=SEARCH_CATEGORIES[subjectOf(p)];
-  if(!category)return {ok:false};
-  const title=leads.get(p)?.get(q)?.title||input.trim();
-  const cat='Category:'+category;
+  const categories=verifiedCategories(p);
+  if(!categories.length)return {ok:false};
+  const title=leads.get(p)?.get(q)?.title||input.trim().replace(/^(?:an?|the)\s+/i,'');
+  const cats=categories.map(c=>'Category:'+c);
   const j=await getJSON('https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=categories&clcategories='+
-    encodeURIComponent(cat)+'&titles='+encodeURIComponent(title));
+    encodeURIComponent(cats.join('|'))+'&cllimit=50&titles='+encodeURIComponent(title));
   const page=Object.values(j.query?.pages||{})[0];
-  const ok=page?.ns===0&&norm(page.title.replace(/ *\([^)]*\)$/,''))===q&&page.categories?.some(c=>c.title===cat);
+  const ok=page?.ns===0&&norm(page.title.replace(/ *\([^)]*\)$/,''))===q&&page.categories?.some(c=>cats.includes(c.title));
   return {ok:!!ok,how:'Wikipedia'};
 }
 
@@ -1810,7 +1931,7 @@ function sane(v,p){const q=norm(v);if(q.length<2||!/[aeiouy]/.test(q))return fal
   if(G.res.some(r=>norm(r.said||'')===q))return false;return true;}
 function submit(v,late){
   const p=cur(),m=match(v,p);SFX.bloop();buzz(10);clock.running=false;$('#guess').blur();
-  if(m&&!m.near)return commit({t:m.t,said:v,a:m.a,fixed:!!m.fixed});
+  if(m&&!m.near)return commit({t:m.t,said:v,a:m.a,fixed:!!m.fixed,how:m.how});
   if(m&&m.near){ // "Did you mean…?"
     phase='choice';panel('pChoice');paintHud();
     $('#cText').innerHTML=`Did you mean <q>${esc(title(m.a))}</q>?`;
@@ -1829,12 +1950,17 @@ async function notOnChart(v,p,late){
     if(r.ok)return commit({t:6,said:v,a:v,how:r.how});
   }
   retry(v,late,'I couldn’t verify “'+v+'” for this question. Try another answer.');
+  if(!late){
+    const share=$('#shareMiss');
+    share.hidden=false;
+    share.onclick=()=>shareForReview('Kimmion missed answer · '+window.KG_VERSION+'\n'+p.text+'\nGuess: '+v);
+  }
 }
 function retry(v,late,msg){
   if(late)return commit({t:-1},'miss');
   phase='choice';panel('pChoice');paintHud();$('#cText').textContent=msg;choices([['Try again','btn',backToAsk]]);say('play',msg,'think');
 }
-function choices(list){const box=$('#cBtns');box.innerHTML='';list.forEach(([t,c,f])=>{const b=document.createElement('button');b.type='button';b.className=c+(list.length===1?' wide':'');b.textContent=t;b.onclick=f;box.appendChild(b);});}
+function choices(list){$('#shareMiss').hidden=true;const box=$('#cBtns');box.innerHTML='';list.forEach(([t,c,f])=>{const b=document.createElement('button');b.type='button';b.className=c+(list.length===1?' wide':'');b.textContent=t;b.onclick=f;box.appendChild(b);});}
 function backToAsk(){phase='ask';panel('pAsk');paintHud();$('#guess').value='';clock.running=CFG.timer&&clock.left>0;clock.last=performance.now();$('#guess').focus();say('play','Another one, quick!','happy');}
 
 // An answer is locked in: it's saved first, then the lantern sinks to its depth, then the reveal.
@@ -2018,8 +2144,10 @@ $('#lgBtn').onclick=()=>{
   openSheet('shLog');};
 $('#unchCopy').onclick=async()=>{const un=LOG.flatMap(l=>l.res.filter(r=>r.t===6));
   const t='Kimmion uncharted answers\n'+un.map(r=>r.p+': '+r.show).join('\n');
+  return shareForReview(t);};
+async function shareForReview(t){
   try{if(navigator.share){await navigator.share({text:t});return;}}catch(e){if(e&&e.name==='AbortError')return;}
-  try{await navigator.clipboard.writeText(t);toast('Copied. Paste it to Mitch.');}catch(e){toast('Could not copy on this phone.');}};
+  try{await navigator.clipboard.writeText(t);toast('Copied. Paste it to Mitch.');}catch(e){toast('Could not copy on this phone.');}}
 // the reef: a tank where every creature found so far swims
 let tankOn=false,fishes=[];
 const tank=$('#tank'),tx=tank.getContext('2d');

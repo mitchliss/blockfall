@@ -77,3 +77,26 @@ play date separately from the archive date. When an unused replacement exists,
 “Seen this?” switches one question per daily or free dive without resetting the
 clock or double-depth selection. The replacement respects the selected theme.
 Archive replay and completed results stay unchanged.
+
+### Reviewing a missed answer
+
+Players can choose **Share missed answer** after an unsuccessful lookup. The
+share sheet or clipboard includes the version, prompt and guess. No automatic
+report is sent, and sharing never gives credit.
+
+1. Reproduce the guess in `tools/test_kimmion_matching.cjs`. Include a wrong
+   category as a negative test.
+2. For a missing spelling or specific example, update the numbered bank files
+   and rebuild. For a whole group that fits, add a one-way link in `RELATED`
+   in kimmion.html. Review the source answers and aliases first. A cereal
+   qualifies for breakfast, but the reverse would accept waffles as cereal.
+3. The direct chart keeps its tiers. Exact matches from a linked chart and
+   complete single words satisfying a spelling rule earn the existing Uncharted
+   credit. Links don't inherit other links or fuzzy suggestions. For online
+   checks, allow only categories specific enough to support the prompt.
+4. Run `python3 tools/build_kimmion_bank.py`, then
+   `node tools/test_kimmion_matching.cjs` and
+   `node tools/test_kimmion_schedule.cjs`. The matching test checks all links
+   against the current bank, including new entries, and reports extra forms
+   per collection of questions. This count includes aliases and does not
+   measure acceptance rates among players.
