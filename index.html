@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
 <style>
-/* Layout: a greeting, the name, then a launcher for all six games, over a live scene. */
+/* Layout: a greeting, the name, then a launcher for all seven games, over a live scene. */
 :root{--night:#1a0e1c;--ink:#fff7ee;--ink-2:#f0d9cc;--ink-3:#bfa2a0;--gold:#ffd68a;--line:rgba(255,232,210,.22);
   --display:"Fredoka","Avenir Next",system-ui,sans-serif;--ui:"Nunito","Avenir Next",system-ui,-apple-system,sans-serif;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -65,16 +65,16 @@ footer{margin-top:auto;text-align:center;color:var(--ink-3);font-size:12px;lette
 html.ingame,html.ingame body{overflow:hidden;background:#140c10}
 html.ingame::after{content:"";position:fixed;inset:0;background:#140c10;z-index:99}
 #gameFrame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:100;background:#140c10}
-/* Reserve the first screen for the six games even with Safari's bars visible. */
+/* Reserve the first screen for the seven games even with Safari's bars visible. */
 @media (max-width:600px) {
   .hub{gap:12px;padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
   .hello{font-size:14px;line-height:18px}
   h1{margin-top:4px;font-size:clamp(23px,7.4vw,34px)}
   h1 span{display:inline}
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
-    grid-template-rows:repeat(3, minmax(0,1fr));height:calc(100vh - 106px);
+    grid-template-rows:repeat(3, minmax(0,1fr)) 62px;height:calc(100vh - 106px);
     height:calc(100svh - 106px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
-    min-height:342px;max-height:696px}
+    min-height:356px;max-height:696px}
   a.tile{display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:0;padding:9px 5px;border-radius:21px}
   a.tile .art{flex:0 1 110px;min-height:0;width:min(130px,95%)}
   .art>svg{display:block;width:100%;height:100%}
@@ -86,19 +86,24 @@ html.ingame::after{content:"";position:fixed;inset:0;background:#140c10;z-index:
   a.tile .txt span,.play{display:none}
   a.tile .txt i{margin:0;font-size:11px;letter-spacing:.035em;line-height:14px}
   a.tile .txt i:empty::before{content:"TAP TO PLAY"}
+  a.poker{grid-column:1/-1;flex-direction:row;background:linear-gradient(125deg,#245a54,#112f35)}
+  a.poker .art{flex:0 0 58px;height:48px}
+  a.poker .txt{width:auto;text-align:left}
+  a.poker .play{display:block;position:static;margin-left:8px}
   .soon{grid-column:1/-1;min-height:0;padding:12px}
 }
 @media (max-width:600px) and (max-height:700px){
-  .cards .hand{transform:translateY(-50%) scale(.82)}
+  .cards .hand{transform:translateY(-50%) scale(.7)}
 }
 @media (max-width:600px) and (max-height:600px){
-  .cards .hand{transform:translateY(-50%) scale(.6)}
+  .cards .hand{transform:translateY(-50%) scale(.48)}
   a.tile{gap:5px;padding:6px 4px}
   a.tile .txt{gap:2px}
 }
+@media(max-width:350px){a.poker .play{display:none}}
 @media (prefers-reduced-motion:reduce){.tile,.mini{transition:none}}
 </style>
-<script>window.KG_VERSION="v7.22";</script>
+<script>window.KG_VERSION="v7.23";</script>
 <link rel="apple-touch-icon" sizes="180x180" href="icon-v2-180.png">
 <link rel="icon" type="image/png" sizes="180x180" href="icon-v2-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -204,6 +209,15 @@ html.ingame::after{content:"";position:fixed;inset:0;background:#140c10;z-index:
       <div class="txt"><b>MTap</b><span>Spin the globe and drop a pin. How close can you get?</span><i>5 PLACES DAILY</i></div>
       <span class="play">PLAY</span>
     </a>
+    <a class="tile poker" href="poker.html" title="Learn five poker games with hints and practice chips">
+      <div class="art" aria-hidden="true"><svg viewBox="0 0 118 100">
+        <g transform="rotate(-16 46 60)"><rect x="17" y="10" width="55" height="79" rx="6" fill="#fff9e8"/><text x="22" y="39" font-size="26" font-weight="bold" fill="#262337">A♠</text></g>
+        <g transform="rotate(12 77 55)"><rect x="48" y="9" width="54" height="79" rx="6" fill="#fffaf2" stroke="#cbb89f"/><text x="52" y="35" font-size="24" font-weight="bold" fill="#b22938">A♥</text></g>
+        <circle cx="66" cy="68" r="29" fill="#16765d" stroke="#0d403c" stroke-width="3"/><circle cx="66" cy="68" r="24" stroke="#fff3ce" stroke-width="7" fill="none" stroke-dasharray="9.42"/><circle cx="66" cy="68" r="17" fill="#104c42" stroke="#ffcf77"/><text x="66" y="78" text-anchor="middle" fill="#ffcf77" font-size="28">♠</text>
+      </svg></div>
+      <div class="txt"><b>Poker</b><span>Learn five games with a coach at your side.</span><i>5 GAMES · PRACTICE TABLE</i></div>
+      <span class="play">PLAY</span>
+    </a>
   </div>
   <div class="tile soon"><div class="txt"><b>More games soon</b><span>Tell Mitch what you'd like to play next.</span></div></div>
   <section class="week" id="week" aria-label="This week"></section>
@@ -223,7 +237,7 @@ html.ingame::after{content:"";position:fixed;inset:0;background:#140c10;z-index:
 (()=>{
 'use strict';
 const CODE='kimsgames',HOST='mitchliss.github.io';
-const NAMES={hub:'Game Center',blockfall:'BlockFall',solitaire:'Solitaire',backgammon:'Backgammon',blackjack:'Blackjack',kimmion:'Kimmion'};
+const NAMES={hub:'Game Center',blockfall:'BlockFall',solitaire:'Solitaire',backgammon:'Backgammon',blackjack:'Blackjack',kimmion:'Kimmion',poker:'Poker'};
 const file=(location.pathname.split('/').pop()||'index.html').replace(/\.html$/,'');
 const GAME=NAMES[file]?file:'hub';
 const get=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}};
@@ -555,7 +569,7 @@ function bgDraw(dt){
   // this week: what she played, from the phone's own record
   (function week(){
     const el=$('#week');if(!el||!window.KGU)return;
-    const W=KGU.week(),U=store.get('kg.usage',{}),order=['blockfall','solitaire','backgammon','blackjack','kimmion'];
+    const W=KGU.week(),U=store.get('kg.usage',{}),order=['blockfall','solitaire','backgammon','blackjack','kimmion','poker'];
     const tm=s=>{const m=Math.round(s/60);return m<1?'under a minute':m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');};
     const pl=(n,w)=>n+' '+w+(n===1?'':'s');
     const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);
@@ -563,7 +577,7 @@ function bgDraw(dt){
       const r=U[k]||{};days.push(Object.keys(r).some(g=>g!=='hub'&&(r[g].secs||r[g].games)));}
     const total=order.reduce((a,g)=>a+((W[g]||{}).secs||0),0);
     let h='<h2>This week<small>'+(total?tm(total).toUpperCase():'')+'</small></h2><div class="dots" title="Days you played, last 7 days">'+days.map(on=>'<i'+(on?' class="on"':'')+'></i>').join('')+'</div>';
-    const rows=order.filter(g=>W[g]&&(W[g].secs||W[g].games)).map(g=>{const x=W[g],hands=g==='blackjack';
+    const rows=order.filter(g=>W[g]&&(W[g].secs||W[g].games)).map(g=>{const x=W[g],hands=g==='blackjack'||g==='poker';
       const dive=g==='kimmion';const bits=[pl(x.days,'day'),x.games?pl(x.games,hands?'hand':dive?'dive':'game'):'',x.wins&&!dive?pl(x.wins,'win'):''].filter(Boolean).join(' · ');
       return '<div class="row"><b>'+KGU.NAMES[g]+'</b><span>'+tm(x.secs)+'</span><em>'+bits+'</em></div>';});
     h+=rows.length?rows.join(''):'<p class="none">Play any game and your week shows up here.</p>';
