@@ -287,12 +287,12 @@
 6: Hattusa; Knossos
 
 # Name a historical document @history
-1: Declaration of Independence; Constitution
-2: Magna Carta; Bill of Rights
-3: Emancipation Proclamation; Gettysburg Address
-4: Mayflower Compact; Domesday Book
-5: Code of Hammurabi; English Bill of Rights
-6: Edict of Nantes; Cyrus Cylinder
+1: Declaration of Independence; Constitution; Bible|Holy Bible|Christian Bible|Biblical text|Holy Scriptures; US Constitution|United States Constitution|Constitution of the United States|American Constitution; Ten Commandments|10 commandments; Declaration of Independence of the United States|US Declaration of Independence
+2: Magna Carta; Bill of Rights; Torah|the Torah|Sefer Torah|Torah scroll|Five Books of Moses|Pentateuch|Torah scrolls|Chumash; Hebrew Bible|Tanakh|Tanach|Jewish Bible; Old Testament; New Testament; Dead Sea Scrolls|Dead Sea Scroll; Quran|Koran|Qur'an; Articles of Confederation; Diary of Anne Frank|Anne Frank's Diary|Diary of a Young Girl; Constitutional amendment; First Amendment; Thirteenth Amendment|13th Amendment; Declaration of the Rights of Man|Declaration of the Rights of Man and of the Citizen; Universal Declaration of Human Rights|UDHR; Treaty of Versailles; US Bill of Rights|American Bill of Rights
+3: Emancipation Proclamation; Gettysburg Address; Mishnah|Mishna; Talmud; Book of Genesis|Genesis; Book of Exodus|Exodus; Book of Psalms|Psalms; Book of Esther|Megillah|Megillat Esther; Haggadah|Passover Haggadah; King James Bible|KJV; Gutenberg Bible; Rosetta Stone; Hammurabi's Code; US Declaration of War; Constitution of Illinois|Illinois Constitution; Illinois State Constitution of 1818; British North America Act; Federalist Papers|Federalist; Monroe Doctrine; Truman Doctrine; Marshall Plan; Fourteen Points; Atlantic Charter; United Nations Charter|UN Charter; NATO Treaty|North Atlantic Treaty; Geneva Conventions|Geneva Convention; Treaty of Paris; Louisiana Purchase|Louisiana Purchase Treaty; Northwest Ordinance; Missouri Compromise; Compromise of 1850; Kansas Nebraska Act; Dred Scott decision|Dred Scott v Sandford; Brown v Board of Education|Brown vs Board of Education; Civil Rights Act|Civil Rights Act of 1964; Voting Rights Act|Voting Rights Act of 1965; Homestead Act; Second Amendment|2nd amendment; Fourteenth Amendment|14th Amendment; Fifteenth Amendment|15th Amendment; Nineteenth Amendment|19th Amendment; Common Sense|Thomas Paine's Common Sense; I Have a Dream speech|I Have a Dream; Letter from Birmingham Jail; Washington's Farewell Address; Lincoln's Second Inaugural Address; Constitutional Convention notes; Declaration of Sentiments|Seneca Falls Declaration
+4: Mayflower Compact; Domesday Book; parchment; diary; journal; letter; manuscript; scroll; ancient scroll; treaty; map; passport; birth certificate; death certificate; marriage certificate; ketubah|ketuba; will|last will and testament; deed; land grant; census|census record; census form; ship manifest|passenger manifest; immigration record; naturalization certificate; newspaper; newspaper clipping; telegram; photograph; proclamation; charter; law; ordinance; constitution of France; French Constitution of 1791; English Petition of Right|Petition of Right; English Declaration of Rights; Habeas Corpus Act; Act of Settlement; Act of Union; Declaration of Arbroath; Domesday survey; Treaty of Tordesillas; Treaty of Westphalia|Peace of Westphalia; Treaty of Ghent; Treaty of Guadalupe Hidalgo; Treaty of Rome; Treaty of Vienna; Treaty of Brest Litovsk; Treaty of Utrecht; Treaty of Lisbon; Maastricht Treaty; Kellogg Briand Pact; Camp David Accords; Oslo Accords; Balfour Declaration; Israeli Declaration of Independence|Israel Declaration of Independence|Declaration of the Establishment of the State of Israel; Declaration of Independence of Texas|Texas Declaration of Independence; San Francisco Peace Treaty; Mayflower passenger list; Marshall Plan speech; Domesday manuscript; Declaration of Breda; Napoleonic Code; Communist Manifesto; Wealth of Nations; Origin of Species|On the Origin of Species; Martin Luther's 95 Theses|95 Theses|Ninety Five Theses; Book of Kells; Book of the Dead|Egyptian Book of the Dead; Epic of Gilgamesh|Gilgamesh; Iliad; Odyssey; Vedas; Rigveda; Bhagavad Gita; Upanishads; Analects; Art of War; Book of Mormon; Septuagint; Vulgate; Magna Charta|Great Charter
+5: Code of Hammurabi; English Bill of Rights; Codex Sinaiticus; Codex Vaticanus; Aleppo Codex; Leningrad Codex; Great Isaiah Scroll; Book of Isaiah; Book of Job; Book of Ruth; Book of Numbers; Leviticus; Deuteronomy; Song of Songs; Book of Daniel; Ecclesiastes; Book of Proverbs; Book of Revelation; Gospel of Matthew; Gospel of Mark; Gospel of John; Gospel of Luke; Jerusalem Talmud; Babylonian Talmud; Mishneh Torah; Shulchan Aruch; Cairo Geniza documents; Sarajevo Haggadah; Book of Hours; Book of Common Prayer; Canterbury Tales; Beowulf; Anglo Saxon Chronicle; Domesday Book of 1086; Beowulf manuscript; Bayeux Tapestry; First Folio; Shakespeare's will; Samuel Pepys diary; Diaries of Lewis and Clark|Lewis and Clark journals; Jefferson's letters; Washington's will; Declaration of the Causes and Necessity of Taking Up Arms; Olive Branch Petition; Virginia Declaration of Rights; Virginia Statute for Religious Freedom; Virginia Plan; New Jersey Plan; Connecticut Compromise; Albany Plan of Union; Fundamental Orders of Connecticut; Massachusetts Body of Liberties; Massachusetts Constitution; Northwest Ordinance of 1787; Land Ordinance of 1785; Stamp Act; Tea Act; Intolerable Acts; Quartering Act; Navigation Acts; Alien and Sedition Acts; Embargo Act; Indian Removal Act; Fugitive Slave Act; Pacific Railway Act; Morrill Act; Reconstruction Acts; Sherman Antitrust Act; Clayton Antitrust Act; Social Security Act; GI Bill; Wagner Act; War Powers Resolution; Americans with Disabilities Act|ADA; Equal Rights Amendment|ERA; Third Amendment; Fourth Amendment; Fifth Amendment; Sixth Amendment; Seventh Amendment; Eighth Amendment; Ninth Amendment; Tenth Amendment; Eleventh Amendment; Twelfth Amendment; Sixteenth Amendment; Seventeenth Amendment; Eighteenth Amendment; Twentieth Amendment; Twenty First Amendment; Twenty Second Amendment; Twenty Third Amendment; Twenty Fourth Amendment; Twenty Fifth Amendment; Twenty Sixth Amendment; Twenty Seventh Amendment
+6: Edict of Nantes; Cyrus Cylinder; Federalist 10|Federalist No 10; Federalist 51|Federalist No 51; Anti Federalist Papers; Declaration of Resolves; Marbury v Madison; Plessy v Ferguson; Miranda v Arizona; Gideon v Wainwright; McCulloch v Maryland; Gibbons v Ogden; Executive Order 9066; Executive Order 9981; NSC 68; Pentagon Papers; Zimmermann Telegram|Zimmerman Telegram; Long Telegram; Einstein Szilard letter; Potsdam Declaration; Japanese Instrument of Surrender; German Instrument of Surrender; UN General Assembly Resolution 181; Sykes Picot Agreement; San Remo Resolution; Helsinki Accords; Paris Peace Accords; Good Friday Agreement; Treaty of Nanking; Treaty of Portsmouth; Treaty of Waitangi; Treaty of Kadesh; Golden Bull of 1356; Edict of Milan; Edict of Worms; Code of Justinian|Corpus Juris Civilis; Twelve Tables; Code of Ur Nammu; Behistun Inscription; Amarna letters; Vindolanda tablets; Palermo Stone; Narmer Palette; Meshe Stele|Mesha Stele; Tel Dan Stele; Merneptah Stele; Siloam inscription; Hammurabi stele; Letter of Aristeas
 
 # Name a historical invention from the 1800s @history
 1: telephone; light bulb
@@ -583,20 +583,20 @@
 6: lint roller; mesh laundry bag
 
 # Name something in a garage @everyday
-1: car; bicycle
-2: tools; ladder
-3: shelving; paint
-4: rake; shovel
-5: workbench; air compressor
-6: socket set; shop vacuum
+1: car; bicycle; truck; garage door; bike; lawn mower|lawnmower; automobile; vehicle; trash can; toolbox
+2: tools; ladder; motorcycle; boxes; tires; garden hose; garbage can; recycling bin; hammer; screwdriver; wrench; snow blower|snowblower; sports equipment; golf clubs; gas can; broom; drill; power tools; shelves; storage bins; car keys; SUV; van; grill; freezer
+3: shelving; paint; Porsche; Ford; Chevy|Chevrolet; Toyota; Honda; BMW; Mercedes|Mercedes Benz; Tesla; Corvette; Jeep; Lexus; Audi; Cadillac; Mustang; convertible; minivan; pickup truck; pickup; sedan; sports car; convertible top; car door; windshield; spare tire; jack; oil; motor oil; battery; car battery; charger; extension cord; plunger; door opener|garage door opener; garage door remote; light bulb; window; door; attic; concrete; floor; wall; ceiling; work boots; gloves; helmet; baseball bat; basketball; hockey stick; soccer ball; sled; skis; skateboard; scooter; rollerblades; stroller; cooler; patio furniture; weed whacker|weed eater; leaf blower; wheelbarrow; paint cans; paint brush; paint roller; car wash soap; trash; refrigerator|fridge; Porsche 911 Turbo|911 Turbo; Porsche Panamera|Panamera; Porsche Cayman; Porsche 718; Porsche Carrera|Carrera; Porsche 911 Carrera; Tesla Model S|Model S; Tesla Model X|Model X; Ford Mustang; Ford F150|Ford F 150|F150; Subaru Outback|Outback; BMW X5|X5; Rivian R1S; Rivian R1T; Mercedes Benz G Class|G wagon
+4: rake; shovel; Ferrari; Lamborghini; Bentley; Volvo; Volkswagen|VW; Nissan; Hyundai; Kia; Subaru; Mazda; Acura; Infiniti; Chrysler; Dodge; Buick; GMC; Lincoln; Toyota Camry|Camry; Prius; Civic; Accord; Wrangler; Model Y; Model 3; Range Rover; Land Rover; Mini Cooper; Jaguar; Harley Davidson|Harley; Porsche 911|911; Porsche Cayenne|Cayenne; Porsche Macan|Macan; Taycan; Boxster; station wagon; hatchback; moped; electric bike|ebike; electric car|EV; snowmobile; ATV; kayak; canoe; paddleboard; surfboard; tent; sleeping bag; camping gear; camping chair; folding chair; folding table; tennis racket|tennis racquet; pickleball paddle; fishing rod; tackle box; golf bag; golf ball; baseball glove; baseball; football; ice skates; hockey skates; snowboard; snow shovel; ice scraper; road salt; rock salt; salt; boots; coats; shoes; mud; spider; spiderweb|cobweb; mouse; mousetrap; bug; dust; leaves; oil stain; cardboard box; wood; lumber; nails; screws; pliers; tape measure; duct tape; saw; chainsaw; hedge trimmer; pressure washer; bucket; mop; sponge; rags; car seat; car cover; bike rack; bike pump; socket wrench
+5: workbench; air compressor; jack stands; hydraulic jack; jumper cables; tire gauge; tire iron; lug wrench; antifreeze; coolant; windshield washer fluid; WD-40; grease; funnel; gasoline; diesel; oil filter; spark plugs; air filter; brake fluid; transmission fluid; hubcap; rims; snow tires; tire chains; exhaust pipe; license plate; car mats; floor mat; doormat; car wax; polish; chamois; mechanic; tool chest; pegboard; hooks; rafter; garage spring; garage door track; keypad; motion sensor; light switch; outlet; shop light; fluorescent light; circuit breaker; fuse box; water heater; furnace; washer; dryer; utility sink; fire extinguisher; smoke detector; flashlight; radio; mini fridge; beer; beer fridge; dog food; bird seed; fertilizer; potting soil; flower pot; planter; seed packet; garden tools; hoe; pitchfork; pruning shears; sprinkler; hose reel; grill brush; charcoal; propane tank; Christmas lights; holiday decorations; luggage; suitcase; old furniture; spare parts; step stool; step ladder; hex key; wire stripper
+6: socket set; shop vacuum; vise|vice; bench grinder; drill press; table saw; jigsaw; circular saw; band saw; miter saw; shop vac; torque wrench; ratchet; Allen wrench; impact driver; drill bits; sander; sandpaper; sawhorse; carpenter square; level; wire cutters; zip ties; bungee cords; tarp; ratchet straps; air hose; leaf rake; oil drain pan; creeper; car lift; EV charger; battery tender; sump pump; safety goggles; ear protection; respirator; paint thinner; wood stain; caulk gun; chain hoist; spudger; screw extractor
 
 # Name something in a bakery @everyday
-1: bread; cake
-2: cookies; pastries
-3: flour; rolling pin
-4: muffins; bagels
-5: tart; pie crust
-6: proofing basket; pastry brush
+1: bread; cake; sugar; oven; baker; cookie; dough; yeast; pie; pastry
+2: cookies; pastries; bakery case|display case; cash register; apron; baking sheet; icing; frosting; cupcake; brownie; wedding cake; birthday cake; coffee; loaf; bun; roll; bread slicer; bread knife; butter; eggs; milk; mixing bowl; mixer; whisk; spatula; pan; bread pan; cake pan; cooling rack
+3: flour; rolling pin; white bread|white; wheat bread; sourdough; rye bread; bagel; baguette; croissant; pita; cornbread; brioche; muffin; doughnut|donut; cinnamon roll; chocolate chip cookie; oatmeal cookie; peanut butter cookie; sugar cookie; chocolate cake; vanilla cake; carrot cake; cheesecake; rugelach; mandelbrot; hamantaschen|hamentashen; kichel; black and white cookie; rainbow cookie; honey cake; apple cake; coffee cake; marble rye; onion roll; poppy seed bagel; everything bagel; sesame bagel; onion bagel; bagel chips; chocolate babka; cinnamon babka; macaroon; macaron; apple pie; cherry pie; pecan pie; pumpkin pie; lemon meringue pie; apple tart; fruit tart; lemon tart; cannoli; eclair; cream puff; strudel; apple strudel; apple turnover; fritter; apple fritter; almond croissant; chocolate croissant; pain au chocolat; blueberry muffin; bran muffin; chocolate chip muffin
+4: muffins; bagels; ciabatta; focaccia; naan; tortilla; pumpernickel; challah; english muffin; multigrain bread; rolls|dinner roll; banana bread; biscuit; flatbread; soda bread; garlic bread; french bread; italian bread; zucchini bread; danish; scone; bear claw; turnover; gingerbread cookie; shortbread cookie; snickerdoodle; biscotti; red velvet cake; angel food cake; tiramisu; black forest cake; parchment paper; oven mitt; oven rack; piping bag; piping tip; cake stand; pie tin; buttercream; fondant; ganache; marzipan; custard; jelly; fruit filling; chocolate chips; sprinkles; cocoa powder; cinnamon; honey; vanilla; baking powder; baking soda; salt; cream; raisins; walnuts; pecans; almonds; poppy seeds; sesame seeds; sourdough starter; dough hook; scale; measuring cup; sifter; bread basket; bread rack; bread crumbs; breadsticks; box; cake box; paper bag; tongs; menu; sign; counter; customers; gloves; chef; chef hat; pastry chef; cashier
+5: tart; pie crust; chapati|roti; injera; matzo|matzah; lavash; pretzel; zwieback; babka; stollen; panettone; potato bread; kouign amann; cruller; madeleine; linzer; opera cake; marble cake; baklava; palmier; profiterole; paris brest; mille feuille; napoleon; tarte tatin; galette; strawberry shortcake; flan; flourless chocolate cake; linzer torte; sachertorte; cream horn; kolache; paczki; zeppole; sufganiyot; marble loaf; lemon bar; blondie; meringue; gingersnap; fortune cookie; oatmeal raisin cookie; double chocolate cookie; butter cookie; molasses cookie; lace cookie; thumbprint cookie; pound cake; lemon cake; sponge cake; fruitcake; bundt cake; layer cake; tres leches cake; chiffon cake
+6: proofing basket; pastry brush; paratha; puri; bhatura; focaccia di recco; bazlama; pandesal; pan de muerto; kulich; colomba; barmbrack; pain de mie; fougasse; ekmek; tsoureki; khubz; bammy; pao de queijo; arepa; crumpet; bialy; anadama; canelé; ensaimada; springerle; krumkake; dacquoise; princess cake
 
 # Name something in a hotel room @everyday
 1: bed; television
@@ -615,57 +615,57 @@
 6: microfilm reader; book drop
 
 # Name something used on Shabbat @jewish
-1: candles; challah
-2: wine; kiddush cup
-3: candlesticks; prayer book
+1: candles|Shabbat candles|Shabbos candles; challah|challa|challah bread
+2: wine|Kiddush wine; kiddush cup|kiddush goblet
+3: candlesticks; prayer book|siddur
 4: challah cover; havdalah candle
 5: spice box; besamim
 6: kiddush tray; becher
 
 # Name something associated with Hanukkah @jewish
-1: menorah; latkes
-2: dreidel; donuts
-3: gelt; shamash
-4: sufganiyot; hanukkiah
-5: olive oil; hanukkah candles
-6: maoz tzur; al hanissim
+1: menorah|Chanukah menorah|Hanukkah menorah; latkes|latke|potato pancakes
+2: dreidel|dreydl|sevivon; donuts|doughnuts|jelly donuts|jelly doughnuts
+3: gelt|chocolate coins|Chanukah gelt|Hanukkah gelt; shamash
+4: sufganiyot; hanukkiah|chanukiah|chanukiyah|hanukiah
+5: olive oil; hanukkah candles|Chanukah candles|candles|candle lighting
+6: maoz tzur|maoz zur|rock of ages; al hanissim
 
 # Name something associated with Purim @jewish
-1: hamantaschen; megillah
-2: costumes; gragger
-3: carnival; mask
+1: hamantaschen; megillah; Esther; Haman; Mordecai|Mordechai; noise maker|noisemaker|grogger|gregger; hamantashen|hamantasch|hamentashen; Book of Esther|Megillat Esther; party
+2: costumes; gragger; costume parade; dressing up; candy; gift baskets|shalach manos|mishloach manos; feast; king; Queen Vashti|Vashti; Ahasuerus|Achashverosh; Persia; Shushan|Susa; triangle cookies; booing; noise; donating to charity|charity; tzedakah
+3: carnival; mask; reading the megillah|Megillah reading; scroll; Adar; Fast of Esther; Shushan Purim; Purim carnival; Purim parade; spiel; prizes; crown; wine; poppy seeds; poppy seed hamantaschen; apricot hamantaschen; prune hamantaschen; triangle; three cornered hat; Hamans hat; casting lots; lots; festive meal; Kreplach; Al Hanissim; Adloyada
 4: mishloach manot; groggers
 5: queen esther; purim spiel
 6: matanot laevyonim; seudah
 
 # Name something associated with Sukkot @jewish
-1: sukkah; lulav
-2: etrog; branches
+1: sukkah|sukka|succah|booth; lulav|lulab
+2: etrog|esrog|citron; branches
 3: fruit; willow
 4: myrtle; palm frond
-5: schach; ushpizin
+5: schach|sechach|skhakh|s chach; ushpizin
 6: hadassim; aravot
 
 # Name a food served at a Jewish celebration @jewish
 1: challah; brisket
 2: chicken soup; bagels
-3: kugel; knishes
-4: rugelach; blintzes
-5: babka; kreplach
-6: kasha varnishkes; mandelbrot
+3: kugel; knishes; latkes|latke; matzo ball soup|matzah ball soup; gefilte fish; sufganiyot|jelly doughnuts; Chanukah gelt|Hanukkah gelt; matzo|matzah; apples and honey; hamantaschen|hamentashen; honey cake; potato pancakes; pastrami; corned beef; bagel; lox; rye bread; pickles; matzo ball|matzah ball; pastrami on rye; corned beef on rye; Reuben|Reuben sandwich; bagel and lox|lox and bagels; knish; cream cheese; potato knish; coleslaw; potato salad; schmear; chicken salad; smoked salmon; nova lox|nova; roast beef; turkey sandwich; half sour pickles; kosher dill; dill pickle; onion bagel; everything bagel; sesame bagel; marble rye; black and white cookie; hummus; falafel; pita; shakshuka; Israeli salad; shawarma; bourekas|borekas; tahini; sabich; schnitzel; matbucha; laffa; malawach|malawah
+4: rugelach; blintzes; charoset|haroset; noodle kugel; matzo brei|matzah brei; cholent|chulent; brisket sandwich; tsimmes|tzimmes; round challah; chopped liver; kishke; stuffed cabbage; whitefish salad; tuna salad; smoked whitefish; potato kugel; cheese blintzes; chicken noodle soup; split pea soup; mushroom barley soup; cabbage soup; Russian dressing; sauerkraut; mustard; sour cream; applesauce; liver sandwich; chopped herring; carrot cake; cheesecake; chocolate babka; tongue sandwich; egg cream; bialy; salami; hot dog; sour pickles; schmaltz; kasha knish; spinach knish; egg bagel; poppy seed bagel; pumpernickel; chicken in the pot; pickle spear; french fries; onion rings; garlic bagel; chopped salad; salami and eggs; roast turkey; stuffed derma; borscht; kishka; Cel Ray; Dr Browns|Dr Browns soda; cream soda; jachnun; zhug|schug; ptitim; labneh; mujaddara; kubbeh|kibbeh; amba; malabi; knafeh|kunafa; bouza; arayes; freekeh; stuffed grape leaves
+5: babka; kreplach; bimuelos|bunuelo; burmuelo; pomegranate salad; leek patties; spinach fritada; mina de carne; fish balls in tomato sauce; kishke gravy; herring salad; pickled herring; egg salad; liverwurst; gribenes; lokshen; farfel; pickled tongue; pickled tomatoes; schmaltz herring; rainbow cookies; coconut macaroons; chocolate egg cream; prune danish; cheese danish; lox eggs and onions|LEO; corned beef hash; barley soup; liver knish; shakshuka sandwich; sambusak; burekitas; lachmagine; Jerusalem mixed grill; hamin; bissara
+6: kasha varnishkes; mandelbrot; mina de espinaca; pan de siete cielos; boyos; pastelicos; travados; roskas; kaak; rolled beef; Romanian steak; derma; smoked sable; smoked chub; p'tcha|pitcha; cheese bagel; kishke stuffing; kippered salmon; sablefish; matjes herring; belly lox; sable plate; sour cherry soup; sweet and sour cabbage; sour rye; onion roll; bow tie cookies; marble halvah|halva; rugelach cookies; cucumber salad; beet salad; garlic pickles; lachuch|lahoh; kibbeh soup; semolina cake; orange basbousa; hamin eggs; sfinge
 
 # Name something used at a synagogue service @jewish
-1: Torah; tallit
-2: kippah; prayer book
-3: siddur; ark
-4: shofar; yad
+1: Torah|Sefer Torah|Torah scroll; tallit|tallis|prayer shawl
+2: kippah|kippa|yarmulke|yamaka|skullcap; prayer book
+3: siddur|siddurim; ark|Aron Kodesh|holy ark
+4: shofar; yad|Torah pointer|pointer
 5: torah mantle; haftarah scroll
 6: gabbai table; torah breastplate
 
 # Name a food served at a Passover seder @jewish
-1: matzo; brisket
-2: gefilte fish; matzo ball soup
-3: charoset; hard boiled egg
-4: horseradish; parsley
-5: potato kugel; roast chicken
+1: matzo|matzah|matza|matzoh|unleavened bread; brisket
+2: gefilte fish; matzo ball soup|matzah ball soup|matzoh ball soup|matza ball soup
+3: charoset|haroset|charoses|haroseth|charoseth; hard boiled egg|egg|roasted egg|beitzah
+4: horseradish|maror|bitter herbs|chrein; parsley|karpas
+5: potato kugel|kugel|kigel; roast chicken
 6: chopped liver; macaroons

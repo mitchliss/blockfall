@@ -375,12 +375,12 @@
 6: spudger; screw extractor
 
 # Name something in a refrigerator @everyday
-1: milk; eggs
-2: cheese; butter
-3: yogurt; juice
-4: ketchup; mustard
-5: leftovers; pickles
-6: capers; miso paste
+1: milk; eggs; food; water; meat; fruit; vegetables; beer; soda|pop; orange juice; mayonnaise|mayo; chicken; lettuce
+2: cheese; butter; salad; salad dressing; bacon; wine; fish; cream; sour cream; half and half; cream cheese; deli meat; cold cuts; ham; turkey; hot dogs; steak; soup; condiments; jar; bottle; can; container; light; light bulb; shelf; drawer; crisper; ice; iced tea; lemonade; diet coke; Coke; Pepsi
+3: yogurt; juice; LaCroix; sparkling water; seltzer; almond milk; soy milk; oat milk; skim milk; whole milk; chocolate milk; coffee creamer; whipped cream; ground beef; sausage; salmon; shrimp; tofu; hummus; guacamole; salsa; jelly; jam; olives; soy sauce; barbecue sauce|BBQ sauce; hot sauce; horseradish; ranch dressing; pesto; applesauce; grape juice; cranberry juice; apple juice; carrot juice; white wine; champagne; ginger ale; pickle jar; egg carton; milk carton; Tupperware; water filter; baking soda; apple; banana; orange; strawberry; grape; mango; pineapple; watermelon; peach; pear; cherry; blueberry; carrot; broccoli; potato; tomato; corn; spinach; onion; cucumber; celery; pea; green bean; pepper|bell pepper; cauliflower; cheddar|cheddar cheese; mozzarella|mozzarella cheese; swiss|swiss cheese; parmesan|parmesan cheese; brie|brie cheese; gouda|gouda cheese; feta|feta cheese; provolone|provolone cheese; pepper jack|pepper jack cheese; colby|colby cheese; Caesar; fruit salad; potato salad; coleslaw
+4: ketchup; mustard; schmaltz; matzo ball soup|matzah ball soup; lox; smoked salmon; whitefish salad; gefilte fish; chopped liver; brisket; pastrami; corned beef; noodle kugel; blintzes; schmear; borscht; half sour pickles; Israeli salad; tahini; labneh; sauerkraut; kimchi; kombucha; kefir; buttermilk; sriracha; dill; parsley; cilantro; scallions; garlic; ginger; anchovies; lemon juice; lime juice; pomegranate juice; jar of pickles; water pitcher; electric light; expiration date; kiwi|kiwifruit; papaya; plum; raspberry; cantaloupe; grapefruit; lemon; lime; pomegranate; apricot; fig; guava; nectarine; passion fruit|passionfruit; lychee|litchi; tangerine; clementine; blackberry; honeydew; coconut; cranberry; persimmon; zucchini|courgette; cabbage; asparagus; kale; mushroom; sweet potato; eggplant|aubergine; beet|beetroot; brussels sprout; radish; artichoke; leek; squash; turnip; okra; pumpkin; bok choy; arugula|rocket; parsnip; shallot; blue cheese; ricotta|ricotta cheese; camembert|camembert cheese; havarti|havarti cheese; monterey jack|monterey jack cheese; muenster|muenster cheese; goat cheese; gruyere|gruyere cheese; manchego|manchego cheese; gorgonzola|gorgonzola cheese; roquefort|roquefort cheese; stilton|stilton cheese; mascarpone|mascarpone cheese; edam|edam cheese; asiago|asiago cheese; cottage cheese; romano|romano cheese; halloumi|halloumi cheese; Greek salad; macaroni salad; tabbouleh; caprese
+5: leftovers; pickles; dragon fruit|pitaya; starfruit|carambola; kumquat; quince; gooseberry; date; mulberry; boysenberry; elderberry; jackfruit; plantain; durian; rambutan; loquat; rutabaga|swede; kohlrabi; fennel; endive; jicama; chard|swiss chard; collard greens|collards; watercress; daikon; celeriac; scallion|green onion; butternut squash; emmental|emmental cheese; fontina|fontina cheese; burrata|burrata cheese; comte|comte cheese; jarlsberg|jarlsberg cheese; paneer|paneer cheese; taleggio|taleggio cheese; pecorino|pecorino cheese; queso fresco|queso fresco cheese; boursin|boursin cheese; limburger|limburger cheese; port salut|port salut cheese; fattoush; niçoise
+6: capers; miso paste; mangosteen; cherimoya; salak|snake fruit; jabuticaba; feijoa; soursop|guanabana; tamarillo; pawpaw; medlar; ugli fruit|ugli; longan; sapodilla; lucuma; yuzu; bael; ackee; salsify; romanesco; sunchoke|jerusalem artichoke; cardoon; fiddlehead; samphire; burdock; lotus root; mizuna; tatsoi; chayote; ramp|ramps; oca; kai lan|gai lan|chinese broccoli; malanga; taro; epoisses|epoisses cheese; raclette|raclette cheese; reblochon|reblochon cheese; wensleydale|wensleydale cheese; red leicester|red leicester cheese; caciocavallo|caciocavallo cheese; mimolette|mimolette cheese; tete de moine|tete de moine cheese; cotija|cotija cheese; oaxaca|oaxaca cheese; leerdammer|leerdammer cheese; gjetost|gjetost cheese; casu marzu|casu marzu cheese; morbier|morbier cheese; humboldt fog|humboldt fog cheese; stracchino|stracchino cheese; scamorza|scamorza cheese; appenzeller|appenzeller cheese; idiazabal|idiazabal cheese; vacherin|vacherin cheese; waldorf; shirazi
 
 # Name a Chicago train station near downtown @chicago
 1: Union Station; Ogilvie
@@ -394,9 +394,9 @@
 1: Grant Park; Lincoln Park
 2: Millennium Park; Humboldt Park
 3: Jackson Park; Garfield Park
-4: Washington Park; Montrose Harbor
-5: Ping Tom Park; Winnemac Park
-6: Horner Park; Douglas Park
+4: Washington Park; Montrose Harbor; Burnham Park; Maggie Daley Park; Northerly Island; Promontory Point
+5: Ping Tom Park; Winnemac Park; Montrose Point; Ohio Street Beach Park
+6: Horner Park; Douglas Park; Park 566; Calumet Park
 
 # Name a Chicago theater @chicago
 1: Chicago Theatre; Steppenwolf

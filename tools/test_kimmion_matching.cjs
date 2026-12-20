@@ -25,16 +25,49 @@ for(const p of bank){
  ctx.chart(p);
  for(const f of p.forms)assert.equal(ctx.match(f.k,p)?.a,f.v.a,f.k);
 }
+for(const [part,guesses] of [
+ ['famous author',['Blume','Judy Blume','Patterson','Wiesel']],
+ ["that's purple",['purple grapes','eggplant']],
+ ['in a garage',['Porsche','a red Porsche 911','my Porsche','Porsche 911 turbo']],
+ ['historical document',['the Bible','Holy Bible','Torah','Torah scroll','Tanakh','Sefer Torah']],
+ ["find in a kitchen",['spork','a plastic spork','a silver fork','matzah ball soup']],
+ ['farm animal',['baby goat','cow']],
+ ['animal found in Africa',['African lion','giraffe']],
+ ['musical instrument',['violin','oboe']],
+ ['in a refrigerator',['lox','hummus']],
+ ['in a bakery',['babka','challah']],
+ ["grandmother's kitchen",['spork','kugel']],
+ ['food served at a Jewish celebration',['kugel','brisket']]
+]){
+ const p=find(part);
+ assert.ok(p.answerCount>=200,p.text+' '+p.answerCount);
+ for(const guess of guesses)assert.ok(ctx.match(guess,p)?.exact,p.text+': '+guess);
+}
+assert.equal(ctx.match('a red Porsche and a giraffe',find('in a garage')),null);
+assert.equal(ctx.match('Torah',find('in a garage')),null);
+assert.equal(ctx.match('Porsche',find('historical document')),null);
 (async()=>{
  const p=find('type of cheese');let calls=0;
- ctx.getJSON=async url=>{calls++;assert.match(url,/srlimit=150/);return {query:{search:Array.from({length:150},(_,i)=>({title:'Example '+i}))}}};
+ ctx.getJSON=async url=>{calls++;assert.match(url,/srlimit=200/);return {query:{search:Array.from({length:200},(_,i)=>({title:'Example '+i}))}}};
  await ctx.warmAnswers(p);await ctx.warmAnswers(p);
- assert.equal(calls,1);assert.equal(vm.runInContext("leads.get(BANK[2]).size",ctx),150);
+ assert.equal(calls,1);assert.equal(vm.runInContext("leads.get(BANK[2]).size",ctx),200);
  assert.equal(ctx.match('Example 99',p),null);
  ctx.getJSON=async()=>({query:{pages:{1:{ns:0,title:'Oboe',extract:'The oboe is a woodwind instrument.',categories:[{title:'Category:Woodwind instruments'}]}}}});
  assert.equal((await ctx.onlineCheck('oboe',strings)).ok,false);
  assert.equal((await ctx.onlineCheck('oboe',find('woodwind instrument'))).ok,true);
  assert.equal((await ctx.onlineCheck('oboe',find('word that means happy'))).ok,false);
+ for(const [topic,title,category] of [
+  ['animal found in Africa','Boomslang','Snakes of Africa'],
+  ['find in a kitchen','Mezzaluna','Kitchen utensils'],
+  ['in a garage','Torque wrench','Hand tools']
+ ]){
+  ctx.getJSON=async url=>{
+    assert.ok(decodeURIComponent(url).includes('Category:'+category));
+    return {query:{pages:{1:{ns:0,title,categories:[{title:'Category:'+category}]}}}};
+  };
+  assert.equal((await ctx.onlineCheck(title,find(topic))).ok,true,topic);
+  assert.equal((await ctx.onlineCheck('unrelated',find(topic))).ok,false);
+ }
  ctx.CFG.online=false;await ctx.warmAnswers(find('fruit'));assert.equal(calls,1);
  console.log('Offline matching, aliases, phonetics, ambiguity, prefetch and privacy passed.');
 })();
@@ -49,3 +82,42 @@ assert.equal(ctx.match('violn',strings).near,true);
 assert.equal(ctx.match('violin',strings).t,0);
 assert.equal(ctx.match('zzzzzzzy',{tiers:[Array.from({length:100},(_,i)=>'choice'+i).concat('zzzzzzzz').join(';')]}),null);
 assert.doesNotMatch(html,/It counts|honorOrRetry|G\.honor/);
+for(const [topic,guess] of [['type of cheese','cheddar cheese'],['kind of cookie','chocolate chip cookie'],['type of whale','humpback'],['synagogue service','Torah scroll'],['associated with Hanukkah','Chanukah candles'],['food served at a Passover seder','matzah']]){
+ assert.ok(ctx.match(guess,find(topic))?.exact,guess);
+}
+
+// Audit every declared relationship, including terms added in future bank edits.
+const links=vm.runInContext('RELATED',ctx);
+const byName=new Map(bank.map(p=>[p.text.replace(/^Name /,''),p]));
+let inherited=0,expanded=0;
+for(const [parent,children] of Object.entries(links)){
+ const p=byName.get(parent);
+ assert.ok(p,parent);
+ const extra=new Set();
+ for(const key of children){
+   const child=byName.get(key);
+   assert.ok(child,key);
+   for(const {k} of child.forms){
+     if(k.length<3)continue;
+     const result=ctx.match(k,p);
+     assert.ok(result?.exact,parent+' should recognize '+k+' from '+key);
+     if(result.how==='related')extra.add(k);
+   }
+ }
+ if(extra.size)expanded++;
+ inherited+=extra.size;
+}
+console.log(expanded+' charts gain '+inherited+' exact related forms (including aliases).');
+for(const [key,guesses] of [
+ ['find in a kitchen',['an egg beater','eggbeaters','egg-beaters','eggbeater']],
+ ['animal found in Africa',['snake','snakes','African snake','black mamba']],
+ ['a breakfast food',['Cheerios','Frosted Flakes']],
+ ['a part of the human body',['femur','clavicle']],
+ ['a word with a double letter',['mozzarella']],
+ ['a word that starts with B',['broccoli']]
+]){
+ for(const q of guesses)assert.ok(ctx.match(q,find(key))?.exact,key+' / '+q);
+}
+for(const [key,q] of [['a breakfast cereal','waffles'],['a word that starts with B','mozzarella'],['animal found in Africa','egg beater'],['a string instrument','oboe'],['a string instrument','electric oboe'],['a breakfast food','Cheerios and cement']]){
+ assert.equal(ctx.match(q,find(key)),null,q);
+}

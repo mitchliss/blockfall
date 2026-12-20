@@ -2,9 +2,9 @@
 1: apple; banana; orange; strawberry; grape
 2: mango; pineapple; watermelon; peach; pear; cherry; blueberry
 3: kiwi|kiwifruit; papaya; plum; raspberry; cantaloupe; grapefruit; lemon; lime; pomegranate; apricot
-4: fig; guava; nectarine; passion fruit|passionfruit; lychee|litchi; tangerine; clementine; blackberry; honeydew; coconut; cranberry; persimmon
-5: dragon fruit|pitaya; starfruit|carambola; kumquat; quince; gooseberry; date; mulberry; boysenberry; elderberry; jackfruit; plantain; durian; rambutan; loquat
-6: mangosteen; cherimoya; salak|snake fruit; jabuticaba; feijoa; soursop|guanabana; tamarillo; pawpaw; medlar; ugli fruit|ugli; longan; sapodilla; lucuma; yuzu; bael; ackee
+4: fig; guava; nectarine; passion fruit|passionfruit; lychee|litchi; tangerine; clementine; blackberry; honeydew; coconut; cranberry; persimmon; prune; pumpkin; pomelo; physalis; pluot
+5: dragon fruit|pitaya; starfruit|carambola; kumquat; quince; gooseberry; date; mulberry; boysenberry; elderberry; jackfruit; plantain; durian; rambutan; loquat; prickly pear; pepino; pequi; pulasan
+6: mangosteen; cherimoya; salak|snake fruit; jabuticaba; feijoa; soursop|guanabana; tamarillo; pawpaw; medlar; ugli fruit|ugli; longan; sapodilla; lucuma; yuzu; bael; ackee; pitanga; peanut butter fruit; ponkan; pommerac; pear apple; pandanus; persian lime; peento; pineberry; purple mangosteen
 
 # Name a vegetable @food
 1: carrot; broccoli; potato; lettuce; tomato; corn
@@ -33,10 +33,10 @@
 # Name a dessert @food
 1: cake; ice cream; cookie|cookies; pie; brownie|brownies
 2: cheesecake; cupcake; pudding; apple pie; donut|doughnut; chocolate cake
-3: tiramisu; cobbler; creme brulee; sundae; mousse; jello|jell-o|gelatin; banana split; fudge; key lime pie
-4: baklava; cannoli; flan; eclair; macaron; panna cotta; strudel; trifle; carrot cake; red velvet cake; souffle; gelato
-5: pavlova; profiterole|profiteroles; tres leches; sticky toffee pudding; bread pudding; baked alaska; churros|churro; sorbet; rice pudding; madeleine; crumble; zeppole
-6: kulfi; gulab jamun; mochi; halva|halwa; knafeh|kunafa|kanafeh; clafoutis; mille-feuille|napoleon; sachertorte; kouign-amann; spotted dick; eton mess; semifreddo; zabaglione; dango; bingsu; basbousa; malva pudding; kheer; affogato; brigadeiro; croquembouche
+3: tiramisu; cobbler; creme brulee; sundae; mousse; jello|jell-o|gelatin; banana split; fudge; key lime pie; muffin; croissant; cinnamon roll; chocolate chip cookie; oatmeal cookie; peanut butter cookie; sugar cookie; vanilla cake
+4: baklava; cannoli; flan; eclair; macaron; panna cotta; strudel; trifle; carrot cake; red velvet cake; souffle; gelato; danish; scone; bear claw; turnover; gingerbread cookie; shortbread cookie; snickerdoodle; biscotti; angel food cake; black forest cake
+5: pavlova; profiterole|profiteroles; tres leches; sticky toffee pudding; bread pudding; baked alaska; churros|churro; sorbet; rice pudding; madeleine; crumble; zeppole; cruller; linzer; opera cake; marble cake
+6: kulfi; gulab jamun; mochi; halva|halwa; knafeh|kunafa|kanafeh; clafoutis; mille-feuille|napoleon; sachertorte; kouign-amann; spotted dick; eton mess; semifreddo; zabaglione; dango; bingsu; basbousa; malva pudding; kheer; affogato; brigadeiro; croquembouche; canelé; ensaimada; springerle; krumkake; dacquoise; princess cake
 
 # Name a type of bread @food
 1: white bread|white; wheat|whole wheat; sourdough; rye
@@ -103,12 +103,12 @@
 6: clark bar; idaho spud; goo goo cluster; abba-zaba; big hunk; cherry mash; chick-o-stick; valomilk; chunky; sky bar; bit-o-honey; wunderbar; flake; crunchie; boost; star bar; marathon
 
 # Name an animal found in Africa @animals
-1: lion; elephant; giraffe; zebra
-2: hippo|hippopotamus; rhino|rhinoceros; cheetah; gorilla; leopard
-3: hyena; crocodile; chimpanzee; ostrich; meerkat; warthog; wildebeest|gnu
-4: antelope; gazelle; baboon; lemur; buffalo|cape buffalo; jackal; flamingo; mongoose
-5: okapi; aardvark; bonobo; impala; kudu; springbok; mandrill; serval; vulture; secretary bird
-6: aye-aye; fossa; pangolin; dik-dik; klipspringer; gerenuk; caracal; shoebill; honey badger|ratel; bongo; sitatunga; dassie|rock hyrax; bushbaby|galago; okapi; gelada; hartebeest; bat-eared fox; aardwolf; nyala
+1: lion; elephant; giraffe; zebra; African elephant; African lion; African buffalo; African wild dog|painted dog|painted wolf; wild dog; monkey; snake
+2: hippo|hippopotamus; rhino|rhinoceros; cheetah; gorilla; leopard; African bush elephant|African savanna elephant; African forest elephant; mountain gorilla; black rhino|black rhinoceros; white rhino|white rhinoceros; Nile crocodile; chimp; plains zebra; Grevy's zebra; reticulated giraffe; Masai giraffe; blue wildebeest; spotted hyena; pygmy hippo|pygmy hippopotamus; cobra; mamba; black mamba; python; camel; dromedary; eland; oryx; waterbuck; wild boar
+3: hyena; crocodile; chimpanzee; ostrich; meerkat; warthog; wildebeest|gnu; leopard tortoise; tortoise; turtle; lizard; monitor lizard; chameleon; gecko; bat; fruit bat; fox; fennec fox; hedgehog; porcupine; African penguin|penguin; eagle; bald ibis; stork; crane; heron; pelican; parrot; hornbill; weaver bird; ibis; kingfisher; owl; hawk; falcon; bee eater; guinea fowl; marabou stork; pigeon; sparrow; sunbird; cattle egret; egret; ring tailed lemur; vervet monkey; colobus monkey; blue monkey; olive baboon; chacma baboon; red river hog; bushpig; bushbuck; duiker; reedbuck; sable antelope; roan antelope; Thomson's gazelle; Grant's gazelle; gemsbok; topi; greater kudu; lesser kudu; black wildebeest; mountain zebra; african civet|civet; genet; hyrax; rock python; green mamba; puff adder; gaboon viper
+4: antelope; gazelle; baboon; lemur; buffalo|cape buffalo; jackal; flamingo; mongoose; elephant shrew|sengi; black backed jackal; side striped jackal; African golden wolf; Ethiopian wolf; striped hyena; brown hyena; spotted genet; African wildcat; sand cat; black footed cat; African leopard; Barbary macaque; drill; red colobus; guereza; patas monkey; guenon; red tailed monkey; moustached guenon; golden monkey; De Brazza's monkey; western lowland gorilla; eastern lowland gorilla|Grauer's gorilla; Cross River gorilla; bush elephant; mouse lemur; indri; sifaka; ruffed lemur; tenrec; crowned lemur; slender mongoose; banded mongoose; dwarf mongoose; marsh mongoose; yellow mongoose; cape porcupine; crested porcupine; ground squirrel; tree hyrax; naked mole rat; mole rat; cape hare; riverine rabbit; African clawless otter; spotted necked otter; otter; giant forest hog; African wild ass; Barbary sheep; Nubian ibex; giant eland; common eland; blesbok; bontebok; red lechwe|lechwe; steenbok; oribi; addax; scimitar horned oryx; water chevrotain; zorilla|striped polecat
+5: okapi; aardvark; bonobo; impala; kudu; springbok; mandrill; serval; vulture; secretary bird; African fish eagle; martial eagle; crowned eagle; tawny eagle; bateleur; Verreaux's eagle; palm nut vulture; white backed vulture; lappet faced vulture; hooded vulture; griffon vulture; bearded vulture; Somali ostrich; grey crowned crane|gray crowned crane; blue crane; black crowned crane; southern ground hornbill; red billed hornbill; yellow billed hornbill; hoopoe; lilac breasted roller; superb starling; oxpecker; red billed oxpecker; grey go away bird; turaco; go away bird; African grey parrot|African gray parrot; lovebird; greater flamingo; lesser flamingo; great white pelican; pink backed pelican; goliath heron; black heron; sacred ibis; hadada ibis; hammerkop|hamerkop; saddle billed stork; white stork; yellow billed stork; kori bustard; helmeted guineafowl; common ostrich; grey heron; Malachite kingfisher; pied kingfisher; woodland kingfisher; bee; termite; tsetse fly; mosquito; dung beetle; scarab beetle; Goliath beetle; driver ant; ant; scorpion; locust; grasshopper; praying mantis; spider; baboon spider; butterfly; safari ant
+6: aye-aye; fossa; pangolin; dik-dik; klipspringer; gerenuk; caracal; shoebill; honey badger|ratel; bongo; sitatunga; dassie|rock hyrax; bushbaby|galago; okapi; gelada; hartebeest; bat-eared fox; aardwolf; nyala; Nile monitor; rock monitor; savanna monitor; African spurred tortoise|sulcata tortoise; radiated tortoise; panther chameleon; Jackson's chameleon; Namaqua chameleon; Nile softshell turtle; African dwarf crocodile; slender snouted crocodile; West African crocodile; boomslang; vine snake; spitting cobra; Egyptian cobra; Cape cobra; forest cobra; rinkhals; horned viper; ball python; green tree snake; African bullfrog; clawed frog; goliath frog; reed frog; desert rain frog; Nile perch; tilapia; lungfish; coelacanth; tigerfish; catfish; dugong; African manatee; Cape fur seal; whale shark; great white shark; bottlenose dolphin; humpback whale; southern right whale; leatherback turtle; green sea turtle
 
 # Name a breed of dog @animals
 1: labrador|lab|labrador retriever; golden retriever; german shepherd; poodle; bulldog
@@ -129,18 +129,18 @@
 # Name a bird @animals
 1: eagle; robin; pigeon; crow; parrot; owl
 2: sparrow; blue jay; cardinal; hawk; penguin; flamingo; duck; seagull|gull
-3: hummingbird; ostrich; peacock; swan; pelican; woodpecker; goose; chicken; turkey; dove; falcon
-4: toucan; vulture; heron; crane; stork; emu; canary; finch; raven; magpie; kingfisher; parakeet|budgie
-5: albatross; puffin; kiwi; cockatoo; egret; ibis; condor; oriole; nightingale; starling; wren; macaw; osprey
-6: hoatzin; shoebill; kakapo; quetzal; cassowary; hoopoe; lyrebird; frigatebird; bowerbird; kea; potoo; secretary bird; oilbird; bee-eater; tanager; grebe; loon; dipper; nuthatch; sandpiper; gannet; booby
+3: hummingbird; ostrich; peacock; swan; pelican; woodpecker; goose; chicken; turkey; dove; falcon; emperor penguin; king penguin; adelie penguin; gentoo penguin
+4: toucan; vulture; heron; crane; stork; emu; canary; finch; raven; magpie; kingfisher; parakeet|budgie; chinstrap penguin; macaroni penguin; rockhopper penguin; magellanic penguin; kestrel; harrier
+5: albatross; puffin; kiwi; cockatoo; egret; ibis; condor; oriole; nightingale; starling; wren; macaw; osprey; little penguin; galapagos penguin; kite
+6: hoatzin; shoebill; kakapo; quetzal; cassowary; hoopoe; lyrebird; frigatebird; bowerbird; kea; potoo; secretary bird; oilbird; bee-eater; tanager; grebe; loon; dipper; nuthatch; sandpiper; gannet; booby; fiordland penguin; erect crested penguin; merlin; caracara
 
 # Name an animal that lives in the ocean @animals
 1: shark; whale; dolphin; fish; octopus
 2: jellyfish; sea turtle|turtle; crab; starfish|sea star; seal; squid; lobster
-3: stingray|ray; clownfish; seahorse; orca|killer whale; sea lion; eel; walrus; shrimp
-4: manta ray; manatee; narwhal; sea urchin; barracuda; tuna; swordfish; coral; anemone|sea anemone; pufferfish; otter|sea otter
-5: anglerfish; beluga; hammerhead; marlin; moray eel; nautilus; sea cucumber; krill; cuttlefish; dugong; grouper; sunfish|mola
-6: blobfish; vampire squid; oarfish; sea pig; frilled shark; goblin shark; leafy sea dragon|sea dragon; nudibranch; sea butterfly|pteropod; siphonophore; gulper eel; coelacanth; mantis shrimp; lamprey; hagfish; isopod|giant isopod; dumbo octopus; barreleye; sea spider; tardigrade
+3: stingray|ray; clownfish; seahorse; orca|killer whale; sea lion; eel; walrus; shrimp; blue whale; humpback whale; sperm whale; great white shark; tiger shark; hammerhead shark; whale shark; emperor penguin; king penguin; adelie penguin; gentoo penguin
+4: manta ray; manatee; narwhal; sea urchin; barracuda; tuna; swordfish; coral; anemone|sea anemone; pufferfish; otter|sea otter; gray whale; beluga whale; fin whale; minke whale; bull shark; lemon shark; mako shark; thresher shark; chinstrap penguin; macaroni penguin; rockhopper penguin; magellanic penguin
+5: anglerfish; beluga; hammerhead; marlin; moray eel; nautilus; sea cucumber; krill; cuttlefish; dugong; grouper; sunfish|mola; bowhead whale; right whale; nurse shark; blue shark; little penguin; galapagos penguin
+6: blobfish; vampire squid; oarfish; sea pig; frilled shark; goblin shark; leafy sea dragon|sea dragon; nudibranch; sea butterfly|pteropod; siphonophore; gulper eel; coelacanth; mantis shrimp; lamprey; hagfish; isopod|giant isopod; dumbo octopus; barreleye; sea spider; tardigrade; sei whale; pygmy right whale; fiordland penguin; erect crested penguin
 
 # Name an insect @animals
 1: ant; bee; butterfly; fly; mosquito
@@ -191,9 +191,9 @@
 6: bumblebee bat; ghost bat; pipistrelle; hoary bat; mahogany glider; squirrel glider; yellow-bellied glider; leaf-nosed bat; noctule; vesper bat
 
 # Name a farm animal @animals
-1: cow; pig; chicken; horse; sheep
-2: goat; duck; turkey; donkey; rooster
-3: goose; llama; alpaca; mule; rabbit; bull; ox
-4: hen; lamb; calf; piglet; pony; dog; barn cat|cat
-5: bison; yak; water buffalo; emu; ostrich; guinea fowl; quail
-6: peacock; camel; zebu; reindeer; mink; pheasant; heifer; steer; ram; ewe; gander; capon; barrow; sow; wether; hinny; dzo; guinea pig
+1: cow; pig; chicken; horse; sheep; cattle; dairy cow; beef cow; chick; baby chick; goat kid|kid; horse foal|foal; swine|hog; duckling; laying hen
+2: goat; duck; turkey; donkey; rooster; sheepdog|sheep dog; guard dog; herding dog; workhorse|draft horse|draught horse; goat buck|billy goat; nanny goat; goat doe; stallion; mare; colt; filly; gelding; jackass; burro; gosling; baby goat; baby sheep; baby cow; baby horse; dairy cattle; beef cattle; dairy goat; broiler; boar
+3: goose; llama; alpaca; mule; rabbit; bull; ox; border collie; Australian shepherd; Great Pyrenees; Australian cattle dog; collie; corgi; rat terrier; farm dog; barn owl; mouse; rat; pigeon; dove; bee|honeybee|honey bee; peafowl; goose chick; drake; broodmare; miniature horse; draft pony; racehorse; work ox; longhorn|Texas longhorn; Holstein|Holstein Friesian; Angus|Black Angus; Jersey cow|Jersey; Hereford; Hampshire pig; Berkshire pig; potbellied pig|pot belly pig; Highland cow|Highland cattle; Guernsey; donkey foal; jenny; meat goat; Merino|Merino sheep; layer; pullet; cockerel; gilt; tom turkey|gobbler; poult; beefalo; ostrich chick; buffalo
+4: hen; lamb; calf; piglet; pony; dog; barn cat|cat; Clydesdale; Percheron; Shire horse; Shetland pony; quarter horse|American quarter horse; Appaloosa; Arabian horse; thoroughbred; paint horse; Belgian horse; Morgan horse; Friesian horse; Welsh pony; Haflinger; Icelandic horse; Fjord horse; miniature donkey; miniature pig; goat wether; pygmy goat; Boer goat; Nubian goat; Angora goat; Alpine goat; Saanen goat; Nigerian dwarf goat; fainting goat|myotonic goat; cashmere goat; LaMancha goat; Angora rabbit; Flemish giant rabbit; New Zealand rabbit; Rex rabbit; Holland lop; meat rabbit; chinchilla rabbit; Silkie|Silkie chicken; Rhode Island Red; Leghorn; Plymouth Rock chicken|Barred Rock; Orpington; Wyandotte; Brahma chicken; Australorp; Cornish hen; game hen; broody hen; bantam; Polish chicken; Pekin duck; Muscovy duck; Indian Runner duck; Rouen duck; Khaki Campbell duck; Aylesbury duck; Toulouse goose; Embden goose; Chinese goose; African goose; Canada goose; wild turkey; Bronze turkey; Bourbon Red turkey; white turkey; swan; partridge
+5: bison; yak; water buffalo; emu; ostrich; guinea fowl; quail; red Angus; Brahman cattle; Charolais; Simmental; Limousin cattle; Galloway cattle; Belted Galloway; Dexter cattle; Ayrshire; Brown Swiss; Milking Shorthorn; Shorthorn; Red Poll; Devon cattle; Chianina; Wagyu; water buffalo calf; beef bull; feeder calf; yearling; veal calf; ram lamb; ewe lamb; yearling lamb; Suffolk sheep; Dorset sheep; Hampshire sheep; Lincoln sheep; Romney sheep; Cheviot sheep; Icelandic sheep; Shetland sheep; Jacob sheep; Dorper sheep; Texel sheep; Southdown sheep; Corriedale sheep; Katahdin sheep; Rambouillet; Barbados Blackbelly; Leicester Longwool; Scottish Blackface; cashmere buck; ram goat; Duroc; Landrace pig; Large White pig; Yorkshire pig; Tamworth pig; Gloucestershire Old Spots; Mangalitsa|Mangalica; KuneKune; Chester White; Poland China; red wattle pig; feral hog; guinea hen; peahen; guinea cock; guinea keet; emu chick; ostrich hen; beehive queen|queen bee; worker bee; drone bee; earthworm|worm; fish; trout; tilapia; catfish; salmon; carp; shrimp; crayfish|crawfish
+6: peacock; camel; zebu; reindeer; mink; pheasant; heifer; steer; ram; ewe; gander; capon; barrow; sow; wether; hinny; dzo; guinea pig; rainbow trout; sturgeon; koi; oyster; mussel; clam; snail; silkworm; cricket; mealworm; black soldier fly; red wiggler; alpaca cria|cria; vicuna; rhea; red deer; fallow deer; elk; deer; ostrich rooster; dromedary; Bactrian camel; ferret; European rabbit; water buffalo bull; Maremma sheepdog; Anatolian shepherd; Old English sheepdog; Shetland sheepdog; Komondor; Akbash; Kuvasz; Australian kelpie; Puli; Welsh collie; Catahoula leopard dog; Swedish Vallhund; English shepherd; Dutch shepherd; Bouvier des Flandres; Welsh mountain pony; Suffolk Punch; American Cream Draft; Poitevin donkey; American Mammoth Jackstock
