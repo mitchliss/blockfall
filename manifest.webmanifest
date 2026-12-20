@@ -1,7 +1,7 @@
 {
   "name": "Kim's Game Center",
   "short_name": "Kim's Games",
-  "description": "BlockFall, Solitaire, Backgammon, Blackjack and Kimmion. No ads.",
+  "description": "BlockFall, Solitaire, Backgammon, Blackjack, Kimmion and MTap. No ads.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
