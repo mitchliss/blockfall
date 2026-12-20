@@ -1,7 +1,7 @@
 // BlockFall offline support. With a connection the game always loads the newest version from the web (and
 // saves it); without one, it opens from the copy saved on the phone. Fonts and the icon are served from the
 // saved copy and refreshed in the background.
-const CACHE='kims-games-v7.23';
+const CACHE='kims-games-v7.24';
 const CORE=['./','index.html','blockfall.html','solitaire.html','backgammon.html','blackjack.html','kimmion.html','poker.html','icon-v2-180.png','icon-v2-512.png','manifest.webmanifest','cooper.jpg',
   ...['golden','aurora','hills','lanterns','starlight'].flatMap(n=>['bg/'+n+'.jpg','bg/'+n+'-d.jpg']),
   ...['idle','smile','happy','wow','sad','worried','think'].flatMap(n=>[n,n+'_t',n+'_b']).concat(['laugh','laugh_t','wink']).map(n=>'lily/'+n+'.webp')];
@@ -17,6 +17,7 @@ self.addEventListener('fetch',e=>{
   const url=new URL(req.url);
   const mine=url.origin===self.location.origin,fonts=/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if(!mine&&!fonts)return;
+  if(/\.(mp4|mov|webm)$/i.test(url.pathname))return;   // video: the browser fetches it in pieces itself; never saved on the phone
   const page=req.mode==='navigate'||(mine&&/(\/|\.html)$/.test(url.pathname));
   e.respondWith(caches.open(CACHE).then(async c=>{
     if(page){
