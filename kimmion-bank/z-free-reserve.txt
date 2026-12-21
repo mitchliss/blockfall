@@ -7,9 +7,9 @@
 6: springerle; krumkake
 
 # Name a kind of dumpling @food
-1: dumpling; gyoza
-2: potsticker; mandu
-3: pierogi; empanada
+1: dumpling; gyoza; pot sticker; pork dumpling; chicken dumpling; soup dumpling; wonton|won ton; Chinese dumpling; matzo ball|matzah ball|matza ball|matzoh ball; kneidlach|kneidel|knaidel|knaidlach; steamed dumpling; fried dumpling
+2: potsticker; mandu; kreplach|kreplakh; ravioli; gnocchi; potato dumpling; shrimp dumpling; vegetable dumpling; veggie dumpling; dim sum; shu mai|shumai|siu mai|siumai; bao|bao bun; baozi; har gow|ha gow|har gau; apple dumpling; chicken and dumplings; beef dumpling; cheese dumpling; meat dumpling; pan fried dumpling; jiaozi|jiao zi; peking ravioli; perogi|pierogies|pirogi; steamed pork dumpling
+3: pierogi; empanada; pelmeni; piroshki; varenyky|vareniki; spaetzle|spatzle; knodel; klosse; bread dumpling; tortellini; tortelloni; ricotta dumpling; mandu dumpling; mandu guk; kimchi dumpling; Korean dumpling; Japanese dumpling; Polish dumpling; German dumpling; Russian dumpling; Tibetan dumpling; Nepalese dumpling; Shanghai soup dumpling; XLB; samosa; modak; gujiya; shish barak; kibbeh; crab dumpling; lobster dumpling; spinach dumpling; rice dumpling; sticky rice dumpling; tang yuan; dango; mochi; prawn dumpling; shrimp shumai; pork gyoza; pork potstickers; boiled dumpling; drop dumpling; suet dumpling; golden syrup dumpling; peach dumpling; plum dumpling; fruit dumpling; sweet dumpling
 4: momo; mandu soup dumpling
 5: xiao long bao; khinkali
 6: manti; khurshuf
@@ -47,9 +47,9 @@
 6: gyokuro; lap sang souchong
 
 # Name a kind of ice cream flavor @food
-1: vanilla; chocolate
-2: strawberry; coffee
-3: mint chocolate chip; cookies and cream
+1: vanilla; chocolate; mint chip|mint chocolate|mint choc chip; chocolate chip; cookie dough|chocolate chip cookie dough; oreo; french vanilla; vanilla bean; peanut butter; chocolate fudge; caramel
+2: strawberry; coffee; chocolate peanut butter; salted caramel; Neapolitan; black cherry; cherry; cherry Garcia; cookies n cream|cookies cream; moose tracks; rainbow sherbet; orange sherbet; lemon; mango; raspberry; strawberry cheesecake; cheesecake; banana; coconut; bubble gum|bubblegum; cotton candy; birthday cake; cake batter; butter brickle; fudge ripple; peppermint; rum raisin; maple walnut; pralines and cream; pecan; black raspberry; green tea|matcha; blue moon; Superman; rocky road ice cream
+3: mint chocolate chip; cookies and cream; chocolate malt; chocolate brownie; brownie; brownie batter; chocolate fudge brownie; chocolate marshmallow; chocolate almond; dark chocolate; milk chocolate; white chocolate; double chocolate; triple chocolate; chocolate chocolate chip; dulce de leche; coffee chip; mocha; espresso; cappuccino; hazelnut; almond; amaretto; peach; blueberry; watermelon; pineapple; pumpkin; pumpkin pie; apple pie; key lime pie; orange; orange creamsicle; strawberry banana; raspberry ripple; cherry vanilla; black walnut; spumoni; red velvet; banana split; peanut butter cup; Reeses; Snickers; Heath bar; toffee; butterscotch; honey; cinnamon; lavender; lemon sorbet; blood orange; tutti frutti; ginger; gingerbread; Tiramisu; ube; chai; Chunky Monkey; Phish Food; Half Baked; Americone Dream; Jamoca almond fudge; gold medal ribbon; baseball nut; world class chocolate; daiquiri ice
 4: pistachio; butter pecan
 5: stracciatella; rocky road
 6: kulfi; black sesame
@@ -103,9 +103,9 @@
 6: merlin; caracara
 
 # Name an animal in the cat family @animals
-1: lion; tiger
-2: leopard; jaguar
-3: cheetah; cougar
+1: lion; tiger; cat|cats; house cat|housecat|domestic cat|domesticated cat; kitty; kitten; panther; black panther; puma; mountain lion
+2: leopard; jaguar; snow leopard; wildcat|wild cat; tabby; calico; Siamese cat; Persian cat; alley cat; tomcat; saber toothed tiger|saber tooth tiger|sabre tooth tiger|smilodon; jaguarundi; Florida panther; white tiger; Bengal tiger; Siberian tiger; African lion; lioness; cub; tigress
+3: cheetah; cougar; liger; tigon; Bengal cat; Maine coon cat; clouded leopard; leopard cat; fishing cat; sand cat; jungle cat; Pallas cat|manul; black footed cat; Canada lynx; European wildcat; African wildcat; Scottish wildcat; rusty spotted cat; Chinese mountain cat; Andean mountain cat; flat headed cat; marbled cat; Asian golden cat; African golden cat; oncilla; kodkod; Geoffroys cat; pampas cat; Iberian lynx; Eurasian lynx; Amur leopard; Asiatic lion; domestic shorthair; domestic longhair
 4: lynx; bobcat
 5: ocelot; serval
 6: margay; caracal
@@ -303,9 +303,9 @@
 6: daguerreotype; gramophone
 
 # Name a historical figure associated with spaceflight @history
-1: Neil Armstrong; Buzz Aldrin
-2: Yuri Gagarin; Sally Ride
-3: John Glenn; Valentina Tereshkova
+1: Neil Armstrong; Buzz Aldrin; Armstrong; Aldrin; Glenn; Ride; Gagarin; Elon Musk|Musk
+2: Yuri Gagarin; Sally Ride; John F Kennedy|JFK|Kennedy; Alan Bean; Ed White; Gene Cernan; Chuck Yeager; Christa McAuliffe; John Young; James Webb; Jeff Bezos; Richard Branson; Katherine Johnson; Margaret Hamilton; Laika|Laika the dog; Ham the chimp
+3: John Glenn; Valentina Tereshkova; Scott Kelly; Mark Kelly; Chris Hadfield; Scott Carpenter; Wally Schirra; Gordon Cooper; Deke Slayton; Roger Chaffee; Fred Haise; Jack Swigert; Ken Mattingly; Pete Conrad; Charles Duke; Edgar Mitchell; Frank Borman; William Anders; Bill Anders; David Scott; Jack Schmitt|Harrison Schmitt; Guion Bluford; Judith Resnik; Ellison Onizuka; Ron McNair; Kalpana Chawla; Sunita Williams|Suni Williams; Peggy Whitson; Eileen Collins; Ilan Ramon; Jessica Meir; Christina Koch; Victor Glover; Robert Goddard; Konstantin Tsiolkovsky; Svetlana Savitskaya; John Houbolt; Gene Kranz; Jim Bridenstine; Dorothy Vaughan; Mary Jackson; Nancy Grace Roman
 4: Mae Jemison; Alan Shepard
 5: Gus Grissom; Jim Lovell
 6: Michael Collins; Alexei Leonov
@@ -399,12 +399,12 @@
 6: fermata; tenuto
 
 # Name a type of sculpture material @arts
-1: clay; stone
-2: bronze; wood
-3: marble; plaster
-4: steel; glass
-5: wax; terracotta
-6: alabaster; soapstone
+1: clay; stone; metal; rock; ice; sand; paper
+2: bronze; wood; papier-mâché|paper mache|papier mache|paper maché|papermache|papiermache|paper machay|paper mashay|paper maiche|paper maché paste|papier maché|paper machè|paper mache clay|paper mash; plastic; cement; concrete; wire; snow; granite; copper; ceramic|ceramics; Play-Doh|play dough|playdough|play doh; plaster of Paris; iron
+3: marble; plaster; cardboard; aluminum|aluminium; brass; gold; silver; stainless steel; resin; soap; foam; Styrofoam; cloth; fabric; masking tape; tape; glue; mud; dirt; porcelain; pottery; modeling clay|modelling clay; polymer clay; air dry clay; chicken wire; wire mesh; limestone; lead; rubber; ivory; coral; shells|seashells; driftwood; pebbles; beads; sticks; branches; twigs; leaves; found objects; recycled materials; scrap metal; trash; junk; garbage; butter; chocolate; food; fruit; vegetables; cheese; pumpkin; newsprint; papier mâché pulp; model magic; polymer; clay dough; plaster cast; modelling paste; terra-cotta clay; polymer resin; glass beads; metal wire; wood scraps
+4: steel; glass; fiberglass|fibreglass; acrylic; epoxy; epoxy resin; steel wire; copper wire; barbed wire; wrought iron; cast iron; cast bronze; cast aluminum; cast concrete; sheet metal; rebar; tin; zinc; titanium; nickel; pewter; platinum; crystal; mirror; mirrored glass; stained glass; blown glass; mosaic tiles; tile; bricks; grout; mortar; asphalt; stoneware; earthenware; porcelain clay; red clay; white clay; terra cotta; plasticine; Sculpey; modeling paste; flour; salt dough; dough; bread; cake; sugar; fondant; candy; rice; pasta; marshmallows; watermelon; water; salt; coal; charcoal; chalk
+5: wax; terracotta; leather; bone; antler; horn; teeth; feathers; hair; human hair; fur; yarn; string; thread; rope; cord; hemp; twine; wool; cotton; felt; silk; textiles; burlap; lace; clothes; rags; netting; ribbon; paper pulp; newspaper; magazines; tissue paper; books; paper towels; paper plates; paper cups; paper clips; aluminum foil|tin foil|tinfoil; foil; cans; soda cans; bottles; bottle caps; corks; cork; plastic bags; plastic bottles; plastic wrap; packing tape; duct tape; hot glue; popsicle sticks; toothpicks; matchsticks; pipe cleaners; craft sticks; LEGO|Legos|Lego bricks; blocks; buttons; balloons; tires; car parts; coins; nails; screws; bolts; nuts and bolts; chains; keys; tools; spoons; forks; silverware; plastic utensils; matches; wood chips; sawdust; plywood; lumber; logs; tree bark; bark; bamboo; rattan; willow; vines; grass; moss; plants; flowers; straw; hay; roots; seeds; acorns; pine cones; seaweed; sea glass; river stones; gravel; soil; earth; adobe
+6: alabaster; soapstone; polyurethane; polystyrene; polyester resin; silicone; latex; PVC; vinyl; nylon; plexiglass|plexiglas; Lucite; foam board; foam core; floral foam; expanding foam; PLA; 3D printing filament; filament; carbon fiber; papier colle; beeswax; paraffin; candle wax; paraffin wax; microcrystalline wax; encaustic wax; kaolin; slip; gypsum; hydrocal; jesmonite; basalt; obsidian; slate; jade; quartz; onyx; travertine; serpentine; sandstone; carrara marble; neon; light; LEDs; light bulbs; electronics; circuit boards; computer parts; mechanical parts; steel rods; steel wool; weathering steel|corten steel; bronze wire; wire hangers; hubcaps; discarded objects; readymades; mixed media
 
 # Name a dance style @arts
 1: ballet; hip hop
@@ -415,10 +415,10 @@
 6: mazurka; schottische
 
 # Name a type of visual art @arts
-1: painting; drawing
-2: sculpture; photography
-3: printmaking; collage
-4: mosaic; ceramics
+1: painting; drawing; art; oil painting; sketch|sketching; watercolor|watercolour; film; movies; digital art
+2: sculpture; photography; graphic design; illustration; animation; portrait|portraiture; abstract art; modern art; pottery; architecture; acrylic painting; landscape; still life; cartoon|cartooning; graffiti; street art; mural; video; watercolor painting; carving; stained glass; quilting; needlepoint; embroidery; weaving; needlework; oil on canvas; sculpting; clay modeling; sketch art; pastels; pencil drawing; charcoal drawing
+3: printmaking; collage; origami; calligraphy; installation art; performance art; video art; visual design; graphic art; 3D art; 3D printing; mixed media; assemblage; woodworking; wood carving; stone carving; glass blowing; glass art; jewelry making; fashion design; textile art; fiber art; architecture photography; ceramic art; computer art; comic books; comics; manga; anime; cinema; filmmaking; cinematography; black and white photography; screen printing; silkscreen; lithography; woodcut; engraving; block printing; sand art; ice sculpture; body art; tattoo; tattooing; batik; tapestry; macrame; knitting; crochet; paper cutting; paper mache; decoupage
+4: mosaic; ceramics; impressionism; realism; expressionism; abstract expressionism; cubism; pointillism; surrealism; pop art; art deco; art nouveau; minimalism; conceptual art; photorealism; dada; modernism; post impressionism; photomontage; digital painting; airbrushing; pen and ink; pencil sketch; watercolour painting; relief sculpture; land art; life drawing; portrait painting; landscape painting; cartography; bookbinding; typography; illustrated manuscript
 5: fresco; etching
 6: linocut; encaustic
 
@@ -575,9 +575,9 @@
 6: sideboard; fire screen
 
 # Name something in a laundry room @everyday
-1: washer; dryer
-2: detergent; clothes
-3: basket; iron
+1: washer; dryer; washing machine; soap; laundry soap; laundry detergent; fabric softener; dirty clothes; clean clothes; laundry basket; hamper; laundry hamper; towels; socks; sink
+2: detergent; clothes; hangers; clothes hanger; clothesline; drying rack; clothes rack; laundry bag; laundry chute; lint; lint trap; dryer balls; detergent pods; Tide; Tide pods; Bounce; Downy; Clorox; starch; spray starch; Shout; OxiClean; washer and dryer; clothes dryer; water; laundry tub; utility sink; slop sink; drain; cabinets; shelves; counter; folding table; sheets; blankets; underwear; shirts; pants; jeans; lost sock; dirty laundry; clean laundry
+3: basket; iron; mesh bag; delicates; bras; clothespins; pegs; mop; broom; bucket; vacuum; cleaning supplies; rags; sponge; gloves; measuring cup; powder detergent; liquid detergent; stain stick; spray bottle; detergent bottle; borax; vinegar; baking soda; oxygen bleach; wool dryer balls; steamer; clothes steamer; sewing kit; scissors; buttons; safety pins; coins; quarters; change; vent; dryer vent; hose; water heater; furnace; light bulb; trash can; step stool; cats litter box; cat litter; litter box
 4: ironing board; bleach
 5: dryer sheets; stain remover
 6: lint roller; mesh laundry bag
@@ -623,10 +623,10 @@
 6: kiddush tray; becher
 
 # Name something associated with Hanukkah @jewish
-1: menorah|Chanukah menorah|Hanukkah menorah; latkes|latke|potato pancakes
-2: dreidel|dreydl|sevivon; donuts|doughnuts|jelly donuts|jelly doughnuts
-3: gelt|chocolate coins|Chanukah gelt|Hanukkah gelt; shamash
-4: sufganiyot; hanukkiah|chanukiah|chanukiyah|hanukiah
+1: menorah|Chanukah menorah|Hanukkah menorah; latkes|latke|potato pancakes; lights; oil; gifts|gift; presents; 8 days|eight days; eight nights|8 nights; miracle; festival of lights; candle; lighting candles|lighting the candles|lighting the menorah; Jewish holiday
+2: dreidel|dreydl|sevivon; donuts|doughnuts|jelly donuts|jelly doughnuts; potatoes; potato latkes; applesauce|apple sauce; sour cream; chocolate; chocolate gelt; money; coins; chocolate money; spinning top; spinning the dreidel|playing dreidel; dreidel game; songs; singing; prayers; blessings; family; party; blue and white; star of David; Maccabees|Maccabis; Judah Maccabee|Judas Maccabeus; Temple; Jerusalem; Israel; miracle of oil|miracle of the oil
+3: gelt|chocolate coins|Chanukah gelt|Hanukkah gelt; shamash; December; winter; Kislev; 25th of Kislev; rededication; Second Temple; oil lamp; oil lasting eight days; flame; fire; wax; matches; helper candle; nine candles|9 candles; eight candles|8 candles; candle holder; window; windowsill; menorah lighting; hanukkah lights; Hanukkah presents; Hanukkah gifts; wrapping paper; Hanukkah party; Hanukkah songs; Dreidel song|I have a little dreidel; Oh Hanukkah|Hanukkah oh Hanukkah; Adam Sandler; The Hanukkah Song; Rock of Ages song; Hebrew letters; nun; gimel|gimmel; hey|hei; shin; peh; nes gadol haya sham; a great miracle happened there; top; spinning
+4: sufganiyot; hanukkiah|chanukiah|chanukiyah|hanukiah; fried food; fried potatoes; potato pancake; potato kugel; brisket; cheese; dairy; blintzes; jelly donut; jelly doughnut; sufganiyah|sufganiya; donut holes; fritters; olive oil lamp; blue; white; gold; foil wrapped coins; candy; chocolate coin; games; Hanukkah bush; decorations; Hanukkah sweater; Hanukkah cards; Jewish Christmas; Antiochus; Greeks; Hasmoneans; Mattathias; Judith; Hallel; Shehecheyanu; Hanerot Halalu; Hanukkah miracle; one day of oil; jar of oil; cruse of oil; wicks; public menorah; Hanukkah blessings
 5: olive oil; hanukkah candles|Chanukah candles|candles|candle lighting
 6: maoz tzur|maoz zur|rock of ages; al hanissim
 
@@ -639,10 +639,10 @@
 6: matanot laevyonim; seudah
 
 # Name something associated with Sukkot @jewish
-1: sukkah|sukka|succah|booth; lulav|lulab
-2: etrog|esrog|citron; branches
-3: fruit; willow
-4: myrtle; palm frond
+1: sukkah|sukka|succah|booth; lulav|lulab; hut|huts|temporary hut; sukkot booth|sukkah hut; palm branch; palm leaves; decorations; harvest; lemon; citrus; four species|4 species|arba minim|arbaat haminim|arba minim species
+2: etrog|esrog|citron; branches; eating outside; eating outdoors; eating in the sukkah; building a sukkah|building the sukkah; shaking the lulav|waving the lulav; lulav and etrog|etrog and lulav; roof; leaves; tree branches; apples; pomegranates; grapes; vegetables; food; meals; family; friends; guests; fall|autumn; festival of booths|feast of booths; Feast of Tabernacles|festival of tabernacles; tabernacles
+3: fruit; willow; outside; outdoors; stars; seeing the stars; sky; open roof; temporary shelter; shelter; dwelling; temporary dwelling; tabernacle; tent; wood; bamboo; bamboo mat; greenery; corn; harvest festival; seven days|7 days; prayers; blessings; synagogue; Torah; Hallel; Hoshana Rabbah|Hoshana Rabba; Shemini Atzeret|Shmini Atzeret; Simchat Torah|Simchas Torah; Tishrei|Tishri; Israel; Jerusalem; desert; wilderness; Exodus; wandering in the desert; 40 years; Israelites
+4: myrtle; palm frond; paper chains; chains; lights; string lights; lanterns; fruit decorations; hanging fruit; gourds; pumpkins; squash; cranberries; date palm; palm tree; myrtle branches; willow branches; aravah; hadas; hoshanot|hoshanos; procession; water; water drawing ceremony; rain; wind; joy; rejoicing; sleeping outside; sleeping in the sukkah; visiting sukkahs; sukkah hopping; table; chairs; walls; canvas; cloth; branches on roof; candles; wine; challah; kiddush; dinner; stuffed cabbage; stuffed vegetables; soup; hospitality; pilgrimage; Shalosh Regalim; Kohelet|Ecclesiastes; Chol Hamoed
 5: schach|sechach|skhakh|s chach; ushpizin
 6: hadassim; aravot
 

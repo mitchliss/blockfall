@@ -256,7 +256,7 @@
 
 # Name an art material @arts
 1: paint; pencil
-2: clay; ink
+2: clay; ink; pencils; colored pencil|coloured pencil; crayon; acrylic paint; oil paint; pastels; marker; watercolors; tempera; paintbrush|paint brush; canvas; sketchbook; graphite; pen; ballpoint pen; chalk pastels; oil pastels; acrylics; oil paints; oil; watercolor paper; construction paper; sketch paper; printer paper; glitter; glue stick; India ink; sharpie; finger paint; ink pen; brush; paint pen; spray paint; fabric paint; stencils; oil sticks; prints
 3: charcoal; watercolor
 4: pastel; plaster
 5: encaustic; gouache

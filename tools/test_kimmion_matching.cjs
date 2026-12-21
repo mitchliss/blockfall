@@ -121,3 +121,30 @@ for(const [key,guesses] of [
 for(const [key,q] of [['a breakfast cereal','waffles'],['a word that starts with B','mozzarella'],['animal found in Africa','egg beater'],['a string instrument','oboe'],['a string instrument','electric oboe'],['a breakfast food','Cheerios and cement']]){
  assert.equal(ctx.match(q,find(key)),null,q);
 }
+
+// December 21 and the offline supplement. Keep category boundaries even for
+// dictionary terms, and never turn a dictionary entry into a fuzzy suggestion.
+for(const [topic,values] of [
+ ['sculpture material',['paper mache','papier-mâché','paper-mâché','papier mache','papiermache','Play-Doh','chicken wire','aluminum foil','ice','snow','cardboard','wire','acrylic','acetate rayon']],
+ ['Chicago food',['Chicago hot dog','Italian beef sandwich','pizza']],
+ ['associated with Sukkot',['etrog','sukkah','four species','eating outside']],
+ ['in the cat family',['housecat','panther','Maine coon','bay lynx']],
+ ['Disney animated movie',['Ratatouille','Toy Story 3']],
+ ['associated with Hanukkah',['gifts','oil','Chanukah candles','Hanukkah presents']],
+ ['type of bread',['challah bread','Jewish rye','baking powder biscuit']],
+ ['in a toolbox',['adjustable spanner']]
+])for(const guess of values)assert.ok(ctx.match(guess,find(topic))?.exact,topic+' / '+guess);
+const dict=vm.runInContext('dictionary.categories',ctx);
+let extra=0;
+for(const [title,words] of Object.entries(dict)){
+ const p=bank.find(x=>x.text===title);
+ assert.ok(p,title);
+ for(const word of words.split(';')){
+   const m=ctx.match(word,p);
+   assert.ok(m?.exact,title+' / '+word);
+   if(m.how==='dictionary')extra++;
+ }
+}
+assert.ok(extra>20000);
+console.log(extra+' additional offline prompt/term matches beyond direct charts.');
+for(const [topic,word] of [['sculpture material','ace of hearts'],['sculpture material','oboe'],['in the cat family','labrador'],['string instrument','oboe'],['type of bread','chicken wire']])assert.equal(ctx.match(word,find(topic)),null,word);

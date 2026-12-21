@@ -75,6 +75,19 @@ def main():
                      lambda _: '/*BANK-START*/\nwindow.KIMMION_BANK=' + data + ';\n/*BANK-END*/', html, flags=re.S)
     if k != 1:
         sys.exit('kimmion.html: BANK markers not found')
+    with open(os.path.join(ROOT, 'kimmion-bank', 'wordnet.json'), encoding='utf8') as f:
+        lex = json.load(f)
+    unknown = set(lex['categories']) - seen_p
+    if unknown:
+        sys.exit('Unknown dictionary prompts: ' + str(unknown))
+    # Keep the complete license in the page with the offline data.
+    lex['categories'] = {title: ';'.join(sorted({norm(w) for w in words if norm(w)}))
+                         for title, words in lex['categories'].items()}
+    js = json.dumps(lex, separators=(',', ':')).replace('</', '<\\/')
+    new, count = re.subn(r'/\*LEX-START\*/.*?/\*LEX-END\*/',
+                         lambda _: '/*LEX-START*/\nconst dictionary=' + js + ';\n/*LEX-END*/', new, flags=re.S)
+    if count != 1:
+        sys.exit('LEX markers not found')
     open(page, 'w', encoding='utf8').write(new)
     n = sum(len(t.split(';')) for _, ts, _t in out for t in ts if t)
     print(f'{len(out)} prompts, {n} answers ({dropped} repeats dropped) written to kimmion.html')
