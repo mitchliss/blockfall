@@ -47,6 +47,18 @@ h1 span{display:block;background:linear-gradient(180deg,#fff7ee 30%,#ffc89a);-we
 .m1{left:8px;top:14px;transform:rotate(-14deg)}.m2{left:31px;top:8px;transform:rotate(0deg)}.m3{left:54px;top:14px;transform:rotate(14deg)}
 .cards:hover .m1,.cards:focus-visible .m1{transform:rotate(-20deg) translateX(-4px)}.cards:hover .m3,.cards:focus-visible .m3{transform:rotate(20deg) translateX(4px)}
 .mini{transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+a.clip{display:flex;align-items:center;gap:14px;padding:10px 16px 10px 10px;border-radius:22px;border:1px solid var(--line);text-decoration:none;color:var(--ink);
+  background:linear-gradient(125deg,#7a3a6c,#3a1d48)}
+a.clip img{width:46px;height:72px;object-fit:cover;border-radius:10px;flex:none}
+a.clip .txt{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+a.clip .txt b{font:700 19px/1.15 var(--display)}
+a.clip .txt i{font-style:normal;font-size:11px;letter-spacing:.08em;color:var(--gold)}
+a.clip .go{flex:none;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:15px;padding-left:3px;box-sizing:border-box}
+#clipView{position:fixed;inset:0;z-index:200;background:#140c10;display:flex;flex-direction:column;align-items:center;gap:10px;box-sizing:border-box;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) 12px calc(env(safe-area-inset-bottom,0px) + 12px)}
+#clipView video{flex:1 1 auto;min-height:0;max-width:100%;border-radius:18px;background:#000}
+#clipBack{align-self:flex-start;font:700 15px/1 var(--ui);color:var(--gold);background:transparent;border:1px solid rgba(255,232,210,.3);border-radius:999px;padding:8px 14px;cursor:pointer}
+html.inclip,html.inclip body{overflow:hidden}
 .soon{opacity:.75;border-style:dashed;background:rgba(40,24,42,.5);grid-template-columns:1fr;min-height:88px;text-align:center}
 .soon .txt b{font-size:19px}
 .week{padding:16px 18px;border-radius:22px;border:1px solid var(--line);background:rgba(40,24,42,.62);box-shadow:0 12px 30px rgba(14,4,12,.35)}
@@ -103,7 +115,7 @@ html.ingame::after{content:"";position:fixed;inset:0;background:#140c10;z-index:
 @media(max-width:350px){a.poker .play{display:none}}
 @media (prefers-reduced-motion:reduce){.tile,.mini{transition:none}}
 </style>
-<script>window.KG_VERSION="v7.24";</script>
+<script>window.KG_VERSION="v7.28";</script>
 <link rel="apple-touch-icon" sizes="180x180" href="icon-v2-180.png">
 <link rel="icon" type="image/png" sizes="180x180" href="icon-v2-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -219,6 +231,8 @@ html.ingame::after{content:"";position:fixed;inset:0;background:#140c10;z-index:
       <span class="play">PLAY</span>
     </a>
   </div>
+  <a class="clip" href="soap.html" title="Watch the soap cutting video made for Mara. It fills the screen and starts playing with sound right away; Games closes it.">
+    <img src="soap/poster.jpg?v=7" alt="" loading="lazy"><span class="txt"><b>Soap cutting, for Mara</b><i>WATCH THE VIDEO</i></span><span class="go" aria-hidden="true">&#9654;</span></a>
   <div class="tile soon"><div class="txt"><b>More games soon</b><span>Tell Mitch what you'd like to play next.</span></div></div>
   <section class="week" id="week" aria-label="This week"></section>
   <footer>No ads · your scores stay on this phone · Mitch sees only anonymous visit counts
@@ -630,6 +644,25 @@ function bgDraw(dt){
     }catch(e){ub.textContent='No internet. Try again later';setTimeout(()=>{ub.disabled=false;ub.textContent='Update';},3000);}
   };
 })();
+})();
+</script>
+<script>
+// Mara's video plays on this page: the tap that opens it is what lets a phone start the sound, so there is no second tap.
+(function(){
+  const a=document.querySelector('a.clip');if(!a)return;
+  function close(){const o=document.getElementById('clipView');if(!o)return;try{o.querySelector('video').pause();}catch(e){}o.remove();document.documentElement.classList.remove('inclip');}
+  a.addEventListener('click',e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey)return;
+    e.preventDefault();
+    if(document.getElementById('clipView'))return;
+    const o=document.createElement('div');o.id='clipView';
+    o.innerHTML='<button type="button" id="clipBack" title="Close the video and go back to the games.">&#8249; Games</button><video src="soap/soap-for-mara.mp4?v=7" poster="soap/poster.jpg?v=7" controls playsinline loop></video>';
+    document.body.appendChild(o);document.documentElement.classList.add('inclip');
+    const p=o.querySelector('video').play();if(p&&p.catch)p.catch(()=>{});
+    history.pushState({clip:1},'');
+    o.querySelector('#clipBack').addEventListener('click',()=>{if(history.state&&history.state.clip)history.back();else close();});
+  });
+  addEventListener('popstate',close);
 })();
 </script>
 </body>
