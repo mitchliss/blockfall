@@ -100,3 +100,22 @@ report is sent, and sharing never gives credit.
    against the current bank, including new entries, and reports extra forms
    per collection of questions. This count includes aliases and does not
    measure acceptance rates among players.
+
+### Offline category matches in v7.24
+
+The six hand-written tiers take priority. A complete word or phrase can also
+match a specific dictionary category for the existing Uncharted credit. No
+dictionary entries enter the typo pool or Pearl's suggestions. The dictionary
+does not change prompt order. Its categories are a supplement and may include
+unusual senses or miss contemporary brands, spellings and local references.
+
+The normal build uses the checked-in wordnet.json. To refresh the extract,
+unpack [WordNet 3.0 via NLTK](https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip)
+outside the repo. Run `python3 tools/import_kimmion_wordnet.py /path/to/wordnet`
+then `python3 tools/build_kimmion_bank.py`. The importer preserves the license
+in the JSON and the page. The roots file maps prompt titles to specific noun
+sense offsets from that edition. Review samples and add a counterexample to
+the matching tests before adding new senses. A broad root such as paper can
+include objects made of paper, including playing cards.
+
+Holiday references include [My Jewish Learning’s Hanukkah guide](https://www.myjewishlearning.com/article/all-about-chanukah/).

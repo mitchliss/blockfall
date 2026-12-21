@@ -39,9 +39,9 @@
 6: kulfi; gulab jamun; mochi; halva|halwa; knafeh|kunafa|kanafeh; clafoutis; mille-feuille|napoleon; sachertorte; kouign-amann; spotted dick; eton mess; semifreddo; zabaglione; dango; bingsu; basbousa; malva pudding; kheer; affogato; brigadeiro; croquembouche; canelé; ensaimada; springerle; krumkake; dacquoise; princess cake
 
 # Name a type of bread @food
-1: white bread|white; wheat|whole wheat; sourdough; rye
-2: bagel; baguette; croissant; pita; cornbread; brioche
-3: ciabatta; focaccia; naan; tortilla; pumpernickel; challah; english muffin; multigrain
+1: white bread|white; wheat|whole wheat; sourdough; rye; wheat bread; whole wheat bread; white loaf; rye bread; sour dough bread; toast; whole grain bread; multigrain bread
+2: bagel; baguette; croissant; pita; cornbread; brioche; challa|challah bread|hallah; marble rye|marbled rye; Jewish rye; seeded rye; dark rye; light rye; pumpernickel bread; pita bread; naan bread; French baguette; Italian loaf; sourdough bread; gluten free bread; wholemeal bread; brown bread; sandwich bread; Texas toast; hot dog bun; hamburger bun; pretzel roll; kaiser roll; onion roll; Hawaiian roll; egg bread; raisin bread; cinnamon raisin bread; Irish soda bread; matzoh|matza; unleavened bread
+3: ciabatta; focaccia; naan; tortilla; pumpernickel; challah; english muffin; multigrain; everything bagel; onion bagel; sesame bagel; poppy seed bagel; plain bagel; garlic breadsticks; breadstick; bread roll; bolillo; pan dulce; chapatti; roti bread; lafa|laffa; lavash bread; manakish; injera bread; pull apart bread; monkey bread; pumpkin bread; apple bread; lemon bread; beer bread; oat bread; oatmeal bread; honey wheat bread; seven grain bread; 12 grain bread; spelt bread; sprouted bread; Ezekiel bread; Wonder bread; King's Hawaiian; ciabatta roll; brioche bun; focaccia bread; garlic naan; parotta; bannock; fry bread; damper; baguettes
 4: rolls|dinner roll; banana bread; biscuit; flatbread; soda bread; garlic bread; french bread; italian bread; zucchini bread
 5: chapati|roti; injera; matzo|matzah; lavash; pretzel; zwieback; babka; stollen; panettone; potato bread
 6: paratha; puri; bhatura; focaccia di recco; bazlama; pandesal; pan de muerto; kulich; colomba; barmbrack; pain de mie; fougasse; ekmek; tsoureki; khubz; bammy; pao de queijo; arepa; crumpet; bialy; anadama
