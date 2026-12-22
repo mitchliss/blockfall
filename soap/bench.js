@@ -2,7 +2,7 @@
 (()=>{
 const $=s=>document.querySelector(s),canvas=$('canvas'),ctx=canvas.getContext('2d');
 const W=900,H=1125,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
-const cars={d:'Land Rover Defender',f:'Ferrari Purosangue',g:'Mercedes-Benz G 550',h:'Hummer H1',j:'Jeep'};
+const cars={d:'Land Rover Defender',f:'Ferrari Purosangue',g:'Mercedes-Benz G 550',h:'Hummer H1',j:'2018 Jeep Grand Cherokee'};
 const files=['bar','car'];
 const steps=['Shave the top','Uncover the front','Shave the base','Brush the details',''];
 const bars=steps.map(()=>{const i=document.createElement('i'),b=document.createElement('b');i.append(b);$('#bars').append(i);return b});
@@ -10,7 +10,7 @@ const sheet=document.createElement('canvas'); sheet.width=W;sheet.height=H;
 const film=sheet.getContext('2d'),cache=new Map();
 function load(id){
  if(!cache.has(id)) cache.set(id,Promise.all(files.map(name=>new Promise((ok,no)=>{
-  const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='soap/studio-'+(name==='car'?id:name)+'.jpg';
+  const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='soap/studio-'+(name==='car'?(id==='j'?'wk2':id):name)+'.jpg';
  }))).catch(e=>{cache.delete(id);throw e}));
  return cache.get(id);
 }
@@ -121,7 +121,7 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 const colors=['#fff1d9','#edb992','#ffd7b2','#f8dab9','#df986c','#f7c99c'];
 // Roofline and hood heights in the same view as each car, in canvas pixels.
 const profiles={
- d:[281,450,245,340], j:[307,455,273,342], h:[361,490,232,292],
+ d:[281,450,245,340], j:[306,446,251,367], h:[361,490,232,292],
  g:[301,472,246,322], f:[367,492,286,426]
 };
 let ribs,plan,settled,chipDebt,impactTime;
@@ -846,7 +846,7 @@ document.addEventListener('visibilitychange',()=>{if(ac)audio();holding=null});
 // in the 344 x 430 reference view, including the grille, wipers and rocker panels.
 const seams={
  d:[[30,213,157,269],[95,161,223,181],[228,171,301,197],[185,242,213,304],[298,207,314,251],[223,230,286,260]],
- j:[[48,202,146,264],[110,164,209,182],[222,167,288,192],[171,246,203,298],[285,206,302,248],[222,222,274,247]],
+ j:[[34,208,176,259],[99,164,216,176],[245,165,300,185],[191,241,219,301],[298,209,313,252],[237,212,282,237]],
  h:[[27,210,170,262],[100,177,222,194],[225,175,303,214],[177,240,206,296],[284,203,302,247],[222,216,277,244]],
  g:[[35,212,157,275],[99,163,219,182],[231,182,289,208],[185,246,217,303],[286,211,303,251],[224,230,281,261]],
  f:[[32,239,155,284],[111,173,226,191],[207,183,264,222],[173,237,201,294],[288,201,307,241],[211,230,273,258]]
