@@ -119,3 +119,16 @@ the matching tests before adding new senses. A broad root such as paper can
 include objects made of paper, including playing cards.
 
 Holiday references include [My Jewish Learning’s Hanukkah guide](https://www.myjewishlearning.com/article/all-about-chanukah/).
+
+## At least 100 answers everywhere in v7.47
+
+`more/*.txt` adds answers to existing prompts without moving them. Repeats merge
+and contribute their spellings. Every prompt needs 100 answers unless the true
+set is smaller. Those exceptions and their minimum counts are in
+`small-sets.json`, and the matching test fails if any prompt falls short.
+`node tools/kimmion_coverage.cjs` lists the short ones.
+
+Spelling help now covers the entire chart, not the first 100. Longer words get
+more slack, words that sound alike get the most, and near ties offer up to three
+choices. The category word is optional ("lime" for lime juice). This replaces
+the narrower spelling rules described for v7.20.

@@ -305,17 +305,17 @@
 # Name a word that rhymes with light @words
 1: night; bright
 2: flight; white
-3: sight; right; insight; twilight; acolyte; trite; spotlight; alight; fright; might; unite; alright; cite; sunlight; anthracite; extradite; skylight; invite; snite; lite; nite; candlelight; write; hematite; shipwright; monzonite; onsite; hermaphrodite
+3: sight; right; insight; twilight; acolyte; trite; spotlight; alight; fright; might; unite; alright; cite; sunlight; anthracite; extradite; skylight; invite; snite; lite; nite; candlelight; write; hematite; shipwright; monzonite; onsite
 4: tight; kite; incite; recondite; spite; despite; expedite; knight; bite; bight; limelight; dight; excite; quite; overnight; starlight; tripartite; impolite; satellite; downright; plebiscite; backbite; phagocyte; eyesight; campsite; spight; byte; leukocyte
 5: blight; smite; delight; forthright; oversight; foresight; fight; indite; uptight; rite; socialite; appetite; moonlight; recite; spright; floodlight; indict; outright; dynamite; airtight; flashlight; backlight; underwrite; muscovite; flite; skite; graphite; headlight
-6: contrite; stalactite; erudite; plight; neophyte; highlight; ignite; upright; shright; parasite; daylight; site; fortnight; hindsight; mite; benight; birthright; minorite; finite; overwrite; magnetite; flyte; apartheid; diorite; urbanite; hashemite; lymphocyte
+6: contrite; stalactite; erudite; plight; neophyte; highlight; ignite; upright; parasite; daylight; site; fortnight; hindsight; mite; benight; birthright; minorite; finite; overwrite; magnetite; flyte; diorite; urbanite; hashemite; lymphocyte
 
 # Name a word that rhymes with day @words
 1: way; play
 2: say; stay
-3: may; pay; convey; disarray; portray; splay; stray; passageway; lay; interplay; obey; heyday; foreplay; gourmet; entree; quay; waterway; asea; defray; pathway; archway; stairway; midway; lingerie; weigh; cabriolet; spillway; waylay
+3: may; pay; convey; disarray; portray; splay; stray; passageway; lay; interplay; obey; heyday; gourmet; entree; quay; waterway; defray; pathway; archway; stairway; midway; lingerie; weigh; cabriolet; spillway; waylay
 4: tray; gray; display; allay; fray; survey; gainsay; cabaret; fay; relay; faraway; resume; risque; outlay; ray; essay; fiance; spray; walkway; trey; byway; parquet; midday; matinee; cay; today; filet; alleyway
-5: away; array; dismay; gay; soiree; valet; protege; downplay; fey; ricochet; hearsay; dossier; grey; everyday; gateway; yea; abbe; fillet; macrame; straightaway; aaa; souffle; hallway; brae; sorbet; repay; throwaway; horseplay
+5: away; array; dismay; gay; soiree; valet; protege; downplay; fey; ricochet; hearsay; dossier; grey; everyday; gateway; yea; abbe; fillet; macrame; straightaway; souffle; hallway; brae; sorbet; repay; throwaway; horseplay
 6: ballet; chalet; sobriquet; decay; prey; castaway; melee; bay; betray; mainstay; leeway; getaway; headway; runaway; overlay; okay; naivete; doorway; clay; yay; doomsday; passe; hooray; someday; breakaway; neigh; toupee
 
 # Name a word that ends in -ing @words

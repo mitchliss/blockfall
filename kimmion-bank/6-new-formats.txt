@@ -32,17 +32,17 @@
 
 # Name a word that rhymes with moon @words
 1: spoon; soon; noon; tune; june
-2: balloon; raccoon; cartoon; baboon; dune; loon
-3: monsoon; lagoon; cocoon; macaroon; swoon; prune; boon; noone; attune; midafternoon; tablespoon; saskatoon; koon; ramune; bethune; brune; calhoun; cohoon; disharoon; heun; joon; keune; kuhn
-4: platoon; harpoon; typhoon; maroon; buffoon; saloon; croon; spittoon; impugn; suine; choon; contrabassoon; shoon; yoon; aoun; boone; bruun; cameroon; coon; gruen; hoon; karbassioun; koone; laffoon
-5: honeymoon; afternoon; bassoon; pontoon; lampoon; festoon; dragoon; doubloon; inopportune; pantaloon; antoon; galloon; muldoon; ducommun; banoun; broun; cahoon; cancun; corroon; hamdoon; huntoon; karoun; kuehn; liqun
-6: rigadoon; rune; tribune; commune; immune; opportune; jejune; strewn; hewn; picayune; poltroon; quadroon; simoon; sardoon; tycoon; cocoon; triune; goon; moone; cardoon; teaspoon; kroon; shewn; coone; barloon; bruen; calhoon; clune; dekroon; harroun; jeune; karun; kuehne
+2: balloon; raccoon; cartoon; baboon; dune; loon; afternoon; honeymoon; prune; goon; full moon; new moon; blue moon
+3: monsoon; lagoon; cocoon; macaroon; swoon; boon; attune; midafternoon; tablespoon; teaspoon; typhoon; croon; maroon; harpoon; saloon; high noon; hot air balloon; harvest moon; half moon; immune; cancun; brigadoon; looney tune|looney toon; toon; show tune; daniel boone|boone
+4: platoon; buffoon; spittoon; impugn; contrabassoon; cameroon; wooden spoon; soup spoon; greasy spoon; silver spoon; saskatoon; oppugn; in tune; out of tune; fine tune; theme tune; auto tune|autotune; sand dune; lampoon; neptune; strewn; hewn; lorna doone|doone; rune; commune; opportune
+5: bassoon; pontoon; festoon; dragoon; doubloon; inopportune; pantaloon; galloon; tribune; jejune; water balloon; trial balloon; weather balloon; crescent moon; blood moon; forenoon; aswoon; kowloon; rangoon; crab rangoon; triune; importune; ramune; kuhn; calhoun; muldoon
+6: rigadoon; picayune; poltroon; simoon; tycoon; cardoon; kroon; shewn; sardoon; shoon; rough hewn|roughhewn; gossoon; vinegaroon; ducatoon; gombroon; bridoon; patroon; seroon; gadroon; lardoon; shalloon; musketoon; spontoon; eftsoon
 
 # Name a word that ends in -ology @words
 1: biology; psychology; technology; geology
 2: zoology; sociology; theology; astrology; archaeology|archeology
 3: anthropology; ecology; mythology; meteorology; cardiology; neurology; dermatology; tautology; chronology; philology; bacteriology; herbology; fetology; ethnology; topology; uranology; acology; evilology; tocology; venereology; anaesthesiology; ponerology
-4: criminology; radiology; oncology; pathology; entomology; ornithology; paleontology; mineralogy; ideology; scatology; morology; terminology; aetiology; logology; praxeology; penology; necrology; somatology; foetology; omenology; iconology; pseudology; semeiology; helcology
+4: criminology; radiology; oncology; pathology; entomology; ornithology; paleontology; ideology; scatology; morology; terminology; aetiology; logology; praxeology; penology; necrology; somatology; foetology; omenology; iconology; pseudology; semeiology; helcology
 5: etymology; ichthyology; herpetology; seismology; cosmology; numerology; virology; immunology; toxicology; physiology; phraseology; etiology; symbology; gerontology; nosology; polemology; andrology; posology; parasitology; hexiology; pharmacology; psychopathology; stomatology; iamatology; epidemiology
 6: oology; speleology; dendrology; myrmecology; vexillology; campanology; oenology; deltiology; cryptozoology; eschatology; phrenology; limnology; mycology; graphology; cetology; nephrology; selenology; malacology; tegestology; glaciology; methodology; epistemology; anthology; ontology; pedology; axiology; morphology; magicology; cryptology; glossology; politology; lexicology; iridology; suicidology; syphilology
 
@@ -56,11 +56,11 @@
 
 # Name a word with no letter E @words
 1: cat; dog; car; book; sun; hat; fish
-2: apple; banana; tiger; pizza; water; music
-3: computer; window; rainbow; giraffe; chocolate; avocado; umbrella
-4: mountain; elephant; bicycle; strawberry; dragon; holiday; carnival
-5: lipogram; gadsby; hydrangea; xylophone; harmonica; vanilla; avalanche; flamingo
-6: rhythm; syzygy; crwth; nymph; strength; sphinx; zugzwang; quixotic; diphthong; cwm; fjord; kayak; gypsy; lynx; abracadabra; onomatopoia; marshmallow; quandary
+2: banana; pizza; music
+3: window; rainbow; avocado
+4: mountain; dragon; holiday; carnival
+5: lipogram; gadsby; harmonica; vanilla; flamingo
+6: rhythm; syzygy; nymph; sphinx; zugzwang; quixotic; diphthong; cwm; fjord; kayak; gypsy; lynx; abracadabra; marshmallow; quandary
 
 # Name a word that starts with Q @words
 1: queen; quiet; quick; quiz; question
@@ -219,8 +219,8 @@
 2: pan; pen; ant; lane; late; tape; peat
 3: lent; pant; pale; neat; leap; plea; pale
 4: plate; petal; panel; leant; pleat; lean
-5: lapel; penal; plat; tael; nape; pate
-6: alp; eta; tel; ate; eat; tea; nap; pea; tap; apt; lap; pal; nae; nep; tap; lept; enta; plena
+5: penal; plat; tael; nape; pate
+6: alp; eta; tel; ate; eat; tea; nap; pea; tap; apt; lap; pal; nae; nep; tap; lept; plena
 
 # Name something you'd find at a baseball game @games
 1: hot dog; peanuts; bat; ball; glove; popcorn

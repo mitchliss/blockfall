@@ -47,10 +47,10 @@ assert.equal(ctx.match('a red Porsche and a giraffe',find('in a garage')),null);
 assert.equal(ctx.match('Torah',find('in a garage')),null);
 assert.equal(ctx.match('Porsche',find('historical document')),null);
 (async()=>{
- const p=find('type of cheese');let calls=0;
+ const p=ctx.shortChart={text:'Name a type of cheese',tag:'food',tiers:['cheddar','','','','','']};let calls=0; // only short charts look online
  ctx.getJSON=async url=>{calls++;assert.match(url,/srlimit=200/);return {query:{search:Array.from({length:200},(_,i)=>({title:'Example '+i}))}}};
  await ctx.warmAnswers(p);await ctx.warmAnswers(p);
- assert.equal(calls,1);assert.equal(vm.runInContext("leads.get(BANK[2]).size",ctx),200);
+ assert.equal(calls,1);assert.equal(vm.runInContext("leads.get(shortChart).size",ctx),200);
  assert.equal(ctx.match('Example 99',p),null);
  ctx.getJSON=async()=>({query:{pages:{1:{ns:0,title:'Oboe',extract:'The oboe is a woodwind instrument.',categories:[{title:'Category:Woodwind instruments'}]}}}});
  assert.equal((await ctx.onlineCheck('oboe',strings)).ok,false);
@@ -80,7 +80,8 @@ assert.equal(ctx.match('oboe',find('woodwind instrument')).a,'oboe');
 assert.equal(ctx.match('violn',strings).a,'violin');
 assert.equal(ctx.match('violn',strings).near,true);
 assert.equal(ctx.match('violin',strings).t,0);
-assert.equal(ctx.match('zzzzzzzy',{tiers:[Array.from({length:100},(_,i)=>'choice'+i).concat('zzzzzzzz').join(';')]}),null);
+// Spelling help covers the whole chart, not only the first 100 answers.
+assert.ok(ctx.match('mangostene',{text:'x',tiers:[Array.from({length:100},(_,i)=>'choice'+i).concat('mangosteen').join(';')]})?.a==='mangosteen');
 assert.doesNotMatch(html,/It counts|honorOrRetry|G\.honor/);
 for(const [topic,guess] of [['type of cheese','cheddar cheese'],['kind of cookie','chocolate chip cookie'],['type of whale','humpback'],['synagogue service','Torah scroll'],['associated with Hanukkah','Chanukah candles'],['food served at a Passover seder','matzah']]){
  assert.ok(ctx.match(guess,find(topic))?.exact,guess);
@@ -148,3 +149,17 @@ for(const [title,words] of Object.entries(dict)){
 assert.ok(extra>20000);
 console.log(extra+' additional offline prompt/term matches beyond direct charts.');
 for(const [topic,word] of [['sculpture material','ace of hearts'],['sculpture material','oboe'],['in the cat family','labrador'],['string instrument','oboe'],['type of bread','chicken wire']])assert.equal(ctx.match(word,find(topic)),null,word);
+
+// Real misses reported by players, December 22. None of these may ever be rejected again.
+for(const [topic,guesses] of [
+ ['a fruit juice',['lime','lime juice','grape','Grape juice','guava','guava juice','orange','kiwi','a glass of orange juice','lemonade']],
+ ['an ancient writing material',['hieroglyphics','hyrogliphics','hyroglyphics','heiroglyphics','higheroglyphics','hieroglyphs']],
+ ['a form of historical writing',['hieroglyphics','hyrogliphics']],
+ ['a kind of salad',['Cobb','cobb salad','chicken salad','tuna','egg salad','garden salad','cesar salad','cole slaw']]
+])for(const q of guesses)assert.ok(ctx.match(q,byName.get(topic)),topic+' / '+q);
+assert.ok(ctx.match('hyrogliphics',byName.get('an ancient writing material')).a.startsWith('hieroglyph'));
+// Every question needs 100 answers. The only exceptions are questions that truly have fewer, listed in SMALL.
+const SMALL=JSON.parse(fs.readFileSync(__dirname+'/../kimmion-bank/small-sets.json','utf8'));
+const short=bank.filter(p=>p.answerCount<(SMALL[p.text]??100)).map(p=>p.answerCount+' '+p.text);
+assert.deepEqual(short,[],'questions short of answers');
+console.log('Player reports pass. '+bank.filter(p=>p.answerCount>=100).length+' of '+bank.length+' questions have 100 or more answers.');

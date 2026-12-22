@@ -81,10 +81,10 @@
 # Name a word that rhymes with cat @words
 1: hat; bat; rat; mat; sat; fat
 2: flat; that; pat; chat; vat; splat
-3: brat; spat; gnat; slat; scat; tat; matt; patte; nat; scrat; batt; dat; strat; slatt
-4: format; combat; acrobat; doormat; diplomat; thermostat; aristocrat; stat; sprat; chitchat; wombat; scatt; butterfat; babysat
-5: habitat; democrat; bureaucrat; laundromat; copycat; wildcat; nonfat; tomcat; begat; gat; platt; kat; bobcat; blatt; latke; kitcat
-6: autocrat; technocrat; plutocrat; hydrostat; rheostat; heliostat; cravat; caveat; ziggurat; muskrat; ratatat; pussycat; hellcat; polecat; kittycat; aerostat; dingbat; fiat; mazurkat; cervelat; samizdat; habitat; matte; patt; pratt; brickbat; gatt; platte; schmatte
+3: brat; spat; gnat; slat; scat; tat; matt; nat; dat
+4: format; combat; acrobat; doormat; diplomat; thermostat; aristocrat; stat; sprat; chitchat; wombat; butterfat; babysat
+5: habitat; democrat; bureaucrat; laundromat; copycat; wildcat; nonfat; tomcat; begat; gat; bobcat; kitcat
+6: autocrat; technocrat; plutocrat; hydrostat; rheostat; heliostat; caveat; ziggurat; muskrat; ratatat; pussycat; hellcat; polecat; kittycat; aerostat; dingbat; fiat; cervelat; samizdat; habitat; matte; pratt; brickbat; schmatte
 
 # Name a word that starts with Z @words
 1: zoo; zebra; zero; zipper; zip
