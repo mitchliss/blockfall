@@ -10,7 +10,7 @@ const sheet=document.createElement('canvas'); sheet.width=W;sheet.height=H;
 const film=sheet.getContext('2d'),cache=new Map();
 function load(id){
  if(!cache.has(id)) cache.set(id,Promise.all(files.map(name=>new Promise((ok,no)=>{
-  const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='soap/studio-'+(name==='car'?(id==='j'?'wk2':id):name)+'.jpg';
+  const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='soap/studio-'+(name==='car'?(id==='j'?'wk2-matte':id):name)+'.jpg';
  }))).catch(e=>{cache.delete(id);throw e}));
  return cache.get(id);
 }
