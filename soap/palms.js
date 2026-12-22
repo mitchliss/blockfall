@@ -482,6 +482,7 @@ function enter(){
    makeBar();setupGrid();
    barVolume=ribs.reduce((v,r)=>v+r.cells.reduce((a,c)=>a+c.base-c.start,0),0)*pitch/depth;
   }
+  if(!level)prepareHand();
   prepare();paint();
  }else if(level===3){
   total=Math.max(1,dust.length);
@@ -617,7 +618,9 @@ function crumble(r,impact){
 // Front edge of the open hand in carving coordinates. The support band
 // lies between the foot of the bar and the curved edge of the palm.
 function palmEdge(x){
- return 1112-.00031*(x+55)**2-.04*x;
+ // The little finger lifts the outside edge that catches falling chips.
+ const lift=clamp((x-650)/350)*bend[3]*120;
+ return 1112-.00031*(x+55)**2-.04*x-lift;
 }
 function palmSurface(x,lane){
  if(x< -122||x>1020)return Infinity;
@@ -1030,6 +1033,7 @@ function tick(dt){
   tip.x+=dt*(140+tip.lift*9500);tip.y-=dt*790;
   if(tip.lift>.56)tip=null;
  }
+ flexHand(dt);
  advanceRolls(dt);
  flakes=flakes.filter(o=>{
   if((o.delay-=dt)>0){
@@ -1069,6 +1073,105 @@ function shade(x,y,w,h,alpha){
  g.addColorStop(0,'rgba(41,14,6,'+alpha+')');g.addColorStop(1,'rgba(47,16,7,0)');
  ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore();
 }
+// The palm stays planted. Joint locations and skin boundaries are in the
+// 900 x 1125 reference view, before the independent camera and bar transforms.
+const digits=[
+ [472,514,585,683,772,'M430 474 Q450 475 483 465 Q533 450 578 443 Q615 430 676 419 C720 404 778 392 804 414 Q830 417 819 436 L742 467 Q685 480 628 508 Q570 527 512 549 L481 552Z'],
+ [502,574,648,751,837,'M480 548 Q516 554 537 537 Q584 517 627 507 Q685 481 743 467 C778 453 849 407 877 445 Q908 453 883 474 Q879 489 866 496 Q836 488 751 532 Q701 555 648 574 L549 610Z'],
+ [531,640,662,762,839,'M505 606 Q538 614 567 596 Q612 579 649 572 Q707 545 751 531 C786 510 851 475 877 506 Q908 510 884 532 Q882 561 827 585 Q799 561 705 623 L640 652 L552 681Z'],
+ [549,716,654,721,802,'M514 683 Q548 685 574 671 Q609 657 641 650 Q682 631 705 621 C741 598 793 558 830 585 Q861 590 837 610 C829 647 753 690 660 734 Q592 770 520 795Z']
+];
+const thumbMask='M0 504 Q6 455 37 424 Q67 385 104 325 L141 271 Q161 197 214 139 Q218 137 216 143 L198 189 C238 197 254 296 194 364 Q163 425 160 442 L164 473 L164 527 L0 548Z';
+const skinLayer=document.createElement('canvas'),backing=document.createElement('canvas');
+const bend=new Float32Array(5);
+let fingerSkins;
+const drawnBend=new Float32Array(5);
+function skinPatch(path,x,y,w,h){
+ const c=document.createElement('canvas');c.width=w;c.height=h;
+ const g=c.getContext('2d');g.translate(-x,-y);g.clip(new Path2D(path));g.drawImage(hands[0],0,0,W,H);
+ return {c,x,y};
+}
+function prepareHand(){
+ fingerSkins=digits.map((d,i)=>skinPatch(d[5],420,380+57*i,480,270));
+ fingerSkins.push(skinPatch(thumbMask,0,130,250,420));
+ // Continue the same stone behind the lifted fingertips.
+ for(const c of [backing,skinLayer]){c.width=W;c.height=H}
+ const g=backing.getContext('2d');
+ g.drawImage(hands[0],0,0,W,H);
+ // Feather the edges of each background patch into the counter.
+ const temp=skinLayer.getContext('2d');
+ function stone(edge,dx,dy,scale){
+  temp.clearRect(0,0,W,H);temp.save();
+  temp.fillStyle='#000';temp.shadowColor='#000';temp.shadowBlur=21;
+  const path=new Path2D(edge);temp.fill(path);temp.fill(path);temp.fill(path);
+  temp.globalCompositeOperation='source-in';temp.shadowBlur=0;
+  temp.translate(dx,dy);temp.scale(1,scale);
+  temp.drawImage(hands[0],0,0,W,H);temp.restore();
+  g.drawImage(skinLayer,0,0);
+ }
+ stone('M480 432L690 368L941 368V660L611 788L572 682L540 511Z',0,810,-1.32);
+ stone('M27 408L108 249L176 109H251L266 309L160 442L81 405Z',-264,0,1);
+ bend.fill(reduced?0:1);drawnBend.fill(-1);
+}
+function flexHand(dt){
+ // Per-digit response to loss of support. The little finger lets go first.
+ const gone=clamp(removedMass/barVolume);
+ for(let i=0;i<5;i++){
+  const start=i===4?.22:.23-.01*i,finish=i===4?.98:.99-.01*i;
+  const t=clamp((gone-start)/(finish-start));
+  const grip=(1-t*t*(3-2*t))*(1+.12*clamp(gone/start));
+  const load=contact&&level<3?clamp(1-Math.abs(contact.x-(i===4?50:810-i*59))/400):0;
+  const target=reduced||level>=3?0:grip*(1+.054*load);
+  bend[i]=lerp(bend[i],target,1-Math.exp(-dt*(8+i)));
+  if(bend[i]<.001)bend[i]=0;
+ }
+}
+function supportingHand(){
+ if(!bend.some(Boolean)){ctx.drawImage(hands[0],0,0,W,H);return}
+ if(bend.every((v,i)=>v===drawnBend[i])){ctx.drawImage(skinLayer,0,0);return}
+ drawnBend.set(bend);
+ const g=skinLayer.getContext('2d');
+ g.drawImage(backing,0,0);
+ for(let i=0;i<5;i++){
+  const {c,x,y}=fingerSkins[i],amount=bend[i];
+  const [root,base,pip,dip,pad]=i===4?[0,100,108,202,265]:digits[i];
+  // Rotate the thumb's frame so its long axis is measured toward the nail.
+  g.save();
+  if(i===4){
+   g.translate(100,442);g.rotate(-Math.PI/2);g.translate(0,-100);
+   g.save();g.beginPath();g.rect(-120,0,121,280);g.clip();
+   g.translate(442,0);g.rotate(Math.PI/2);g.drawImage(c,x,y);g.restore();
+  }
+  let px=root,py=0;
+  const joints=[root,pip,dip,pad,i===4?312:900];
+  for(let j=0;j<4;j++){
+   const a=joints[j],b=joints[j+1],len=b-a;
+   const angle=amount*(i===4?[.39,.61,.48,.34]:[.34,.71,.72,.35])[j];
+   const rise=len*Math.sin(angle);
+   const dx=len*Math.cos(angle),dy=-rise*(i===4?.66:.525+i*.024)+(len-dx)*(i===4?-.17:.30);
+   g.save();
+   g.transform(dx/len,dy/len,0,1,px-a*dx/len,py-a*dy/len);
+   const left=j===0?(i===4?0:x):a-.85;
+   g.beginPath();g.rect(left,0,b-left+1,900);g.clip();
+   if(i===4){g.translate(442,0);g.rotate(Math.PI/2)}
+   if(i!==4){
+    // Keep volume across the pad as the phalanges point toward the viewer.
+    const expand=amount*.107;
+    const slope=[.27,.36,.37,.465][i];
+    g.transform(1,slope*expand,0,1+expand,0,-(base+root*slope)*expand);
+   }
+   g.drawImage(c,x,y);g.restore();
+   px+=dx;py+=dy;
+  }
+  g.restore();
+ }
+ const curl=Math.max(...bend);
+ if(curl<.06){
+  g.globalAlpha=1-curl/.06;g.drawImage(hands[0],0,0,W,H);g.globalAlpha=1;
+ }
+ ctx.drawImage(skinLayer,0,0);
+}
+
 function miniature(){
  ctx.save();ctx.scale(W/440,H/550);
  const remaining=level<3?clamp(1-removedMass/barVolume):0;
@@ -1096,7 +1199,7 @@ function grip(p,neck){
  ctx.restore();
 }
 function draw(){
- ctx.drawImage(hands[0],0,0,W,H);
+ supportingHand();
  ctx.save();ctx.translate(originX,originY);ctx.scale(scaleBar,scaleBar);
  miniature();
  for(const o of dust){
