@@ -1,0 +1,1133 @@
+'use strict';
+(()=>{
+const $=s=>document.querySelector(s),canvas=$('canvas'),ctx=canvas.getContext('2d');
+const W=900,H=1125,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
+const cars={d:'Land Rover Defender',f:'Ferrari Purosangue',g:'Mercedes-Benz G 550',h:'Hummer H1',j:'2018 Jeep Grand Cherokee'};
+const files=['bar','car','palm','grip'];
+const steps=['Shave the top','Uncover the front','Shave the base','Brush the details',''];
+const bars=steps.map(()=>{const i=document.createElement('i'),b=document.createElement('b');i.append(b);$('#bars').append(i);return b});
+const sheet=document.createElement('canvas'); sheet.width=W;sheet.height=H;
+const film=sheet.getContext('2d'),cache=new Map();
+function load(id){
+ if(!cache.has(id)) cache.set(id,Promise.all(files.map(name=>new Promise((ok,no)=>{
+  const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=name==='palm'?'soap/palm.jpg':name==='grip'?'soap/grip.png':'soap/studio-'+(name==='car'?(id==='j'?'wk2-black':id):name)+'.jpg';
+ }))).catch(e=>{cache.delete(id);throw e}));
+ return cache.get(id);
+}
+let car,deck=[],round=0,images,token=0,ready=false,auto=true,paused=false;
+let level,age,waiting,stroke,tip,holding,dust,flakes,total,cleared,ending,oldFrame=null;
+let sound=false,ac,music,noise,output,lastAudio=-2,clock=0;
+const prev=document.createElement('canvas');prev.width=W;prev.height=H;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function audio(){
+ if(!ac){
+  ac=new (window.AudioContext||window.webkitAudioContext)();
+  output=ac.createGain();output.connect(ac.destination);
+  noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);
+  const data=noise.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=rnd(-1,1);
+  fetch('soap/pad.wav').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).then(b=>{
+   music=ac.createBufferSource();music.loop=true;music.buffer=b;
+   const g=ac.createGain();g.gain.value=.067;music.connect(g).connect(output);music.start();
+  }).catch(()=>{});
+ }
+ if(sound&&!paused&&!document.hidden) ac.resume().catch(()=>{});
+ output.gain.setTargetAtTime(sound&&!paused&&!document.hidden?1:0,ac.currentTime,.035);
+}
+// Dry drag, grain fractures and short, damped ticks. Each grain has its
+// own attack and filter state. Nothing loops while the tool is in the air.
+const voices={};
+function sample(kind){
+ const rate=ac.sampleRate,d={shave:.163,brush:.203,break:.044,land:.068}[kind];
+ const b=ac.createBuffer(1,Math.floor(rate*d),rate),a=b.getChannelData(0);
+ const pitch=rnd(370,820),rasp=kind==='shave',touch=kind==='land',soft=kind==='brush';
+ let low=0,body=0,silk=0,burst=0,cycle=0,filter=0;
+ const hz=rnd(86,154),soften=1-Math.exp(-2*Math.PI*(soft?1900:rasp?1360:2900)/rate);
+ for(let i=0;i<a.length;i++){
+  const t=i/rate,u=t/d,w=rnd(-1,1);
+  low+=(680/rate)*(w-low);body+=(4600/rate)*(w-body);silk+=.37*(w-silk);
+  cycle-=1/rate;
+  if(cycle<=0){cycle=rnd(.83,1.24)/hz;burst=rnd(.41,1.4)}
+  const edge=silk-body,mid=body-low;
+  let v;
+  if(soft||rasp){
+   const gate=Math.sin(Math.PI*u)**1.8;
+   // The blade catches on dry ridges, then slips and rings briefly.
+   const phase=1-clamp(cycle*hz),ring=Math.sin(phase*12)*Math.exp(-phase*4);
+   v=gate*(soft?(.45+.48*burst)*(.62*mid+.12*edge):burst*(.51*mid+.06*edge+.52*low+.41*ring));
+  }else{
+   const wave=2*Math.PI*pitch*t;
+   const tone=Math.sin(wave)+.44*Math.sin(1.67*wave)+.21*Math.sin(3.2*wave);
+   v=(1-Math.exp(-t*1950))*Math.exp(-u*7.2)*(touch?.14*tone+.5*mid+.2*low:1.6*mid+.46*edge+.19*tone);
+  }
+  filter+=soften*(v-filter);a[i]=filter;
+ }
+ return b;
+}
+function grain(kind,x,gain,rate,delay=0){
+ if(!sound||!ac||ac.state!=='running')return;
+ const buffers=voices[kind]??=Array.from({length:9},()=>sample(kind));
+ const s=ac.createBufferSource(),g=ac.createGain(),pan=ac.createStereoPanner();
+ s.buffer=pick(buffers);s.playbackRate.value=rate;g.gain.value=gain;
+ pan.pan.value=(x/W-.5)*.95;s.connect(g).connect(pan).connect(output);s.start(ac.currentTime+delay);
+}
+let lastWind=-1;
+function rub(x,brush,pressure=.65){
+ if(!sound||!ac||clock-lastAudio<.032)return;
+ lastAudio=clock;
+ if(brush&&implement==='Leaf blower'){
+  if(clock-lastWind>.082){grain('brush',x,.084,rnd(.32,.42));lastWind=clock}
+  return;
+ }
+ if(brush){grain('brush',x,.043,rnd(.76,1.13));return}
+ const phase=stroke?clamp(stroke.t/stroke.d):.5;
+ const force=(.26+.74*Math.sin(Math.PI*phase)**.65)*(.59+pressure*.41);
+ const speed=rnd(.76,.95)*(.74+.4*force);
+ grain('shave',x,.062*force,speed*(implement==='Rasp'?1.35:implement==='Chisel'?.74:1));
+ const n=Math.ceil(force*2.6*rnd(.6,1.3));
+ for(let i=0;i<n;i++)grain('break',x,rnd(.014,.044)*force,rnd(.53,1.08),rnd(0,.039));
+}
+function ui(){
+ tools();
+ $('#mode').textContent=auto?'Take over':'Auto play';
+ $('#pause').setAttribute('aria-label',paused?'Resume':'Pause');
+ $('#pause path').setAttribute('d',paused?'M7 4l12 8-12 8z':'M8 5v14M16 5v14');
+ $('#sound span').textContent=sound?'Sound on':'Sound off';
+ $('#sound').setAttribute('aria-pressed',String(sound));
+ $('#step').disabled=!ready||level===4;
+ $('#count').textContent='Bar '+String(round).padStart(2,'0');
+ $('#label').textContent=!ready?'Preparing the soap…':level===4?cars[car]:scoring?'Score the bar':squares&&level<3?['Slice the squares','Uncover the front','Shave the base'][level]:steps[level];
+ $('#hint').textContent=!ready?'':view==='Move'?'Drag to frame · Lock view to carve':paused?'Paused · press play to resume':level===4?'For Mara ♥   ·   Another bar in a moment':scoring?(auto?'Vertical cuts first · tap to take over':'Tap a strip to score it') :auto?'Playing itself · swipe to take over':level===3?(implement==='Leaf blower'?'Aim above the crumbs · hold to blow':'Sweep around the wheels and trim'):'Swipe the soap or tap for a pass';
+}
+function shuffle(a){for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+async function start(retry=false){
+ const id=++token;
+ if(!retry){
+  if(!deck.length){deck=shuffle(Object.keys(cars));if(deck.at(-1)===car)deck.unshift(deck.pop())}
+  car=deck.pop();round++;
+ }
+ $('#retry').hidden=true;ready=false;holding=null;stroke=null;ui();
+ try{
+  const ims=await load(car);if(id!==token)return;
+  images=ims;nextSoap(ims[0]);ready=true;level=-1;enter();
+  for(const key of cache.keys())if(key!==car&&key!==deck.at(-1))cache.delete(key);
+ }catch(e){if(id===token){$('#label').textContent='Couldn’t load this bar';$('#retry').hidden=false}}
+}
+// Each upright slice is made up of columns from the back of the bar
+// to the camera. Only the top can be cut. Every surviving column is
+// continuous all the way down to its base on the palm.
+const depth=24,pitch=3;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+// Pigment for the lighter wax and darker swirls, with a matching hue for chips.
+const soaps={
+ peach:[29,68],
+ lavender:[262,36,[.90,.79,.99],[.48,.29,.78]],
+ mint:[158,35,[.73,.96,.85],[.16,.62,.49]],
+ rose:[345,51,[1,.77,.81],[.81,.22,.38]],
+ ocean:[202,49,[.70,.92,1],[.12,.47,.76]],
+ honey:[43,78,[1,.94,.69],[.98,.55,.08]]
+};
+let bag=[],soap,colors,texture;
+const wax=document.createElement('canvas');
+function tint(light,alpha=1,offset=0){
+ const [h,s]=soaps[soap];
+ return 'hsl('+(h+offset)+' '+s+'% '+light+'% / '+alpha+')';
+}
+function nextSoap(source){
+ if(!bag.length){
+  bag=shuffle(Object.keys(soaps));
+  if(bag.at(-1)===soap)bag.unshift(bag.pop());
+  const first=new URLSearchParams(location.search).get('soap');
+  if(round===1&&bag.includes(first)){bag.splice(bag.indexOf(first),1);bag.push(first)}
+ }
+ soap=bag.pop();
+ colors=[92,75,86,82,66,79].map((l,i)=>tint(l,1,i-3));
+ texture=source;
+ if(soap==='peach')return;
+ // Separate the pale and red marbling once per bar. Keep the original
+ // light, pores and neutral highlights. Only the clipped soap uses this canvas.
+ const [,,base,vein]=soaps[soap];
+ wax.width=source.naturalWidth;wax.height=source.naturalHeight;
+ const g=wax.getContext('2d',{willReadFrequently:true});
+ g.drawImage(source,0,0);
+ const pixels=g.getImageData(0,0,wax.width,wax.height),d=pixels.data;
+ for(let i=0;i<d.length;i+=4){
+  const r=d[i],green=d[i+1],b=d[i+2];
+  const ink=clamp((r-b)/66)*.86,mix=clamp((r-green-16)/72);
+  const v=.30*r+.57*green+.13*b;
+  const light=v+ink*(24+mix*35);
+  for(let c=0;c<3;c++){
+   const pigment=lerp(base[c],vein[c],mix);
+   d[i+c]=lerp(v,light*pigment,ink);
+  }
+ }
+ g.putImageData(pixels,0,0);texture=wax;
+}
+// Roofline and hood heights in the same view as each car, in canvas pixels.
+const profiles={
+ d:[281,450,245,340], j:[306,446,251,367], h:[361,490,232,292],
+ g:[301,472,246,322], f:[367,492,286,426]
+};
+let ribs,plan,chipDebt,impactTime;
+const baseAt=x=>x<563?817+.068*(x-30):853-.65*(x-563);
+function makeBar(){
+ attached=[];falling=[];contact=null;lastBite=-1;
+ ribs=[];chipDebt=0;impactTime=-1;
+
+ const [roof,hood,lip,post]=profiles[car];
+ for(let x=29;x<858;x+=pitch){
+  const rear=Math.max(273,371-.237*x);
+  const front=Math.min(363+.036*x,386-.315*(x-575));
+  const foot=baseAt(x);
+  const cabin=clamp((x-lip)/(post-lip));
+  const outline=lerp(hood+Math.max(0,lip-x)*.34,roof+27*clamp((690-x)/310),cabin);
+  const stop=Math.max(rear+23,outline+27);
+  const low=stop+(.54+.16*Math.sin(x*.007))*(foot-stop);
+  const rise=Math.max(1,front-rear);
+  const cells=[];
+  for(let k=0;k<depth;k++){
+   const z=k/(depth-1),start=rear+z*rise,base=foot-(1-z)*rise;
+   const cap=Math.min(base,Math.max(start,stop+z*rise*.53));
+   cells.push({start,base,y:start,cap,low:Math.min(base,Math.max(cap,low+z*rise*.49))});
+  }
+  ribs.push({x,foot,cells,top:rear,rim:front,finish:0,cut:0,rough:rnd(-1.4,1.4)});
+ }
+}
+function measure(r){
+ let top=r.foot,rim=r.foot,empty=true;
+ for(const c of r.cells){
+  if(c.y>=c.base-.0001)continue;
+  top=Math.min(top,c.y);rim=c.y;empty=false;
+ }
+ r.top=top;r.rim=Math.max(top,rim);r.empty=empty;
+}
+function goal(c){return level===0?c.cap:level===1?c.low:c.base}
+function prepare(){
+ total=0;plan=[];
+ for(const r of ribs){
+  r.left=0;
+  for(const c of r.cells)r.left+=Math.max(0,goal(c)-c.y);
+  total+=r.left;
+ }
+ if(level===0){
+  // Shave across the highest part first. The deep stock forward of
+  // the windshield requires several more passes than the roof skin.
+  const [roof,,lip,post]=profiles[car];
+  plan.push([post-15,859,Math.max(65,roof-252)],[lip-30,859,73]);
+  for(let n=0;n<5;n++)plan.push([29,post+35,rnd(42,60)]);
+ }else{
+  const widths=level===1?rnd(103,129):rnd(95,125);
+  const strips=[];
+  for(let x=29;x<858;){
+   const to=Math.min(858,x+rnd(.83,1.14)*widths);
+   strips.push([x,to,Infinity]);x=to;
+  }
+  if(level===2)strips.reverse();
+  plan=strips;
+ }
+ progress();
+}
+function rangeFor(r){return level===0?r.cells[0].cap:level===1?Math.max(...r.cells.map(c=>c.low)):r.foot}
+function paint(){
+ film.clearRect(0,0,W,H);
+ const body=new Path2D(),cap=new Path2D();
+ let i=0;
+ while(i<ribs.length){
+  if(ribs[i].empty){i++;continue}
+  const a=i;
+  while(i<ribs.length&&!ribs[i].empty)i++;
+  const b=i-1;
+  body.moveTo(ribs[a].x,ribs[a].foot);
+  cap.moveTo(ribs[a].x,ribs[a].rim);
+  for(let j=a;j<=b;j++){
+   const r=ribs[j],rough=r.cut?r.rough:0;
+   const y=r.top+rough;
+   for(const path of [body,cap]){
+    path.lineTo(r.x,y);path.lineTo(r.x+pitch,y);
+   }
+  }
+  body.lineTo(ribs[b].x+pitch,ribs[b].foot);
+  for(let j=b;j>=a;j--){
+   const r=ribs[j];body.lineTo(r.x,r.foot);
+   cap.lineTo(r.x+pitch,r.rim);cap.lineTo(r.x,r.rim);
+  }
+  body.closePath();cap.closePath();
+ }
+ film.save();film.clip(body);
+ film.drawImage(texture,0,0,W,H);
+ // Fresh facets catch window light. The vertical face retains its own
+ // grain below the bevel, even as the exposed ledge descends.
+ if(cleared||level){
+  film.save();film.clip(cap);
+  // Leave the original uncut surface undisturbed beyond the tool.
+  film.beginPath();
+  for(const r of ribs)if(r.cut&&!r.empty)film.rect(r.x,0,pitch,H);
+  film.clip();
+  // Faint shaving striations on the newly exposed top.
+  film.drawImage(texture,125,492,540,440,0,0,W,H);
+  film.fillStyle=tint(89,.46);film.fillRect(0,0,W,H);
+  for(const r of ribs){
+   if(!r.cut||r.empty)continue;
+   const h=r.rim-r.top;
+   film.fillStyle=tint(96,.17+r.rough*.025);
+   film.fillRect(r.x,r.top,pitch,h);
+   film.fillStyle=tint(52,.26);film.fillRect(r.x,r.top+h*.65,pitch,1);
+  }
+  film.restore();
+  for(let j=0;j<ribs.length;j++){
+   const r=ribs[j];if(!r.cut||r.empty)continue;
+   const hi=Math.min(r.foot,r.rim);
+   film.fillStyle=tint(94);film.fillRect(r.x,hi-2,pitch,3);
+   film.fillStyle=tint(96,.46);film.fillRect(r.x,hi,pitch,4);
+   film.fillStyle=tint(38,.21);film.fillRect(r.x,hi+4,pitch,3);
+   const other=ribs[j-1];
+   if(other&&Math.abs(other.top-r.top)>12){
+    const x=r.x,drop=other.top-r.top;
+    film.fillStyle=tint(33,.3);
+    film.fillRect(drop>0?x:x-8,Math.min(other.top,r.top),8,Math.abs(drop));
+   }
+  }
+ }
+ if(squares)marks();
+ film.restore();
+}
+// Two scored bars in each shuffled group of five. A linked preview sets only the first.
+let styles=[],squares=false,scoring=false,spacing,grooves,rows,scorer,lastSnap=-1;
+function setupGrid(){
+ if(!styles.length)styles=shuffle([true,true,false,false,false]);
+ if(round===1&&new URLSearchParams(location.search).get('cut')==='squares'){
+  styles.splice(styles.indexOf(true),1);styles.push(true);
+ }
+ squares=styles.pop();scoring=squares;scorer=null;
+ if(!squares)return;
+ spacing=pick([18,21,24]);
+ grooves=[];
+ for(let x=29+spacing;x<855;x+=spacing){
+  const rib=ribs[Math.round((x-29)/pitch)];
+  grooves.push({x,top:rib.top,end:rib.top,foot:rib.foot,mass:0});
+ }
+ rows=0;
+}
+function scorePass(point){
+ const left=grooves.filter(g=>g.end<g.foot);
+ if(!left.length){
+  stroke={score:true,cross:true,t:0,d:1.63};return;
+ }
+ const target=point?left.reduce((a,b)=>Math.abs(a.x-point[0])<Math.abs(b.x-point[0])?a:b):left[0];
+ const start=Math.floor(grooves.indexOf(target)/7)*7;
+ const teeth=grooves.slice(start,start+7);
+ stroke={score:true,teeth,t:0,d:rnd(.72,.91),from:Math.min(...teeth.map(g=>g.top)),to:Math.max(...teeth.map(g=>g.foot))};
+}
+function scoreTick(s,dt){
+ s.t+=dt;
+ const t=clamp(s.t/s.d),q=t*t*(3-2*t);
+ if(s.cross){
+  rows=Math.max(rows,q);
+  const r=ribs[Math.round(q*(ribs.length-1))];
+  scorer={x:r.x,y:(r.rim+r.top)/2,angle:Math.PI/2,n:6,step:(r.rim-r.top)/7};
+ }else{
+  const y=lerp(s.from,s.to,q),a=s.teeth;
+  for(const g of a)g.end=t===1?g.foot:clamp(y,g.end,g.foot);
+  scorer={x:(a[0].x+a.at(-1).x)/2,y,angle:0,n:a.length,step:spacing};
+ }
+ if(t>.05&&t<.95)rub(scorer.x,false,.26);
+ const scored=grooves.reduce((sum,g)=>sum+(g.end-g.top)/(g.foot-g.top),0);
+ bars[0].style.width=(20*(scored+rows*7)/(grooves.length+7))+'%';
+ paint();
+ if(t===1){
+  stroke=null;waiting=.045;
+  if(s.cross){scorer=null;scoring=false;waiting=.45;ui()}
+ }
+}
+function marks(){
+ const path=new Path2D();
+ for(const g of grooves){
+  if(g.end<=g.top)continue;
+  const r=ribs[Math.round((g.x-29)/pitch)];
+  if(r.empty)continue;
+  const lean=.95*Math.sin(g.x*.17);
+  path.moveTo(g.x,r.top);path.lineTo(g.x+lean,Math.min(g.end,r.rim));
+  path.lineTo(g.x-lean,g.end);
+ }
+ for(let k=1;k<7;k++){
+  let gap=true,last=0;
+  for(let i=0;i<rows*(ribs.length-1);i+=2){
+   const r=ribs[i],y=lerp(r.top,r.rim,k/7);
+   if(r.empty||r.rim-r.top<8){gap=true;continue}
+   if(gap||Math.abs(last-y)>9)path.moveTo(r.x,y);else path.lineTo(r.x,y);
+   gap=false;last=y;
+  }
+ }
+ film.save();film.translate(1.7,.9);film.lineWidth=2.1;film.strokeStyle='#fff8d99c';film.stroke(path);
+ film.translate(-1.7,-.9);film.lineWidth=2.15;film.strokeStyle=tint(22,.47);film.stroke(path);
+ film.restore();
+}
+function comb(p){
+ ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);
+ const w=p.step*p.n/2+5;
+ const steel=ctx.createLinearGradient(-w,0,w,0);
+ ['#766353','#ddd3bf','#9d887a','#fff7e6','#786d63'].forEach((c,i)=>steel.addColorStop(i/4,c));
+ const part=(x,y,b,h,r,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,b,h,r);ctx.fill()};
+ part(-27,-145,54,51,12,'#64371f');
+ part(-29,-148,58,37,5,'#bc8849');
+ for(let i=0;i<p.n;i++){
+  const x=(i-(p.n-1)/2)*p.step;
+  part(x-3,-92,6,93,2,'#584c43');part(x-3,-91,3,90,1,'#fcf1df');
+ }
+ part(-w,-117,w*2,52,9,steel);part(-w,-71,w*2,4,2,'#fff1da');
+ ctx.restore();
+}
+// Accumulate each scored column independently so a partial swipe cannot create extra soap.
+function dice(r,amount,face,dir){
+ const g=grooves[clamp(Math.floor((r.x-29)/spacing),0,grooves.length-1)];
+ g.mass+=amount*pitch/depth;
+ const portion=spacing*spacing*.38;
+ while(g.mass>=portion){
+  g.mass-=portion;
+  const chip=Math.random()<.10;
+  const crumbs=portion*rnd(.06,.16);
+  fly(g.x-spacing/2+rnd(-8,8),face,rnd(4,10),false,null,crumbs);
+  fly(g.x-spacing/2+rnd(-3,3),face+rnd(-17,17),spacing*rnd(.71,.97),false,null,portion-crumbs);
+  const o=flakes.at(-1);
+  o.cube=!chip;o.a=rnd(-.22,.22);o.ratio=chip?.47:Math.random()<.13?1.29:rnd(.81,1.04);
+  o.delay=rnd(.12,.24);
+  o.lane=rnd(-.83,.83);o.lift=rnd(4,41);o.duration=o.delay;
+  o.vx=rnd(-90,90)-dir*rnd(20,83);o.vy=rnd(-117,3);
+  o.spin=rnd(-7,7);
+  if(clock-lastSnap>.064){grain('break',r.x,.024,rnd(.76,1.24));lastSnap=clock}
+ }
+}
+function cubeFace(g,o){
+ const d=.16+.11*Math.cos(o.tilt+o.a);
+ g.fillStyle=tint(43);g.beginPath();g.moveTo(-.46,.36);g.lineTo(.42,.36);g.lineTo(.55,.36+d);g.lineTo(-.32,.36+d);g.fill();
+ g.fillStyle=tint(56);g.beginPath();g.moveTo(.42,-.47);g.lineTo(.55,d-.47);g.lineTo(.55,d+.36);g.lineTo(.42,.36);g.fill();
+ g.fillStyle=o.c;g.beginPath();g.roundRect(-.46,-.47,.88,.84,.066);g.fill();
+ g.fillStyle='#fff5dcaa';g.fillRect(-.42,-.45,.78,.064);g.fillRect(-.44,-.39,.048,.67);
+}
+function enter(){
+ oldFrame=null;if(level<0&&round>1){prev.getContext('2d').drawImage(canvas,0,0);oldFrame=prev}
+ level++;age=0;waiting=.75;stroke=tip=holding=null;cleared=0;if(!level){flakes=[];dust=[]}ending=0;
+ if(level===0){
+  outline=new Path2D(models[car][0]);findPockets();releasedCount=releasedCubes=removedMass=landedMass=0;
+ }
+ implement=level===3?'Fan brush':'Blade';
+ if(level<3){
+  if(!level){
+   makeBar();setupGrid();
+   barVolume=ribs.reduce((v,r)=>v+r.cells.reduce((a,c)=>a+c.base-c.start,0),0)*pitch/depth;
+  }
+  prepare();paint();
+ }else if(level===3){
+  total=Math.max(1,dust.length);
+  if(!dust.length)endCut();
+ }else{
+  total=1;cleared=1;
+  if(deck.length)load(deck.at(-1)).catch(()=>{});
+ }
+ ui();progress();
+}
+function progress(){bars.forEach((b,i)=>b.style.width=(i<level?100:i===level?(squares&&!level&&!scoring?20+80*cleared/total:cleared/total*100):0)+'%')}
+// Each ribbon is a strip rolled around an axis parallel to the edge.
+// The leading end winds inward while new material feeds in at the heel.
+let attached=[],falling=[],lastBite=-1,contact=null,crackle=-1;
+function startRoll(lane,width){
+ const radius=implement==='Rasp'?rnd(8,13):rnd(21,33),limit=rnd(5.2,9.9);
+ return {lane,width,mass:0,radius,limit,arc:0,tint:rnd(-15,15),bias:rnd(.57,.91),
+  pitch:rnd(-.5,-.07),seed:rnd(0,20),speed:rnd(.78,1.28),thick:rnd(1.8,3.1)};
+}
+function seat(r,p){
+ const offset=r.lane*p.r;
+ r.angle=p.angle;r.x=p.x+offset*Math.cos(p.angle);r.y=p.y+offset*Math.sin(p.angle);
+}
+function feed(p,volume){
+ if(contact&&Math.hypot(p.x-contact.x,p.y-contact.y)>128)release();
+ if(!attached.length){
+  const n=p.r<40?1:Math.random()<.24?3:2;
+  for(let k=0;k<n;k++)attached.push(startRoll((2*k+1)/n-1,2*p.r/n*rnd(.58,.83)));
+ }
+ contact=p;lastBite=clock;
+ // Convert excavated cross section to strip travel, independent of fps.
+ const travel=volume*pitch/(depth*Math.max(44,p.r*1.8));
+ for(let i=0;i<attached.length;i++){
+  let r=attached[i];seat(r,p);r.mass+=volume*pitch/depth/attached.length;
+  r.arc+=travel*r.speed/r.radius;
+  if(r.arc>=r.limit){
+   r.arc=r.limit;detach(r);
+   attached[i]=startRoll(r.lane,r.width);
+   seat(attached[i],p);
+  }
+ }
+}
+function detach(r){
+ if(!r.mass)return;
+ if(r.arc<.36){fly(r.x,r.y,Math.sqrt(r.mass),false,null,r.mass);return}
+ const s=Math.sin(r.angle),c=Math.cos(r.angle);
+ const kick=rnd(64,142);
+ falling.push({...r,from:0,to:r.arc,spin:rnd(-4.3,4.3),tilt:0,tumble:rnd(-3,3),
+  vx:-s*kick+rnd(-64,64),vy:c*kick-rnd(85,163),time:0,
+  split:rnd(.14,.235),life:rnd(.29,.435),broken:false});
+ if(clock-crackle>.08){
+  grain('break',r.x,rnd(.022,.038),rnd(.65,.99));crackle=clock;
+ }
+}
+function release(){
+ for(const r of attached)detach(r);
+ attached=[];contact=null;
+}
+// Cross sections follow a tapering spiral, with two independent rough edges.
+function section(r,t){
+ const radius=r.radius*(1-.083*t)*(1+.039*Math.sin(3*t+r.seed));
+ const u=Math.sin(t),v=Math.cos(t),a=t+r.seed;
+ const z=r.radius-radius*v;
+ const x=z*r.bias+.6*Math.sin(a*3);
+ const y=-radius*u+z*r.pitch-.55*t;
+ const w=r.width*(1-.35*t/r.limit)*(.95+.05*Math.sin(4*t+r.seed))*(1-.65*clamp((t-r.arc+.9)/.9));
+ const l=x-.5*w+1.4*Math.sin(a*5.2),h=x+.5*w+1.6*Math.sin(a*6.5);
+ const skew=.085*Math.sin(a*.67);
+ return [l,y-skew*w,h,y+skew*w,z];
+}
+function ribbon(r){
+ if(r.arc<.04)return;
+ ctx.save();ctx.translate(r.x,r.y);ctx.rotate(r.angle);
+ if(r.tilt)ctx.scale(.72+.28*Math.cos(r.tilt*2),1);
+ const start=r.from||0,end=r.to||r.arc;
+ const strips=[],n=Math.ceil((end-start)*5.6);
+ let a=section(r,start);
+ for(let j=1;j<=n;j++){
+  const t=lerp(start,end,j/n),b=section(r,t);
+  strips.push({a,b,t,z:a[4]+b[4]});a=b;
+ }
+ // Draw the near wall last so the inside stays shaded.
+ strips.sort((p,q)=>p.z-q.z);
+ for(const {a,b,t} of strips){
+  const lit=clamp(.6-.46*Math.cos(t)+.36*Math.sin(t-r.angle)-.038*t);
+  const shift=r.tint*.15;
+  const light=56+lit*37+r.tint*.26;
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(a[2],a[3]);ctx.lineTo(b[2],b[3]);ctx.lineTo(b[0],b[1]);ctx.closePath();
+  const shade=ctx.createLinearGradient(a[0],a[1],a[2],a[3]);
+  shade.addColorStop(0,tint(light-4,1,shift));
+  shade.addColorStop(.62,tint(light+3,1,shift));
+  shade.addColorStop(1,tint(light-6,1,shift));
+  ctx.fillStyle=ctx.strokeStyle=shade;
+  ctx.lineWidth=1.1;ctx.stroke();ctx.fill();
+  ctx.beginPath();ctx.moveTo(a[2],a[3]);ctx.lineTo(b[2],b[3]);
+  ctx.strokeStyle=tint(light+5);ctx.lineWidth=r.thick;ctx.stroke();
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);
+  ctx.strokeStyle=tint(light-14,1,-5);ctx.lineWidth=1.8;ctx.stroke();
+ }
+ // The exposed spiral lip and a hairline of transmitted light.
+ ctx.beginPath();
+ for(let i=0;i<=n;i++){
+  const [x,y]=section(r,lerp(start,end,i/n));
+  ctx.lineTo(x,y);
+ }
+ ctx.lineWidth=r.thick+1.1;ctx.strokeStyle=tint(41);ctx.stroke();
+ ctx.lineWidth=r.thick;ctx.strokeStyle=tint(82);ctx.stroke();
+ ctx.lineWidth=.8;ctx.strokeStyle='#fff6e7bb';ctx.stroke();
+ ctx.restore();
+}
+function crumble(r,impact){
+ const a=Math.cos(r.angle),b=Math.sin(r.angle);
+ const weight=r.mass;
+ const count=clamp(Math.ceil(weight/94),1,32);
+ for(let i=0;i<count;i++){
+  const [l,u,h,v]=section(r,rnd(r.from,r.to)),q=Math.random();
+  const x=lerp(l,h,q),y=lerp(u,v,q);
+  const size=clamp(Math.sqrt(weight/count)*rnd(.8,1.86),3,29);
+  fly(r.x+x*a-y*b,r.y+x*b+y*a,size,false,pick(colors),weight/count);
+  const o=flakes.at(-1);
+  o.delay=0;o.vx+=r.vx*.65;o.vy=(impact?-rnd(48,150):r.vy*.87+rnd(-80,40));
+  o.ratio=rnd(.37,.92);o.spin+=r.spin;
+ }
+ if(clock-crackle>.052){grain('break',r.x,.018,rnd(.9,1.35));crackle=clock}
+}
+function advanceRolls(dt){
+ if(attached.length&&(!tip||clock-lastBite>.074||(!stroke&&!holding)))release();
+ const next=[];
+ for(const r of falling){
+  r.time+=dt;r.angle+=dt*r.spin;r.tilt+=dt*r.tumble;
+  r.vy+=1510*dt;r.y+=r.vy*dt;r.x+=r.vx*dt;
+  const impact=r.y>baseAt(r.x)+10&&r.vy>0;
+  if(impact||r.time>=r.life){crumble(r,impact);continue}
+  if(!r.broken&&r.time>=r.split){
+   const middle=r.arc*rnd(.38,.62);
+   // Both fragments inherit the parent's exact pose at fracture.
+   for(const dir of [-1,1]){
+    const f={...r,mass:r.mass*(dir<0?middle/r.arc:1-middle/r.arc),broken:true,from:dir<0?0:middle,to:dir<0?middle:r.arc,
+     vx:r.vx+dir*rnd(54,98),vy:r.vy+rnd(-55,48),spin:r.spin+dir*rnd(2,6)};
+    if(dir<0)crumble(f,false);
+    else next.push(f);
+   }
+  }else{
+   if(r.broken&&r.to-r.from>1.6&&Math.random()<dt*15){
+    // Erode from the cracked end before the remaining strip fails.
+    const crack=Math.min(r.to,r.from+rnd(.31,.84));
+    const mass=r.mass*(crack-r.from)/(r.to-r.from);
+    crumble({...r,to:crack,mass},false);r.mass-=mass;
+    r.from=crack;
+   }
+   next.push(r);
+  }
+ }
+ falling=next;
+}
+
+function fly(x,y,size,brush,c,mass=0){
+ const dir=x<W/2?-1:1;
+ // Keep each chip's fracture lines fixed through the tumble and landing.
+ const shape=size<4?null:[rnd(-.19,.22),rnd(.17,.51),rnd(-.4,.13),rnd(.19,.56),rnd(.02,.43)];
+ flakes.push({x,y,mass,size,ratio:rnd(.28,.84),c:c||pick(colors),a:rnd(-3,3),shape,
+ vx:rnd(-100,100)+dir*rnd(16,110),vy:rnd(-148,5),spin:rnd(-9,9),bounce:0,
+ delay:brush?0:rnd(.025,.132),brush,jitter:rnd(-17,36),floor:rnd(0,1),tilt:rnd(0,6.28)});
+}
+// The counter is below the frame. Count released soap only after it
+// has passed the palm and left the visible field, including the wide view.
+function landing(o){
+ if(o.y<(H-originY)/scaleBar+34)return false;
+ if(clock-impactTime>.054&&o.size>6){
+  grain('land',o.x,.005,rnd(.78,1.17));impactTime=clock;
+ }
+ landedMass+=o.mass;releasedCount++;if(o.cube)releasedCubes++;return true;
+}
+function brushAt(x,y,radius){
+ if(ending)return;
+ const air=implement==='Leaf blower',fine=implement==='Detail brush',dir=x<450?-1:1;
+
+ for(let i=dust.length-1;i>=0;i--){
+  const p=dust[i],dx=p.x-x,dy=p.y-y;
+  if(air?(dy< -40||dy>radius*1.25||Math.abs(dx)>55+dy*.58):dx*dx+dy*dy>radius*radius)continue;
+  p.grip-=fine?1.5:air?.17:.48;
+  if(p.grip>0)continue;
+  dust.splice(i,1);fly(p.x,p.y,p.size,true,p.c,p.mass);
+  const o=flakes.at(-1);o.cube=p.cube;
+  if(air){o.vx=dx*3+dir*rnd(75,190);o.vy=rnd(110,260);o.spin*=2}
+  else if(fine){o.vx*=.52;o.vy*=.48}
+  cleared++;progress();
+ }
+ rub(x,true);
+ if(!dust.length)endCut();
+}
+function endCut(){
+ if(squares&&level<3)for(const g of grooves){
+  if(g.mass>0)fly(g.x,ribs[Math.round((g.x-29)/pitch)].top,Math.min(12,Math.sqrt(g.mass)),false,null,g.mass);
+  g.mass=0;
+ }
+ if(chipDebt>0){fly(tip?.x??450,tip?.y??720,Math.sqrt(chipDebt),false,null,chipDebt);chipDebt=0}
+ release();ending=1.1;holding=null;stroke=null;cleared=total;progress();
+}
+const chipShare=()=>implement==='Rasp'?.91:implement==='Chisel'?.52:.28;
+function cut(x,y,r,sweep){
+ if(ending||level>=4||scoring)return;
+ if(level===3){brushAt(x,y,r);return}
+ let removed=0,cx=0,cy=0;
+ for(const rib of ribs){
+  if(rib.left<.00001)continue;
+  if(sweep&& (rib.x<sweep.x0||rib.x>=sweep.x1))continue;
+  if(!sweep&&(Math.abs(x-rib.x)>r||y<rib.top-22||y>rib.foot+25))continue;
+  const old=rib.top;
+  let amount=0;
+  for(let k=0;k<depth;k++){
+   const c=rib.cells[k],z=k/(depth-1);
+   const target=goal(c);
+   if(target<=c.y)continue;
+   let limit;
+   if(sweep&&(level===0||squares)){
+    const dist=(x-rib.x)*sweep.dir;
+    const advance=clamp((dist+32-z*17)/40);
+    limit=c.before+sweep.bite*advance*(1-.08*z);
+   }else if(sweep){
+    limit=y-38*(1-z)+rib.rough+3*Math.sin(rib.x*.095);
+    if(implement==='Rasp')limit=Math.min(c.before+128,limit);
+   }else{
+    // A drag can only remove one chip depth per point per gesture.
+    limit=Math.min(c.before+(implement==='Rasp'?24:implement==='Chisel'?117:level===0?59:154),y+18-z*12);
+   }
+   const delta=clamp(limit-c.y,0,target-c.y);
+   amount+=delta;c.y+=delta;
+  }
+  if(!amount)continue;
+  removed+=amount;rib.left=Math.max(0,rib.left-amount);
+  rib.cut++;measure(rib);
+  cx+=amount*rib.x;
+  cy+=amount*Math.min(rib.foot,(rib.top+rib.rim)*.5);
+  if(squares){
+   dice(rib,amount,(old+rib.rim)*.5,sweep?.dir||0);continue;
+  }
+  const fraction=chipShare();
+  chipDebt+=amount*pitch/depth*fraction;
+  const face=Math.min(rib.foot,lerp(old,rib.top,.7)+rnd(0,14));
+  const portion=implement==='Rasp'?48:94;
+  while(chipDebt>=portion){
+   chipDebt-=portion;
+   const size=Math.sqrt(portion)*rnd(.91,2.24);
+   fly(rib.x+rnd(-6,6),face,size,false,null,portion);
+  }
+ }
+ if(removed){
+  const horizontal=sweep&&(level===0||squares);
+  const p={x:horizontal?cx/removed:x,y:cy/removed,
+   angle:horizontal?1.27:.72,r};
+  // Use the actual advancing cut surface, including on finger drags.
+  if(!sweep){
+   p.x=clamp(cx/removed,r*.48,W-r*.48);
+   if(squares&&holding?.direction)p.angle=1.27;
+  }
+  removedMass+=removed*pitch/depth;
+  if(squares){contact=p;lastBite=clock}
+  else feed(p,removed*(1-chipShare()));
+  rub(x,false,clamp(removed/(depth*700),.28,1));
+  cleared+=removed;progress();paint();
+  if(total-cleared<.001)endCut();
+ }
+}
+function capture(){
+ release();
+ for(const r of ribs)for(const c of r.cells)c.before=c.y;
+}
+function choose(userPoint){
+ if(level>=4||!ready||ending)return;
+ if(scoring){scorePass(userPoint);return}
+ if(auto){
+  const next=level===3?(dust.length>total*.65?'Leaf blower':dust.length>total*.24?'Fan brush':'Detail brush'):level===0||squares?'Blade':(plan.length?pick(['Chisel','Blade','Blade','Rasp']):'Blade');
+  if(implement!==next){implement=next;tools()}
+ }
+ if(level===3){
+  let p=pick(dust);
+  if(userPoint)p=dust.reduce((a,b)=>Math.hypot(a.x-userPoint[0],a.y-userPoint[1])<Math.hypot(b.x-userPoint[0],b.y-userPoint[1])?a:b);
+  const air=implement==='Leaf blower',angle=air?0:rnd(-1.18,1.18),length=reach()+76,dx=Math.cos(angle)*length,dy=Math.sin(angle)*length;
+  if(air)p={x:clamp(p.x,95,805),y:p.y-87};
+  stroke={a:[p.x-dx,p.y-dy],b:[p.x+dx,p.y+dy],r:reach(),t:0,d:rnd(.68,.92),curve:rnd(-15,15),brush:true};
+  return;
+ }
+ const open=ribs.filter(r=>r.left>.00001);
+ if(!open.length){endCut();return}
+ if(squares){
+  const focus=userPoint?open.reduce((a,b)=>Math.abs(a.x-userPoint[0])<Math.abs(b.x-userPoint[0])?a:b):null;
+  const group=focus?open.filter(o=>Math.abs(o.x-focus.x)<reach()*2):open;
+  const x0=group[0].x,x1=group.at(-1).x+pitch,dir=-1;
+  const a=x1+32,b=x0-44;
+  capture();
+  stroke={a:[a,0],b:[b,0],x0,x1,dir,bite:implement==='Rasp'?24:spacing*rnd(1.72,2.12),t:0,d:.44+(x1-x0)/590,r:reach()*.74,curve:0};
+  return;
+ }
+ let band,group;
+ if(!userPoint)while(plan.length){
+  band=plan.shift();group=open.filter(r=>r.x>=band[0]&&r.x<band[1]);
+  if(group.length)break;
+ }
+ if(!group?.length){
+  const center=userPoint?open.reduce((a,b)=>Math.abs(userPoint[0]-a.x)<Math.abs(userPoint[0]-b.x)?a:b):open[0];
+  const width=level===0?reach()*2:reach();
+  band=[center.x-width,center.x+width,level===0?64:Infinity];
+  group=open.filter(r=>r.x>=band[0]&&r.x<band[1]);
+ }
+ let [x0,x1,bite]=band;
+ if(level&&x1-x0>reach()*2){
+  plan.unshift([x0+reach()*2,x1,bite]);x1=x0+reach()*2;group=group.filter(r=>r.x<x1);
+  if(!group.length){waiting=0;return}
+ }
+ if(implement==='Rasp')bite=24;
+ const left=group[0].x,right=group.at(-1).x;
+ capture();
+ const dir=-1;
+ if(level===0){
+  const a=right+32,b=left-44;
+  stroke={a:[a,0],b:[b,0],x0,x1,dir,bite,t:0,d:.48+(right-left)/540,r:reach()*.74,curve:0};
+ }else{
+  const center=(left+right)/2;
+  stroke={a:[center,Math.min(...group.map(r=>r.top))-9],b:[center,Math.max(...group.map(rangeFor))+46],x0,x1,t:0,d:rnd(.71,.96),r:Math.max(27,(right-left)/2+4),curve:0};
+ }
+}
+function trace(a,b,r){
+ const n=Math.max(1,Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])/Math.min(42,r*.74)));
+ for(let i=1;i<=n;i++)cut(lerp(a[0],b[0],i/n),lerp(a[1],b[1],i/n),r);
+}
+function speck(o,g=ctx){
+ g.save();g.translate(o.x,o.y);g.rotate(o.a);
+ const thick=o.tilt?Math.abs(Math.sin(o.tilt+o.a)):.8;
+ g.scale(o.size,o.size*o.ratio*(.58+thick*.54));
+ if(o.cube){cubeFace(g,o);g.restore();return}
+ const [peak,heel,notch,base,split]=o.shape||[.09,.35,-.19,.45,.21];
+ g.beginPath();g.moveTo(-.5,-.3);g.lineTo(peak,-.56);g.lineTo(.51,notch);
+ g.lineTo(heel,base);g.lineTo(-.42,split);g.closePath();
+ g.fillStyle=tint(44);g.fill();
+ g.translate(0,-.18);g.fillStyle=o.c;
+ g.beginPath();g.moveTo(-.5,-.3);g.lineTo(peak,-.56);g.lineTo(.51,notch);
+ g.lineTo(heel,base);g.lineTo(-.42,split);g.closePath();g.fill();
+ g.beginPath();g.moveTo(-.5,-.3);g.lineTo(peak,-.56);g.lineTo(.51,notch);
+ g.lineTo(peak*.5,-.24);g.fillStyle='#fff9df94';g.fill();
+ g.restore();
+}
+function tool(p){
+ ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.scale(p.r/78,1);
+ const gradient=(w,colors)=>{
+  const g=ctx.createLinearGradient(-w,0,w,0);colors.forEach((color,i)=>g.addColorStop(i/(colors.length-1),color));return g;
+ };
+ function slab(w,y,h,r,col){
+  ctx.fillStyle=gradient(w,col);ctx.beginPath();ctx.roundRect(-w,y,w*2,h,r);ctx.fill();
+ }
+ const wood=['#351c11','#724125','#aa7148','#774529','#432618','#27150f'];
+ const gold=['#593516','#d39f50','#ffdf94','#ad732e','#69431a'];
+ ctx.shadowColor='#24140fad';ctx.shadowBlur=19;ctx.shadowOffsetX=9;ctx.shadowOffsetY=8;
+ if(p.brush&&implement==='Leaf blower'){
+  ctx.scale(.5,1);
+  ctx.save();ctx.shadowColor='transparent';
+  for(let j=-3;j<=3;j++){
+   const t=(clock*2.4+j*.23+2)%1;
+   const h=24+137*t,l=j*9*(1+2*t);
+   ctx.strokeStyle='rgba(255,247,225,'+(.46*Math.sin(t*Math.PI))+')';
+   ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(l,h);
+   ctx.quadraticCurveTo(l+j*2,h+14,l+j*6+Math.sin(j*2+clock*12)*5,h+32);ctx.stroke();
+  }
+  ctx.restore();
+  slab(87,-480,248,60,['#2c2520','#a67345','#ddaa72','#593e31','#241c19']);
+  ctx.shadowColor='transparent';
+  slab(76,-418,117,30,['#171615','#625d58','#302c29','#151413']);
+  for(let i=0;i<6;i++)slab(49,-404+15*i,7,3,['#171516','#090808','#40372f']);
+  slab(42,-270,260,15,['#161312','#595451','#383330','#141314']);
+  slab(55,-38,40,9,['#1d1b1a','#716960','#282422','#14110e']);
+  ctx.restore();return;
+ }
+ slab(29,-216,43,7,wood);ctx.shadowBlur=0;ctx.shadowColor='transparent';
+ if(p.brush){
+  const fine=implement==='Detail brush';
+  slab(63,-221,101,28,wood);
+  for(let i=0;i<220;i++){
+   const x=((i*41)%221)/220-.5;
+   ctx.strokeStyle=['#633c24','#d5a571','#a26b3b','#80512b','#e1be8d','#70452c'][i%6];
+   ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(x*112,-126);
+   ctx.quadraticCurveTo(x*119,-40,x*(fine?91:151)+Math.sin(p.y*.046)*10,15-Math.sin(i*31)*9-(fine?Math.abs(x)*69:0));ctx.stroke();
+  }
+  slab(65,-176,70,6,gold);
+ }else{
+  slab(15,-193,102,5,['#584840','#f2dec9','#897066']);
+  slab(38,-191,38,9,gold);
+  // The last millimetres are a honed bevel, with a contact shadow
+  // confined to the steel edge and warm reflections above it.
+  if(contact){
+   ctx.fillStyle='rgba(75,32,11,.42)';ctx.shadowColor='#632f1699';ctx.shadowBlur=6;
+   ctx.fillRect(-77,0,154,4);ctx.shadowColor='transparent';
+  }
+  ctx.beginPath();ctx.moveTo(-78,0);ctx.lineTo(implement==='Chisel'?-77:-55,-133);ctx.lineTo(implement==='Chisel'?77:55,-133);ctx.lineTo(78,0);ctx.closePath();
+  ctx.fillStyle=gradient(78,['#665b52','#c2b7aa','#f5eee3','#b2a99f','#948475','#746557','#ddccbb']);ctx.fill();
+  ctx.save();ctx.clip();
+  const reflection=ctx.createLinearGradient(0,-64,10,0);
+  reflection.addColorStop(0,'#fff5ea00');reflection.addColorStop(1,tint(66,.44));
+  ctx.fillStyle=reflection;ctx.fillRect(-78,-65,156,66);
+  for(let i=1;i<47;i++){
+   ctx.fillStyle=i%3?'#5c483912':'#fff8e927';
+   ctx.fillRect(-78,-i*2.81,156,.66);
+  }
+  ctx.fillStyle=gradient(78,['#fffdf6','#b29c83','#79614e','#f9d5b4','#faf1df']);
+  ctx.fillRect(-78,-11,156,11);ctx.fillStyle='#fff9df';ctx.fillRect(-78,-2,156,2);
+  if(implement==='Rasp'){
+   for(let j=0;j<7;j++)for(let k=-4;k<5;k++){
+    const x=k*16+j%2*8,y=-21-j*16;
+    ctx.fillStyle='#403832';ctx.beginPath();ctx.ellipse(x,y,5,3,0,0,7);ctx.fill();
+    ctx.fillStyle='#fff7dd';ctx.fillRect(x-4,y+3,9,2);
+   }
+  }
+  ctx.restore();
+ }
+ ctx.restore();
+}
+// Travel above the work before the edge contacts the next strip. The
+// approach is separate from cutting time so it never removes extra soap.
+function approach(s,dt){
+ if(s.inPlace)return false;
+ if(!s.arrival){
+  let to;
+  if(s.score){
+   const r=ribs[0];
+   to=s.cross?{x:r.x,y:(r.rim+r.top)/2,n:6,step:(r.rim-r.top)/7,angle:Math.PI/2}:
+    {x:(s.teeth[0].x+s.teeth.at(-1).x)/2,y:s.from,n:s.teeth.length,step:spacing,angle:0};
+  }else{
+   const x=s.a[0],r=ribs[clamp(Math.round((x-29)/pitch),0,ribs.length-1)];
+   to={x,y:s.dir?(r.top+r.rim)/2+9:s.a[1],angle:s.dir?1.27:.72,r:s.r,brush:s.brush};
+  }
+  const from=(s.score?scorer:tip)||{x:to.x+302,y:-440,angle:to.angle,r:to.r};
+  s.arrival={from,to,time:0,duration:clamp(Math.hypot(to.x-from.x,to.y-from.y)/1900,.24,.51)};
+ }
+ const m=s.arrival,a=m.from,b=m.to;
+ const u=clamp((m.time+=dt)/m.duration),t=u*u*(3-2*u),lift=Math.sin(Math.PI*u);
+ const p={...b,x:lerp(a.x,b.x,t)+47*lift,y:lerp(a.y,b.y,t)-120*lift,
+  angle:lerp(a.angle,b.angle,t)};
+ if(s.score)scorer=p;
+ else{p.r=lerp(a.r,b.r,t);tip=p}
+ s.inPlace=u===1;
+ return true;
+}
+function tick(dt){
+ if(!ready||paused)return;
+ age+=dt;clock+=dt;
+ if(holding&&level===3&&implement==='Leaf blower'){
+  const [x,y]=holding.p;holding.blew=true;brushAt(x,y,reach());
+ }
+ if(level===4){
+  if(age>4.4){start();return}
+ }else if(ending){
+  ending-=dt;if(ending<=0){
+   if(level===3&&(flakes.length||falling.length||tip))ending=.05;
+   else{enter();return}
+  }
+ }else if(stroke&&approach(stroke,dt)){
+  // The blade is still clear of the surface.
+ }else if(stroke?.score){
+  scoreTick(stroke,dt);
+ }else if(stroke){
+  const s=stroke;s.t+=dt;
+  const u=Math.min(1,s.t/s.d),q=u*u*(3-2*u);
+  const x=s.a[0]+(s.b[0]-s.a[0])*q+Math.sin(q*Math.PI)*s.curve,y=s.a[1]+(s.b[1]-s.a[1])*q;
+  if(s.brush)trace(s.last||s.a,[x,y],s.r);
+  else cut(x,y,s.r,s);
+  s.last=[x,y];
+  const near=ribs[clamp(Math.round((x-29)/pitch),0,ribs.length-1)];
+  const contact=(near.top+near.rim)*.5+9;
+  if(level===0||squares&&!s.brush)s.height=s.height===undefined?contact:lerp(s.height,contact,Math.min(1,dt*19));
+  tip={x,y:s.height!==undefined?s.height:s.brush?y:Math.min(y,near.foot+5),angle:s.brush?.56+Math.sin(q*3)*.22:level===0||squares?-s.dir*1.26:.03,r:s.r,brush:s.brush};
+  if(u===1){stroke=null;release();waiting=rnd(.045,.096)}
+ }else if(auto&&!holding&&(waiting-=dt)<=0)choose();
+ if(squares&&contact&&clock-lastBite>.055)contact=null;
+ if(contact&&tip)Object.assign(tip,contact);
+ if(tip&&implement==='Leaf blower')tip.angle=.74;
+ if(scorer&&!stroke&&!auto){scorer.y-=dt*720;if(scorer.y< -390)scorer=null}
+ if(tip&&!holding&&!stroke){
+  tip.lift=(tip.lift||0)+dt;
+  tip.x+=dt*(140+tip.lift*9500);tip.y-=dt*790;
+  if(tip.lift>.56)tip=null;
+ }
+ advanceRolls(dt);
+ flakes=flakes.filter(o=>{
+  if((o.delay-=dt)>0){
+   if(o.cube&&contact){
+    const {x,y,r,angle}=contact;
+    const along=r*o.lane,lift=o.lift*(1-o.delay/o.duration);
+    o.x=x+along*Math.cos(angle)+lift*Math.sin(angle);
+    o.y=y+along*Math.sin(angle)-lift*Math.cos(angle);
+    o.a+=o.spin*dt*.31;
+   }else if(tip&&!o.brush){
+    o.x+=clamp(tip.x-o.x,-48,48)*dt*4;
+    o.y+=clamp(tip.y-o.y,-36,36)*dt*5;
+   }
+   return true;
+  }
+  const lastY=o.y;o.vy+=1730*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;o.a+=o.spin*dt;
+
+  return !lodge(o,lastY)&&!landing(o);
+ });
+ draw();
+}
+// Silhouettes in the 440 by 550 reference view, with three tire contact patches.
+const models={
+ d:['M18 319 Q19 295 30 281 Q30 255 46 249 Q65 237 119 227 L127 216 Q115 219 120 199 Q122 195 135 198 L158 168 Q165 161 195 154 Q200 146 278 138 L325 140 L329 137 L382 145 L391 153 L400 201 L405 211 L407 246 L404 251 Q414 287 400 322 Q393 347 359 335 L352 313 L284 350 Q275 425 223 405 Q213 401 210 384 L84 374 Q71 393 39 378 Q26 372 23 343 Z',[[55,381],[244,408],[377,337]]],
+ f:['M33 313 Q34 286 53 265 Q67 250 148 235 Q136 233 143 224 L158 219 Q190 188 213 185 Q252 176 318 184 Q356 185 366 207 L388 223 Q399 230 396 254 Q399 302 385 317 Q364 330 349 311 L266 351 Q254 403 211 389 L201 377 L54 363 Q30 360 33 313Z',[[75,367],[229,390],[371,321]]],
+ h:['M26 294 L27 272 L31 267 L55 266 L97 244 L115 244 L115 232 L112 230 L112 211 Q113 207 128 211 L129 235 L135 200 Q137 190 148 191 L227 180 L347 181 L357 187 L362 216 L397 216 L400 220 L398 251 L401 255 L397 262 L392 263 Q400 337 355 324 L344 295 L280 321 Q276 403 233 399 Q203 397 198 359 L162 342 L100 342 Q98 381 50 366 Q25 356 33 302Z',[[68,369],[234,398],[369,326]]],
+ g:['M31 319 L39 311 L42 267 L49 262 L51 255 L64 253 L123 231 Q115 216 133 211 L151 171 Q154 160 190 159 Q289 142 369 155 L378 158 L384 181 Q413 204 394 232 L389 235 L395 263 L394 281 L391 282 Q388 348 353 333 L346 319 L285 348 Q275 422 225 402 L212 374 L101 365 Q87 399 46 375 L35 354Z',[[69,383],[245,406],[367,335]]],
+ j:['M31 316 L39 279 L45 259 Q63 240 129 218 Q115 213 125 199 L140 196 Q166 165 183 164 L210 157 Q214 151 233 152 L309 152 Q318 145 365 153 Q377 156 385 172 L401 206 L407 262 L405 295 Q404 347 365 335 L355 310 L289 345 Q281 414 231 399 L222 377 L107 367 Q94 396 50 377 L39 355Z',[[74,383],[254,401],[382,336]]]
+};
+const scaleBar=.61,originX=110,originY=186;
+let outline,barVolume;
+function shade(x,y,w,h,alpha){
+ ctx.save();ctx.translate(x,y);ctx.scale(w,h);
+ const g=ctx.createRadialGradient(0,0,0,0,0,1);
+ g.addColorStop(0,'rgba(41,14,6,'+alpha+')');g.addColorStop(1,'rgba(47,16,7,0)');
+ ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore();
+}
+function miniature(){
+ ctx.save();ctx.scale(W/440,H/550);
+ const remaining=level<3?clamp(1-removedMass/barVolume):0;
+ shade(194,349,205,75,.78);
+ shade(180,372,152,36,.42);
+ shade(311,309,112,50,.51);
+ if(remaining)shade(157,398,183,39,remaining*.6);
+ for(const [x,y] of models[car][1])shade(x,y-1,47,13,.97);
+ ctx.save();ctx.clip(outline);ctx.drawImage(images[1],0,0,440,550);ctx.restore();
+ ctx.restore();
+}
+// The fingers and ferrule pivot together about the tool's working end.
+function grip(p,neck){
+ ctx.save();ctx.translate(p.x,p.y);
+ ctx.rotate(p.angle-Math.PI/2);
+ const size=2.36;
+ ctx.translate(neck,0);
+ ctx.rotate(reduced?0:.033*Math.sin(clock*3.2));
+ ctx.scale(size,size);
+ const hand=images[3];
+ // Continue the wrist beyond the frame for strokes at the far edge.
+ ctx.drawImage(hand,hand.width-20,0,20,hand.height,529,-189,240,550*2/3);
+ ctx.drawImage(hand,-20,-189,550,550*2/3);
+ ctx.restore();
+}
+function draw(){
+ ctx.drawImage(images[2],0,0,W,H);
+ ctx.save();ctx.translate(originX,originY);ctx.scale(scaleBar,scaleBar);
+ miniature();
+ for(const o of dust){
+  ctx.fillStyle='#23100899';ctx.beginPath();ctx.ellipse(o.x+1,o.y+3,o.size*.56,o.size*.29,o.a,0,7);ctx.fill();speck(o);
+ }
+ if(level<3){
+  ctx.save();ctx.shadowColor='#42190077';ctx.shadowOffsetX=5;ctx.shadowOffsetY=9;ctx.shadowBlur=9;
+  ctx.drawImage(sheet,0,0);ctx.restore();
+ }
+
+ for(const o of flakes)if(!o.cube||o.delay<=0)speck(o);
+ if(scorer){
+  comb(scorer);
+  const a=scorer.angle;
+  grip({x:scorer.x+108*Math.sin(a),y:scorer.y-108*Math.cos(a),angle:Math.max(.77,a)},12);
+ }
+ if(tip){
+  const p=contact||tip;
+  const pose={...p,angle:clamp(p.angle,.72,1.31)};
+  shade(pose.x+265*Math.sin(pose.angle),pose.y-245*Math.cos(pose.angle)+80,260,128,.16);
+  tool(pose);
+  grip(pose,!pose.brush?167:implement==='Leaf blower'?437:194);
+ }
+ for(const o of flakes)if(o.cube&&o.delay>0)speck(o);
+ for(const r of attached)ribbon(r);
+ for(const r of falling)ribbon(r);
+ ctx.restore();
+ if(oldFrame&&age<.35&&!reduced){
+  if(age<.175)ctx.drawImage(oldFrame,0,0);
+  ctx.globalAlpha=Math.sin(Math.PI*age/.35);ctx.fillStyle='#34221e';ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;
+ }
+}
+let last=0;
+function loop(t){
+ const dt=Math.min(.055,(t-last)*.001);last=t;
+ if(!document.hidden){tick(dt);if(!paused||view==='Move'||view==='Lock')camera(dt)}
+ requestAnimationFrame(loop);
+}
+function action(){
+ paused=false;if(ac)audio();ui();
+}
+let implement='Blade',view=reduced?'Wide':'Follow',zoom=1,panX=0,panY=0,drag=null;
+const kit=()=>scoring?['Scoring comb']:level===3?['Fan brush','Detail brush','Leaf blower']:['Blade','Chisel','Rasp'];
+const reach=()=>({'Fan brush':83,'Detail brush':34,'Leaf blower':157,Blade:85,Chisel:37,Rasp:63})[implement];
+function tools(){
+ const row=$('#kit');row.replaceChildren();
+ if(level===4)return;
+ for(const name of kit()){
+  const b=document.createElement('button');
+  b.textContent=name;b.setAttribute('aria-pressed',String(name===implement));
+  b.disabled=!!ending||!ready||scoring;
+  b.onclick=()=>{
+   auto=false;holding=stroke=tip=null;release();implement=name;
+   if(view==='Move')setView('Lock');
+   action();
+  };
+  row.append(b);
+ }
+}
+// Map the work surface with a perspective divide. Invert the same map for carving.
+let tx=0,ty=0,kx=0,ky=0;
+function camera(dt){
+ if(view==='Follow'&&holding)return;
+ const follow=view==='Follow'&&!reduced&&level<4;
+ const z=follow?(level===3?1.27:1.11):(view==='Move'||view==='Lock')?1.55:1;
+ const f=1-Math.exp(-dt*3);
+ zoom=lerp(zoom,z,f);
+ const range=zoom-1;
+ if(view!=='Move'&&view!=='Lock'){
+  const target=follow&&(scorer||contact||(tip&&!tip.lift?tip:null));
+  panX=lerp(panX,target?clamp((450-originX-scaleBar*target.x)/300,-1,1):0,f*.7);
+  panY=lerp(panY,target?clamp((562-originY-scaleBar*target.y)/300,-1,1):0,f*.7);
+ }
+ tx=panX*range*321;ty=panY*range*410;
+ kx=panX*range*.00022;ky=panY*range*.00019;
+ const scale=canvas.clientWidth/W;
+ if(scale)canvas.style.transform='matrix3d('+[zoom,0,0,kx/scale,0,zoom,0,ky/scale,0,0,1,0,tx*scale,ty*scale,0,1].join(',')+')';
+}
+function setView(v){
+ view=v;drag=null;$('#view').value=v;
+ canvas.style.cursor=v==='Move'?'grab':'crosshair';
+ if(v==='Wide'){zoom=1;panX=panY=0;camera(0)}
+}
+$('#view').onchange=e=>{setView(e.target.value);ui()};
+setView(view);
+function at(e){
+ const b=$('figure').getBoundingClientRect();
+ const x=(e.clientX-b.left)*W/b.width-450,y=(e.clientY-b.top)*H/b.height-H/2;
+ const w=(zoom-kx*tx-ky*ty)/(zoom-kx*x-ky*y);
+ return [(450+(x*w-tx)/zoom-originX)/scaleBar,(H/2+(y*w-ty)/zoom-originY)/scaleBar];
+}
+canvas.onpointerdown=e=>{
+ if(view==='Move'&&e.isPrimary){
+  canvas.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,a:panX,b:panY};return;
+ }
+ if(!ready||level>=4||ending||!e.isPrimary)return;
+ if(scoring){
+  auto=false;action();if(!stroke)choose(at(e));return;
+ }
+ canvas.setPointerCapture(e.pointerId);auto=false;stroke=null;action();
+ capture();const p=at(e);holding={p,start:p,moved:false,id:e.pointerId};
+ tip={x:p[0],y:p[1],angle:level===3&&implement!=='Leaf blower'?.55:0,r:reach(),brush:level===3};
+};
+canvas.onpointermove=e=>{
+ if(drag&&drag.id===e.pointerId){
+  panX=clamp(drag.a+(e.clientX-drag.x)*5/canvas.clientWidth,-1,1);
+  panY=clamp(drag.b+(e.clientY-drag.y)*5/canvas.clientHeight,-1,1);return;
+ }
+ if(!holding||e.pointerId!==holding.id)return;
+ const p=at(e),q=holding.p;
+ if(!holding.moved&&Math.hypot(p[0]-q[0],p[1]-q[1])<8)return;
+ holding.moved=true;holding.p=p;holding.direction=Math.abs(p[0]-q[0])>Math.abs(p[1]-q[1])?Math.sign(p[0]-q[0]):0;
+ trace(q,p,reach());
+ tip={x:p[0],y:p[1],angle:level===3?.48:Math.max(-.65,Math.min(.65,(q[0]-p[0])*.009)),r:reach(),brush:level===3};
+};
+canvas.onpointerup=e=>{
+ if(drag){drag=null;return}
+ if(!holding||e.pointerId!==holding.id)return;
+ if(!holding.moved&&!(implement==='Leaf blower'&&holding.blew))choose(holding.start);else release();
+ holding=null;
+};
+canvas.onlostpointercapture=canvas.onpointercancel=()=>{drag=null;if(holding)release();holding=null};
+$('#mode').onclick=()=>{auto=!auto;if(!scoring)stroke=null;holding=null;waiting=.1;action()};
+$('#pause').onclick=()=>{paused=!paused;holding=null;if(ac)audio();ui()};
+$('#next').onclick=()=>{action();start()};
+$('#retry').onclick=()=>start(true);
+$('#sound').onclick=()=>{sound=!sound;audio();ui()};
+$('#step').onclick=()=>{auto=false;action();if(!stroke)choose()};
+canvas.onkeydown=e=>{if(e.code==='Space'||e.key==='Enter'){e.preventDefault();$('#step').click()}};
+document.addEventListener('visibilitychange',()=>{if(ac)audio();holding=null});
+// Search the actual photo for recessed edges. Coordinates bound broad regions
+// in the 344 x 430 reference view, including the grille, wipers and rocker panels.
+const seams={
+ d:[[30,213,157,269],[95,161,223,181],[228,171,301,197],[185,242,213,304],[298,207,314,251],[223,230,286,260]],
+ j:[[34,208,176,259],[99,164,216,176],[245,165,300,185],[191,241,219,301],[298,209,313,252],[237,212,282,237]],
+ h:[[27,210,170,262],[100,177,222,194],[225,175,303,214],[177,240,206,296],[284,203,302,247],[222,216,277,244]],
+ g:[[35,212,157,275],[99,163,219,182],[231,182,289,208],[185,246,217,303],[286,211,303,251],[224,230,281,261]],
+ f:[[32,239,155,284],[111,173,226,191],[207,183,264,222],[173,237,201,294],[288,201,307,241],[211,230,273,258]]
+};
+let pockets,removedMass,landedMass,releasedCount,releasedCubes;
+function findPockets(){
+ const g=document.createElement('canvas');g.width=W;g.height=H;
+ const c=g.getContext('2d');c.drawImage(images[1],0,0,W,H);
+ const data=c.getImageData(0,0,W,H).data;
+ const grey=(x,y)=>data[(y*W+x)*4+1];
+ pockets=[];
+ for(const [l,t,r,b] of shuffle(seams[car].slice()).slice(0,pick([4,5,6]))){
+  for(let n=0,count=rnd(3,6);n<count;n++){
+   let best=-1,spot;
+   for(let i=0;i<48;i++){
+    const x=Math.round(rnd(l,r)*W/344),y=Math.round(rnd(t,b)*H/430);
+    const score=(Math.max(grey(x+5,y),grey(x-5,y),grey(x,y-5),grey(x,y+5))-grey(x,y))*rnd(.5,1.5);
+    if(score>best){best=score;spot={x,y,slots:Math.floor(rnd(4,14)),grip:rnd(.3,1)}}
+   }
+   if(spot&&pockets.every(p=>Math.hypot(p.x-spot.x,p.y-spot.y)>19))pockets.push(spot);
+  }
+ }
+}
+function lodge(o,lastY){
+ if(o.brush||o.size>17||o.vy<0||level>=3)return false;
+ for(const p of pockets){
+  if(!p.slots||p.y<lastY||p.y>o.y||Math.abs(o.x-p.x)>25)continue;
+  const rib=ribs[clamp(Math.round((p.x-29)/pitch),0,ribs.length-1)];
+  if(!rib.empty&&rib.top<p.y||Math.random()>.79)continue;
+  p.slots--;o.x=p.x+rnd(-10,10);o.y=p.y+rnd(-6,6);
+  o.grip=p.grip*rnd(.55,1.1);dust.push(o);return true;
+ }
+ return false;
+}
+start();requestAnimationFrame(loop);
+})();
