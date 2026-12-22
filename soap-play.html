@@ -30,19 +30,32 @@ footer{justify-content:center;min-height:28px;color:#e7bda7;font-size:13px;gap:2
 #retry{background:#fff0df;color:#391d1b;border-radius:20px;padding:13px;position:absolute;top:43%;left:25%;width:50%}
 [hidden]{display:none!important}
 @media(max-height:650px){main{gap:6px}figure{width:min(100%,max(228px,calc((100svh - 212px)*.8)))}.tools button{height:40px}nav a,nav button{min-height:34px}}
+
+#kit{display:flex;gap:4px;min-height:36px}
+#kit button,#view{font:600 13px system-ui;border:1px solid #ffffff2b;color:#f4dcca;background:#392727;border-radius:12px;flex:1;min-height:36px;white-space:nowrap}
+#kit button[aria-pressed=true]{background:#654337;border-color:#ecba98;color:#fff7ea}
+#view{flex:none;max-width:110px;padding:0 6px}
+.row{flex-wrap:wrap}
+#count{display:none}
+main{gap:8px}
+figure{width:min(100%,max(190px,calc((100svh - 283px - env(safe-area-inset-top) - env(safe-area-inset-bottom))*.8)))}
+figcaption{padding:10% 12px 10px;background:linear-gradient(transparent,#180c0bbd 50%,#180c0bee);text-shadow:0 1px 3px #120605}
+@media(max-height:675px){main{gap:5px}figure{width:min(100%,max(175px,calc((100svh - 252px)*.8)))}#hint{font-size:11px}#label{font-size:19px}}
+@media(max-width:395px){h1{font-size:6.45vw}#view,#kit button{font-size:12px}#view{max-width:96px}}
 </style>
 </head>
 <body>
 <main>
 <nav><a href="./"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Games</a>
 <button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-5v16l-5-5H4zM17 8q4 4 0 8M20 5q7 7 0 14"/></svg><span>Sound off</span></button></nav>
-<div class="row"><h1>Soap studio <em>for Mara</em></h1><span id="count"></span></div>
+<div class="row"><h1>Soap studio <em>for Mara</em></h1><select id="view" aria-label="Camera view"><option value="Follow">Follow tool</option><option value="Wide">Wide view</option><option value="Move">Drag view</option><option value="Lock">Lock view</option></select><span id="count"></span></div>
 <figure>
-<canvas width="900" height="1125" tabindex="0" aria-label="Swipe over the soap to uncover a car. Press Space for one stroke."></canvas>
+<canvas width="900" height="1125" tabindex="0" aria-label="Choose Drag view to frame the car, then Lock view to carve. Swipe over the soap to uncover a car. Press Space for one stroke."></canvas>
 <div id="bars"></div>
 <figcaption aria-live="polite"><div id="label">Preparing the soap…</div><div id="hint"></div></figcaption>
 <button id="retry" hidden>Try again</button>
 </figure>
+<div id="kit" role="group" aria-label="Tools"></div>
 <div class="tools">
 <button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button>
 <button id="mode">Take over</button>
@@ -50,5 +63,5 @@ footer{justify-content:center;min-height:28px;color:#e7bda7;font-size:13px;gap:2
 </div>
 <footer><button id="step">One stroke</button><a href="soap.html">Watch Mara’s film ↗</a></footer>
 </main>
-<script src="soap/curls.js"></script>
+<script src="soap/bench.js"></script>
 </body></html>
