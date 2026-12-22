@@ -115,7 +115,7 @@ html.ingame::after{content:"";position:fixed;inset:0;background:#140c10;z-index:
 @media(max-width:350px){a.poker .play{display:none}}
 @media (prefers-reduced-motion:reduce){.tile,.mini{transition:none}}
 </style>
-<script>window.KG_VERSION="v7.29";</script>
+<script>window.KG_VERSION="v7.30";</script>
 <link rel="apple-touch-icon" sizes="180x180" href="icon-v2-180.png">
 <link rel="icon" type="image/png" sizes="180x180" href="icon-v2-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -232,7 +232,7 @@ html.ingame::after{content:"";position:fixed;inset:0;background:#140c10;z-index:
     </a>
   </div>
   <a class="clip" href="soap.html" title="Watch the soap cutting video made for Mara. It fills the screen and starts playing with sound right away; Games closes it.">
-    <img src="soap/poster.jpg?v=11" alt="" loading="lazy"><span class="txt"><b>Soap cutting, for Mara</b><i>WATCH THE VIDEO</i></span><span class="go" aria-hidden="true">&#9654;</span></a>
+    <img src="soap/poster.jpg?v=12" alt="" loading="lazy"><span class="txt"><b>Soap cutting, for Mara</b><i>WATCH THE VIDEO</i></span><span class="go" aria-hidden="true">&#9654;</span></a>
   <div class="tile soon"><div class="txt"><b>More games soon</b><span>Tell Mitch what you'd like to play next.</span></div></div>
   <section class="week" id="week" aria-label="This week"></section>
   <footer>No ads · your scores stay on this phone · Mitch sees only anonymous visit counts
@@ -656,7 +656,7 @@ function bgDraw(dt){
     e.preventDefault();
     if(document.getElementById('clipView'))return;
     const o=document.createElement('div');o.id='clipView';
-    o.innerHTML='<button type="button" id="clipBack" title="Close the video and go back to the games.">&#8249; Games</button><video src="soap/soap-for-mara.mp4?v=11" poster="soap/poster.jpg?v=11" controls playsinline loop></video>';
+    o.innerHTML='<button type="button" id="clipBack" title="Close the video and go back to the games.">&#8249; Games</button><video src="soap/soap-for-mara.mp4?v=12" poster="soap/poster.jpg?v=12" controls playsinline loop></video>';
     document.body.appendChild(o);document.documentElement.classList.add('inclip');
     const p=o.querySelector('video').play();if(p&&p.catch)p.catch(()=>{});
     history.pushState({clip:1},'');
