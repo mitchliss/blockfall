@@ -3,14 +3,14 @@
 const $=s=>document.querySelector(s),canvas=$('canvas'),ctx=canvas.getContext('2d');
 const W=900,H=1125,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
 const cars={d:'Land Rover Defender',f:'Ferrari Purosangue',g:'Mercedes-Benz G 550',h:'Hummer H1',j:'2018 Jeep Grand Cherokee'};
-const files=['bar','car','palm','grip'];
+const files=['bar','car','palm','grip','lacquer'];
 const steps=['Shave the top','Uncover the front','Shave the base','Brush the details',''];
 const bars=steps.map(()=>{const i=document.createElement('i'),b=document.createElement('b');i.append(b);$('#bars').append(i);return b});
 const sheet=document.createElement('canvas'); sheet.width=W;sheet.height=H;
 const film=sheet.getContext('2d'),cache=new Map();
 function load(id){
  if(!cache.has(id)) cache.set(id,Promise.all(files.map(name=>new Promise((ok,no)=>{
-  const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=name==='palm'?'soap/palm-jewel.jpg':name==='grip'?'soap/grip-jewel.png':'soap/studio-'+(name==='car'?(id==='j'?'wk2-black':id):name)+'.jpg';
+  const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=name==='lacquer'?'soap/lacquer.jpg':name==='palm'?'soap/palm-couture.jpg':name==='grip'?'soap/grip-couture.png':'soap/studio-'+(name==='car'?(id==='j'?'wk2-black':id):name)+'.jpg';
  }))).catch(e=>{cache.delete(id);throw e}));
  return cache.get(id);
 }
@@ -133,6 +133,70 @@ function tint(light,alpha=1,offset=0){
  const [h,s]=soaps[soap];
  return 'hsl('+(h+offset)+' '+s+'% '+light+'% / '+alpha+')';
 }
+// Each shuffled bar has a distinct lacquer. The two hands share the same
+// swatch. Tile order is left to right, then top to bottom in lacquer.jpg.
+const designs={peach:0,mint:1,lavender:2,rose:3,ocean:4,honey:5};
+const hands=[document.createElement('canvas'),document.createElement('canvas')];
+const swatch=document.createElement('canvas');
+swatch.width=240;swatch.height=160;
+function manicure(){
+ const tile=designs[soap],atlas=images[4];
+ const paint=swatch.getContext('2d',{willReadFrequently:true});
+ const w=atlas.width/2,h=atlas.height/3;
+ paint.drawImage(atlas,tile%2*w+3,Math.floor(tile/2)*h+3,w-6,h-6,0,0,240,160);
+ const art=paint.getImageData(0,0,240,160).data;
+ // Only sample the red lacquer within these nail beds. The pads and
+ // folded fingers are bare. Preserve the original specular reflection.
+ function surface(i,areas){
+  const photo=images[i+2],layer=hands[i];
+  layer.width=photo.naturalWidth;layer.height=photo.naturalHeight;
+  const g=layer.getContext('2d',{willReadFrequently:true});
+  g.drawImage(photo,0,0);
+  for(const [x,y,width,height,slope,edge] of areas){
+   // The underside of a tip shows only the dark base coat.
+   const pigment=width<40?[[114,9,27],[4,76,67],[71,21,109],[137,7,74],[19,36,102],[103,65,16]][tile]:null;
+   const boundary=new Path2D(edge);
+   const pixels=g.getImageData(x,y,width,height),d=pixels.data;
+   for(let j=0;j<height;j++)for(let k=0;k<width;k++){
+    const inside=g.isPointInPath(boundary,x+k+.5,y+j+.5);
+    const n=4*(j*width+k),red=d[n],green=d[n+1],blue=d[n+2];
+    // Pick up the narrow antialiased ruby rim without coloring warm skin.
+    const mask=inside?clamp((red-green-5)/26):clamp((red-2.35*green-15)/20);
+    if(!mask||!d[n+3])continue;
+    const u=k/width,v=j/height+slope*(u-.5);
+    const ix=Math.floor(239*(.08+.84*u)),iy=Math.floor(159*clamp(.5+(v-.5)*1.06));
+    const index=4*(iy*240+ix);
+    const gloss=clamp(green/210),shade=clamp(.15+red/176,.32,1.08);
+    for(let c=0;c<3;c++){
+     const tone=pigment?pigment[c]:art[index+c];
+     d[n+c]=lerp(d[n+c],lerp(tone*shade,255,gloss),mask);
+    }
+   }
+   g.putImageData(pixels,x,y);
+  }
+ }
+ surface(0,[
+  [168,166,109,176,1,'M175 340 Q181 296 220 235 Q258 174 270 173 L245 234 Q234 232 229 241 Z'],
+  [997,508,34,40,0,'M1001 516 Q1036 522 1021 542 L1012 545 Q1012 528 1001 516Z'],
+  [1090,550,31,43,0,'M1093 554 Q1132 565 1103 590 Q1104 566 1093 554Z'],
+  [1090,624,31,45,0,'M1094 630 Q1129 637 1103 662 Q1104 643 1094 630Z'],
+  [1030,725,33,44,0,'M1035 731 Q1068 738 1044 759 Q1045 743 1035 731Z']
+ ]);
+ surface(1,[
+  [95,249,199,98,.83,'M99 343 Q199 276 270 256 C308 246 286 302 195 327 Q144 343 99 343Z'],
+  [118,372,219,102,-.05,'M124 418 C171 397 229 374 281 381 Q330 382 330 420 Q331 460 315 464 Q266 471 125 422Z']
+ ]);
+}
+function glint(x,y,phase){
+ if(reduced)return;
+ const light=Math.max(0,Math.sin(clock*2.8+phase))**14;
+ if(light<.03)return;
+ ctx.save();ctx.translate(x,y);ctx.rotate(.32);
+ ctx.globalAlpha=light*.86;ctx.fillStyle='#fffef2';
+ ctx.beginPath();ctx.moveTo(0,-9);ctx.quadraticCurveTo(.7,-1,7,0);
+ ctx.quadraticCurveTo(.7,.7,0,9);ctx.quadraticCurveTo(-.7,.7,-7,0);
+ ctx.quadraticCurveTo(-.7,-1,0,-9);ctx.fill();ctx.restore();
+}
 function nextSoap(source){
  if(!bag.length){
   bag=shuffle(Object.keys(soaps));
@@ -140,7 +204,7 @@ function nextSoap(source){
   const first=new URLSearchParams(location.search).get('soap');
   if(round===1&&bag.includes(first)){bag.splice(bag.indexOf(first),1);bag.push(first)}
  }
- soap=bag.pop();
+ soap=bag.pop();manicure();
  colors=[92,75,86,82,66,79].map((l,i)=>tint(l,1,i-3));
  texture=source;
  if(soap==='peach')return;
@@ -952,14 +1016,15 @@ function grip(p,neck){
  ctx.translate(neck,0);
  ctx.rotate(reduced?0:.033*Math.sin(clock*3.2));
  ctx.scale(size,size);
- const hand=images[3];
+ const hand=hands[1];
  // Continue the wrist beyond the frame for strokes at the far edge.
  ctx.drawImage(hand,hand.width-20,0,20,hand.height,529,-189,240,550*2/3);
  ctx.drawImage(hand,-20,-189,550,550*2/3);
+ glint(103,4,0);glint(68,-45,2.2);
  ctx.restore();
 }
 function draw(){
- ctx.drawImage(images[2],0,0,W,H);
+ ctx.drawImage(hands[0],0,0,W,H);
  ctx.save();ctx.translate(originX,originY);ctx.scale(scaleBar,scaleBar);
  miniature();
  for(const o of dust){
