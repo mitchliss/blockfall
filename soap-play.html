@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#24191a">
+<title>Soap studio · Kim’s Game Center</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 45% 30%,#513937,#25191b 64%,#191216);color:#fff2e2;font:500 15px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;min-height:100svh;display:grid;place-items:center;padding:calc(9px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))}
+main{width:min(100%,520px);display:grid;gap:12px}
+nav,footer,.row,.tools{display:flex;align-items:center;justify-content:space-between;gap:8px}
+button,a{font:inherit;font-weight:600;cursor:pointer;text-decoration:none;color:inherit;border:none;background:none;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #ffc590;outline-offset:3px}
+button:active{transform:scale(.98)}
+nav{font-size:14px;color:#f7d6bb}nav a,nav button{min-height:40px;display:flex;align-items:center;gap:6px}
+svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+h1{font:normal clamp(22px,7.7vw,35px)/1.04 Georgia,serif;letter-spacing:-1px;margin:0}h1{white-space:nowrap} h1 em{color:#ffc0ab;font-weight:400}
+#count{font-size:13px;color:#edc4ad;white-space:nowrap}
+figure{margin:0;position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5;width:min(100%,max(235px,calc((100svh - 265px - env(safe-area-inset-top) - env(safe-area-inset-bottom))* .8)));justify-self:center;background:#533c37;box-shadow:0 15px 38px #10080a57}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+figcaption{position:absolute;inset:auto 0 0;padding:12% 18px 17px;background:linear-gradient(transparent,#180c0bd6);pointer-events:none}
+#label{font:normal clamp(22px,3.3svh,30px)/1.1 Georgia,serif}
+#hint{font-size:13px;margin-top:5px;color:#ffe4ca}
+#bars{display:flex;gap:5px;position:absolute;inset:14px 16px auto;pointer-events:none}
+#bars i{background:#37221f4d;height:4px;border-radius:8px;flex:1;overflow:hidden}#bars b{background:#fff4dc;display:block;height:100%;width:0}
+.tools button{height:46px;border-radius:16px;background:#ffffff0e;box-shadow:inset 0 0 0 1px #ffffff24;display:flex;align-items:center;justify-content:center;gap:6px;flex:1;font-size:14px}
+.tools #mode{background:#ffc2aa;color:#361e20;flex:1.65}
+.tools #pause{max-width:60px}
+footer{justify-content:center;min-height:28px;color:#e7bda7;font-size:13px;gap:22px}
+#retry{background:#fff0df;color:#391d1b;border-radius:20px;padding:13px;position:absolute;top:43%;left:25%;width:50%}
+[hidden]{display:none!important}
+@media(max-height:650px){main{gap:6px}figure{width:min(100%,max(228px,calc((100svh - 212px)*.8)))}.tools button{height:40px}nav a,nav button{min-height:34px}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="./"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Games</a>
+<button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-5v16l-5-5H4zM17 8q4 4 0 8M20 5q7 7 0 14"/></svg><span>Sound off</span></button></nav>
+<div class="row"><h1>Soap studio <em>for Mara</em></h1><span id="count"></span></div>
+<figure>
+<canvas width="900" height="1125" tabindex="0" aria-label="Swipe over the soap to uncover a car. Press Space for one stroke."></canvas>
+<div id="bars"></div>
+<figcaption aria-live="polite"><div id="label">Preparing the soap…</div><div id="hint"></div></figcaption>
+<button id="retry" hidden>Try again</button>
+</figure>
+<div class="tools">
+<button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button>
+<button id="mode">Take over</button>
+<button id="next">New bar <svg viewBox="0 0 24 24"><path d="M3 7h3c5 0 7 10 12 10h3m-4-4 4 4-4 4M3 17h3q2 0 4-3m4-5q2-2 4-2h3m-4-4 4 4-4 4"/></svg></button>
+</div>
+<footer><button id="step">One stroke</button><a href="soap.html">Watch Mara’s film ↗</a></footer>
+</main>
+<script src="soap/studio.js"></script>
+</body></html>
