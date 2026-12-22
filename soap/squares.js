@@ -108,7 +108,7 @@ async function start(retry=false){
  $('#retry').hidden=true;ready=false;holding=null;stroke=null;ui();
  try{
   const ims=await load(car);if(id!==token)return;
-  images=ims;ready=true;level=-1;enter();
+  images=ims;nextSoap(ims[0]);ready=true;level=-1;enter();
   for(const key of cache.keys())if(key!==car&&key!==deck.at(-1))cache.delete(key);
  }catch(e){if(id===token){$('#label').textContent='Couldn’t load this bar';$('#retry').hidden=false}}
 }
@@ -118,7 +118,51 @@ async function start(retry=false){
 const depth=24,pitch=3;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const lerp=(a,b,t)=>a+(b-a)*t;
-const colors=['#fff1d9','#edb992','#ffd7b2','#f8dab9','#df986c','#f7c99c'];
+// Pigment for the lighter wax and darker swirls, with a matching hue for chips.
+const soaps={
+ peach:[29,68],
+ lavender:[262,36,[.90,.79,.99],[.48,.29,.78]],
+ mint:[158,35,[.73,.96,.85],[.16,.62,.49]],
+ rose:[345,51,[1,.77,.81],[.81,.22,.38]],
+ ocean:[202,49,[.70,.92,1],[.12,.47,.76]],
+ honey:[43,78,[1,.94,.69],[.98,.55,.08]]
+};
+let bag=[],soap,colors,texture;
+const wax=document.createElement('canvas');
+function tint(light,alpha=1,offset=0){
+ const [h,s]=soaps[soap];
+ return 'hsl('+(h+offset)+' '+s+'% '+light+'% / '+alpha+')';
+}
+function nextSoap(source){
+ if(!bag.length){
+  bag=shuffle(Object.keys(soaps));
+  if(bag.at(-1)===soap)bag.unshift(bag.pop());
+  const first=new URLSearchParams(location.search).get('soap');
+  if(round===1&&bag.includes(first)){bag.splice(bag.indexOf(first),1);bag.push(first)}
+ }
+ soap=bag.pop();
+ colors=[92,75,86,82,66,79].map((l,i)=>tint(l,1,i-3));
+ texture=source;
+ if(soap==='peach')return;
+ // Separate the pale and red marbling once per bar. Keep the original
+ // light, pores and neutral highlights. Only the clipped soap uses this canvas.
+ const [,,base,vein]=soaps[soap];
+ wax.width=source.naturalWidth;wax.height=source.naturalHeight;
+ const g=wax.getContext('2d',{willReadFrequently:true});
+ g.drawImage(source,0,0);
+ const pixels=g.getImageData(0,0,wax.width,wax.height),d=pixels.data;
+ for(let i=0;i<d.length;i+=4){
+  const r=d[i],green=d[i+1],b=d[i+2];
+  const ink=clamp((r-b)/66)*.86,mix=clamp((r-green-16)/72);
+  const v=.30*r+.57*green+.13*b;
+  const light=v+ink*(24+mix*35);
+  for(let c=0;c<3;c++){
+   const pigment=lerp(base[c],vein[c],mix);
+   d[i+c]=lerp(v,light*pigment,ink);
+  }
+ }
+ g.putImageData(pixels,0,0);texture=wax;
+}
 // Roofline and hood heights in the same view as each car, in canvas pixels.
 const profiles={
  d:[281,450,245,340], j:[306,446,251,367], h:[361,490,232,292],
@@ -212,7 +256,7 @@ function paint(){
   body.closePath();cap.closePath();
  }
  film.save();film.clip(body);
- film.drawImage(images[0],0,0,W,H);
+ film.drawImage(texture,0,0,W,H);
  // Fresh facets catch window light. The vertical face retains its own
  // grain below the bevel, even as the exposed ledge descends.
  if(cleared||level){
@@ -222,26 +266,26 @@ function paint(){
   for(const r of ribs)if(r.cut&&!r.empty)film.rect(r.x,0,pitch,H);
   film.clip();
   // Faint shaving striations on the newly exposed top.
-  film.drawImage(images[0],125,492,540,440,0,0,W,H);
-  film.fillStyle='#ffedcb86';film.fillRect(0,0,W,H);
+  film.drawImage(texture,125,492,540,440,0,0,W,H);
+  film.fillStyle=tint(89,.46);film.fillRect(0,0,W,H);
   for(const r of ribs){
    if(!r.cut||r.empty)continue;
    const h=r.rim-r.top;
-   film.fillStyle='rgba(255,249,226,'+(.19+r.rough*.025)+')';
+   film.fillStyle=tint(96,.17+r.rough*.025);
    film.fillRect(r.x,r.top,pitch,h);
-   film.fillStyle='#d19e6944';film.fillRect(r.x,r.top+h*.65,pitch,1);
+   film.fillStyle=tint(52,.26);film.fillRect(r.x,r.top+h*.65,pitch,1);
   }
   film.restore();
   for(let j=0;j<ribs.length;j++){
    const r=ribs[j];if(!r.cut||r.empty)continue;
    const hi=Math.min(r.foot,r.rim);
-   film.fillStyle='#ffefd8';film.fillRect(r.x,hi-2,pitch,3);
-   film.fillStyle='#fff4db75';film.fillRect(r.x,hi,pitch,4);
-   film.fillStyle='#ab653c35';film.fillRect(r.x,hi+4,pitch,3);
+   film.fillStyle=tint(94);film.fillRect(r.x,hi-2,pitch,3);
+   film.fillStyle=tint(96,.46);film.fillRect(r.x,hi,pitch,4);
+   film.fillStyle=tint(38,.21);film.fillRect(r.x,hi+4,pitch,3);
    const other=ribs[j-1];
    if(other&&Math.abs(other.top-r.top)>12){
     const x=r.x,drop=other.top-r.top;
-    film.fillStyle='#a851244d';
+    film.fillStyle=tint(33,.3);
     film.fillRect(drop>0?x:x-8,Math.min(other.top,r.top),8,Math.abs(drop));
    }
   }
@@ -317,7 +361,7 @@ function marks(){
   }
  }
  film.save();film.translate(1.7,.9);film.lineWidth=2.1;film.strokeStyle='#fff8d99c';film.stroke(path);
- film.translate(-1.7,-.9);film.lineWidth=2.15;film.strokeStyle='#73391378';film.stroke(path);
+ film.translate(-1.7,-.9);film.lineWidth=2.15;film.strokeStyle=tint(22,.47);film.stroke(path);
  film.restore();
 }
 function comb(p){
@@ -357,8 +401,8 @@ function dice(r,amount,face,dir){
 }
 function cubeFace(g,o){
  const d=.16+.11*Math.cos(o.tilt+o.a);
- g.fillStyle='#af704a';g.beginPath();g.moveTo(-.46,.36);g.lineTo(.42,.36);g.lineTo(.55,.36+d);g.lineTo(-.32,.36+d);g.fill();
- g.fillStyle='#ca8c60';g.beginPath();g.moveTo(.42,-.47);g.lineTo(.55,d-.47);g.lineTo(.55,d+.36);g.lineTo(.42,.36);g.fill();
+ g.fillStyle=tint(43);g.beginPath();g.moveTo(-.46,.36);g.lineTo(.42,.36);g.lineTo(.55,.36+d);g.lineTo(-.32,.36+d);g.fill();
+ g.fillStyle=tint(56);g.beginPath();g.moveTo(.42,-.47);g.lineTo(.55,d-.47);g.lineTo(.55,d+.36);g.lineTo(.42,.36);g.fill();
  g.fillStyle=o.c;g.beginPath();g.roundRect(-.46,-.47,.88,.84,.066);g.fill();
  g.fillStyle='#fff5dcaa';g.fillRect(-.42,-.45,.78,.064);g.fillRect(-.44,-.39,.048,.67);
 }
@@ -456,19 +500,19 @@ function ribbon(r){
  strips.sort((p,q)=>p.z-q.z);
  for(const {a,b,t} of strips){
   const lit=clamp(.6-.46*Math.cos(t)+.36*Math.sin(t-r.angle)-.038*t);
-  const hue=29+r.tint*.15;
+  const shift=r.tint*.15;
   const light=56+lit*37+r.tint*.26;
   ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(a[2],a[3]);ctx.lineTo(b[2],b[3]);ctx.lineTo(b[0],b[1]);ctx.closePath();
   const shade=ctx.createLinearGradient(a[0],a[1],a[2],a[3]);
-  shade.addColorStop(0,'hsl('+hue+' 56% '+(light-4)+'%)');
-  shade.addColorStop(.62,'hsl('+hue+' 71% '+(light+3)+'%)');
-  shade.addColorStop(1,'hsl('+hue+' 69% '+(light-6)+'%)');
+  shade.addColorStop(0,tint(light-4,1,shift));
+  shade.addColorStop(.62,tint(light+3,1,shift));
+  shade.addColorStop(1,tint(light-6,1,shift));
   ctx.fillStyle=ctx.strokeStyle=shade;
   ctx.lineWidth=1.1;ctx.stroke();ctx.fill();
   ctx.beginPath();ctx.moveTo(a[2],a[3]);ctx.lineTo(b[2],b[3]);
-  ctx.strokeStyle='hsl(29 83% '+(light+5)+'%)';ctx.lineWidth=r.thick;ctx.stroke();
+  ctx.strokeStyle=tint(light+5);ctx.lineWidth=r.thick;ctx.stroke();
   ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);
-  ctx.strokeStyle='hsl(24 49% '+(light-14)+'%)';ctx.lineWidth=1.8;ctx.stroke();
+  ctx.strokeStyle=tint(light-14,1,-5);ctx.lineWidth=1.8;ctx.stroke();
  }
  // The exposed spiral lip and a hairline of transmitted light.
  ctx.beginPath();
@@ -476,8 +520,8 @@ function ribbon(r){
   const [x,y]=section(r,lerp(start,end,i/n));
   ctx.lineTo(x,y);
  }
- ctx.lineWidth=r.thick+1.1;ctx.strokeStyle='#a87854';ctx.stroke();
- ctx.lineWidth=r.thick;ctx.strokeStyle='#f2c99d';ctx.stroke();
+ ctx.lineWidth=r.thick+1.1;ctx.strokeStyle=tint(41);ctx.stroke();
+ ctx.lineWidth=r.thick;ctx.strokeStyle=tint(82);ctx.stroke();
  ctx.lineWidth=.8;ctx.strokeStyle='#fff6e7bb';ctx.stroke();
  ctx.restore();
 }
@@ -740,7 +784,7 @@ function speck(o,g=ctx){
  const [peak,heel,notch,base,split]=o.shape||[.09,.35,-.19,.45,.21];
  g.beginPath();g.moveTo(-.5,-.3);g.lineTo(peak,-.56);g.lineTo(.51,notch);
  g.lineTo(heel,base);g.lineTo(-.42,split);g.closePath();
- g.fillStyle='#ac7351';g.fill();
+ g.fillStyle=tint(44);g.fill();
  g.translate(0,-.18);g.fillStyle=o.c;
  g.beginPath();g.moveTo(-.5,-.3);g.lineTo(peak,-.56);g.lineTo(.51,notch);
  g.lineTo(heel,base);g.lineTo(-.42,split);g.closePath();g.fill();
@@ -802,7 +846,7 @@ function tool(p){
   ctx.fillStyle=gradient(78,['#665b52','#c2b7aa','#f5eee3','#b2a99f','#948475','#746557','#ddccbb']);ctx.fill();
   ctx.save();ctx.clip();
   const reflection=ctx.createLinearGradient(0,-64,10,0);
-  reflection.addColorStop(0,'#fff5ea00');reflection.addColorStop(1,'#e79d6382');
+  reflection.addColorStop(0,'#fff5ea00');reflection.addColorStop(1,tint(66,.44));
   ctx.fillStyle=reflection;ctx.fillRect(-78,-65,156,66);
   for(let i=1;i<47;i++){
    ctx.fillStyle=i%3?'#5c483912':'#fff8e927';
