@@ -359,8 +359,10 @@ function paint(){
 let styles=[],squares=false,scoring=false,spacing,grooves,rows,scorer,lastSnap=-1;
 function setupGrid(){
  if(!styles.length)styles=shuffle([true,true,false,false,false]);
- if(round===1&&new URLSearchParams(location.search).get('cut')==='squares'){
-  styles.splice(styles.indexOf(true),1);styles.push(true);
+ const first=new URLSearchParams(location.search).get('cut');
+ if(round===1&&(first==='squares'||first==='curls')){
+  const scored=first==='squares';
+  styles.splice(styles.indexOf(scored),1);styles.push(scored);
  }
  squares=styles.pop();scoring=squares;scorer=null;
  if(!squares)return;
@@ -495,9 +497,10 @@ function progress(){bars.forEach((b,i)=>b.style.width=(i<level?100:i===level?(sq
 // The leading end winds inward while new material feeds in at the heel.
 let attached=[],falling=[],lastBite=-1,contact=null,crackle=-1;
 function startRoll(lane,width){
- const radius=implement==='Rasp'?rnd(8,13):rnd(21,33),limit=rnd(5.2,9.9);
- return {lane,width,mass:0,radius,limit,arc:0,tint:rnd(-15,15),bias:rnd(.57,.91),
-  pitch:rnd(-.5,-.07),seed:rnd(0,20),speed:rnd(.78,1.28),thick:rnd(1.8,3.1)};
+ const radius=implement==='Rasp'?rnd(8,13):rnd(24,37);
+ const limit=implement==='Rasp'?rnd(2.2,4.8):rnd(6.9,10.7);
+ return {lane,width,mass:0,radius,limit,arc:0,tint:rnd(-15,15),bias:rnd(.50,.74),
+  pitch:rnd(-.58,-.31),seed:rnd(0,20),speed:rnd(.78,1.28),thick:rnd(1.8,3.1)};
 }
 function seat(r,p){
  const offset=r.lane*p.r;
@@ -506,15 +509,15 @@ function seat(r,p){
 function feed(p,volume){
  if(contact&&Math.hypot(p.x-contact.x,p.y-contact.y)>128)release();
  if(!attached.length){
-  const n=p.r<40?1:Math.random()<.24?3:2;
-  for(let k=0;k<n;k++)attached.push(startRoll((2*k+1)/n-1,2*p.r/n*rnd(.58,.83)));
+  const n=implement==='Rasp'?3:p.r<48||Math.random()<.73?1:2;
+  for(let k=0;k<n;k++)attached.push(startRoll((2*k+1)/n-1,2*p.r/n*rnd(.74,.97)));
  }
  contact=p;lastBite=clock;
  // Convert excavated cross section to strip travel, independent of fps.
- const travel=volume*pitch/(depth*Math.max(44,p.r*1.8));
+ const travel=volume*pitch/(depth*Math.max(32,p.r*1.03));
  for(let i=0;i<attached.length;i++){
   let r=attached[i];seat(r,p);r.mass+=volume*pitch/depth/attached.length;
-  r.arc+=travel*r.speed/r.radius;
+  r.arc+=travel*r.speed/(r.radius*(1-.043*r.arc));
   if(r.arc>=r.limit){
    r.arc=r.limit;detach(r);
    attached[i]=startRoll(r.lane,r.width);
@@ -524,12 +527,13 @@ function feed(p,volume){
 }
 function detach(r){
  if(!r.mass)return;
- if(r.arc<.36){fly(r.x,r.y,Math.sqrt(r.mass),false,null,r.mass);return}
+ if(r.arc<.36){fly(r.x,r.y,Math.min(22,Math.sqrt(r.mass)),false,null,r.mass);return}
  const s=Math.sin(r.angle),c=Math.cos(r.angle);
- const kick=rnd(64,142);
+ const kick=rnd(38,109);
+ const intact=r.arc>4.4&&Math.random()<(implement==='Blade'?.72:.34);
  falling.push({...r,from:0,to:r.arc,spin:rnd(-4.3,4.3),tilt:0,tumble:rnd(-3,3),
   vx:-s*kick+rnd(-64,64),vy:c*kick-rnd(85,163),time:0,
-  split:rnd(.14,.235),life:rnd(.29,.435),broken:false});
+  floor:Math.random(),intact,split:rnd(.22,.42),life:rnd(.49,.76),broken:false});
  if(clock-crackle>.08){
   grain('break',r.x,rnd(.022,.038),rnd(.65,.99));crackle=clock;
  }
@@ -540,14 +544,14 @@ function release(){
 }
 // Cross sections follow a tapering spiral, with two independent rough edges.
 function section(r,t){
- const radius=r.radius*(1-.083*t)*(1+.039*Math.sin(3*t+r.seed));
+ const radius=r.radius*(1-.063*t)*(1+.018*Math.sin(3*t+r.seed));
  const u=Math.sin(t),v=Math.cos(t),a=t+r.seed;
  const z=r.radius-radius*v;
  const x=z*r.bias+.6*Math.sin(a*3);
- const y=-radius*u+z*r.pitch-.55*t;
- const w=r.width*(1-.35*t/r.limit)*(.95+.05*Math.sin(4*t+r.seed))*(1-.65*clamp((t-r.arc+.9)/.9));
- const l=x-.5*w+1.4*Math.sin(a*5.2),h=x+.5*w+1.6*Math.sin(a*6.5);
- const skew=.085*Math.sin(a*.67);
+ const y=-radius*u+z*r.pitch-18*clamp(t/1.45);
+ const w=r.width*(1-.12*t/r.limit)*(.97+.03*Math.sin(3*t+r.seed))*(1-.16*clamp((t-r.arc+.6)/.6));
+ const l=x-.5*r.width+.67*Math.sin(a*5.2),h=l+w+1.1*Math.sin(a*6.5);
+ const skew=.045*Math.sin(a*.67);
  return [l,y-skew*w,h,y+skew*w,z];
 }
 function ribbon(r){
@@ -566,7 +570,7 @@ function ribbon(r){
  for(const {a,b,t} of strips){
   const lit=clamp(.6-.46*Math.cos(t)+.36*Math.sin(t-r.angle)-.038*t);
   const shift=r.tint*.15;
-  const light=56+lit*37+r.tint*.26;
+  const light=42+lit*41+r.tint*.18+Math.min(5,t);
   ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(a[2],a[3]);ctx.lineTo(b[2],b[3]);ctx.lineTo(b[0],b[1]);ctx.closePath();
   const shade=ctx.createLinearGradient(a[0],a[1],a[2],a[3]);
   shade.addColorStop(0,tint(light-4,1,shift));
@@ -585,8 +589,13 @@ function ribbon(r){
   const [x,y]=section(r,lerp(start,end,i/n));
   ctx.lineTo(x,y);
  }
- ctx.lineWidth=r.thick+1.1;ctx.strokeStyle=tint(41);ctx.stroke();
- ctx.lineWidth=r.thick;ctx.strokeStyle=tint(82);ctx.stroke();
+ if(start===0&&end>4.1){
+  const core=ctx.createRadialGradient(-r.width*.5+r.radius*r.bias,-18+r.radius*r.pitch,1,-r.width*.5+r.radius*r.bias,-18+r.radius*r.pitch,r.radius);
+  core.addColorStop(0,tint(26));core.addColorStop(.69,tint(48));core.addColorStop(1,tint(70));
+  ctx.fillStyle=core;ctx.fill('evenodd');
+ }
+ ctx.lineWidth=r.thick+1.5;ctx.strokeStyle=tint(36);ctx.stroke();
+ ctx.lineWidth=r.thick;ctx.strokeStyle=tint(86);ctx.stroke();
  ctx.lineWidth=.8;ctx.strokeStyle='#fff6e7bb';ctx.stroke();
  ctx.restore();
 }
@@ -605,13 +614,71 @@ function crumble(r,impact){
  }
  if(clock-crackle>.052){grain('break',r.x,.018,rnd(.9,1.35));crackle=clock}
 }
+// Front edge of the open hand in carving coordinates. The support band
+// lies between the foot of the bar and the curved edge of the palm.
+function palmEdge(x){
+ return 1112-.00031*(x+55)**2-.04*x;
+}
+function palmSurface(x,lane){
+ if(x< -122||x>1020)return Infinity;
+ const top=x<22?565:x>863?513:baseAt(x)+12;
+ const edge=palmEdge(x);
+ return lerp(top,edge,.19+lane*.61);
+}
+function catchPalm(o,before,roll){
+ if(o.passed||o.brush||o.vy<=0||level>2)return false;
+ const reach=roll?o.radius*.78:o.size*.23;
+ const y=palmSurface(o.x,o.floor)-reach;
+ if(o.y<y||before>y+9)return false;
+ o.passed=true;
+ if(Math.random()>(roll?.78:.18))return false;
+ o.y=y;o.rest=rnd(roll?1.15:.4,roll?3.9:2.3);
+ o.touch=clock;o.glide=clamp(o.vx*.35,-65,65);o.vy=0;
+ if(clock-impactTime>.082){
+  grain('land',o.x,roll?.011:.006,rnd(.51,.84));impactTime=clock;
+ }
+ return true;
+}
+function onSkin(o,dt,roll){
+ if(!o.rest)return false;
+ const age=clock-o.touch,weight=Math.exp(-age*10);
+ o.rest-=dt;
+ if(level===3)o.rest=Math.min(o.rest,Math.max(0,o.floor*1.8+.42-age*.12));
+ // Lose static friction, then slide down the palm before dropping.
+ const slip=clamp(1-o.rest/.38);
+ const spin=(o.glide*weight-60*slip)*dt;
+ o.x+=spin;
+ if(roll)o.angle+=(spin-100*slip*dt)/o.radius;
+ else o.a+=spin/o.size;
+ const y=palmSurface(o.x,o.floor)-(roll?o.radius*.78:o.size*.23);
+ if(o.rest>0&&Number.isFinite(y)){
+  o.y=lerp(o.y,y,Math.min(1,dt*10))-Math.sin(clamp(age/.13)*Math.PI)*dt*95;
+  o.y=lerp(o.y,palmEdge(o.x),slip*slip*Math.min(1,dt*23));
+  return true;
+ }
+ o.rest=0;o.vx=rnd(-85,-36);o.vy=rnd(120,230);o.spin*=.62;
+ return false;
+}
+function sweepPalm(x,y,radius,air){
+ for(const o of [...falling,...flakes]){
+  if(!o.rest||Math.hypot(o.x-x,o.y-y)>radius*(air?1.6:1))continue;
+  o.rest=0;o.vx=(o.x<x?-1:1)*rnd(90,air?380:185);o.vy=rnd(-120,-28);
+ }
+}
 function advanceRolls(dt){
- if(attached.length&&(!tip||clock-lastBite>.074||(!stroke&&!holding)))release();
+ if(contact&&(!tip||clock-lastBite>(holding?.16:.074)||(!stroke&&!holding)))release();
  const next=[];
  for(const r of falling){
+  if(onSkin(r,dt,true)){next.push(r);continue}
+  const before=r.y;
   r.time+=dt;r.angle+=dt*r.spin;r.tilt+=dt*r.tumble;
   r.vy+=1510*dt;r.y+=r.vy*dt;r.x+=r.vx*dt;
-  const impact=r.y>baseAt(r.x)+10&&r.vy>0;
+  if(r.intact){
+   if(catchPalm(r,before,true)){next.push(r);continue}
+   if(r.y>(H-originY)/scaleBar+120){landedMass+=r.mass;releasedCount++;continue}
+   next.push(r);continue;
+  }
+  const impact=r.y>=palmSurface(r.x,r.floor)&&r.vy>0;
   if(impact||r.time>=r.life){crumble(r,impact);continue}
   if(!r.broken&&r.time>=r.split){
    const middle=r.arc*rnd(.38,.62);
@@ -657,6 +724,7 @@ function brushAt(x,y,radius){
  if(ending)return;
  const air=implement==='Leaf blower',fine=implement==='Detail brush',dir=x<450?-1:1;
 
+ sweepPalm(x,y,radius,air);
  for(let i=dust.length-1;i>=0;i--){
   const p=dust[i],dx=p.x-x,dy=p.y-y;
   if(air?(dy< -40||dy>radius*1.25||Math.abs(dx)>55+dy*.58):dx*dx+dy*dy>radius*radius)continue;
@@ -704,7 +772,9 @@ function cut(x,y,r,sweep){
     if(implement==='Rasp')limit=Math.min(c.before+128,limit);
    }else{
     // A drag can only remove one chip depth per point per gesture.
-    limit=Math.min(c.before+(implement==='Rasp'?24:implement==='Chisel'?117:level===0?59:154),y+18-z*12);
+    const bite=implement==='Rasp'?23:implement==='Chisel'?79:level===0?43:74;
+    const bevel=clamp((r-Math.abs(x-rib.x))/Math.min(21,r*.48));
+    limit=Math.min(c.before+bite*bevel,y+18-z*12);
    }
    const delta=clamp(limit-c.y,0,target-c.y);
    amount+=delta;c.y+=delta;
@@ -734,7 +804,7 @@ function cut(x,y,r,sweep){
   // Use the actual advancing cut surface, including on finger drags.
   if(!sweep){
    p.x=clamp(cx/removed,r*.48,W-r*.48);
-   if(squares&&holding?.direction)p.angle=1.27;
+   if(holding?.direction)p.angle=1.27;
   }
   removedMass+=removed*pitch/depth;
   if(squares){contact=p;lastBite=clock}
@@ -975,8 +1045,10 @@ function tick(dt){
    }
    return true;
   }
+  if(onSkin(o,dt,false))return true;
   const lastY=o.y;o.vy+=1730*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;o.a+=o.spin*dt;
 
+  if(catchPalm(o,lastY,false))return true;
   return !lodge(o,lastY)&&!landing(o);
  });
  draw();
@@ -1035,7 +1107,13 @@ function draw(){
   ctx.drawImage(sheet,0,0);ctx.restore();
  }
 
- for(const o of flakes)if(!o.cube||o.delay<=0)speck(o);
+ for(const o of flakes){
+  if(o.rest)shade(o.x+2,o.y+3,o.size*.82,o.size*.47,.53);
+  if(!o.cube||o.delay<=0)speck(o);
+ }
+ for(const r of falling)if(r.rest){
+  shade(r.x+4,r.y+r.radius*.68,r.width*.69,r.radius*.58,.5);ribbon(r);
+ }
  if(scorer){
   comb(scorer);
   const a=scorer.angle;
@@ -1050,7 +1128,7 @@ function draw(){
  }
  for(const o of flakes)if(o.cube&&o.delay>0)speck(o);
  for(const r of attached)ribbon(r);
- for(const r of falling)ribbon(r);
+ for(const r of falling)if(!r.rest)ribbon(r);
  ctx.restore();
  if(oldFrame&&age<.35&&!reduced){
   if(age<.175)ctx.drawImage(oldFrame,0,0);
@@ -1121,11 +1199,13 @@ canvas.onpointerdown=e=>{
   canvas.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY,a:panX,b:panY};return;
  }
  if(!ready||level>=4||ending||!e.isPrimary)return;
+ const point=at(e);
+ if(scoring&&(point[0]<0||point[0]>900||point[1]<238||point[1]>890))return;
  if(scoring){
   auto=false;action();if(!stroke)choose(at(e));return;
  }
  canvas.setPointerCapture(e.pointerId);auto=false;stroke=null;action();
- capture();const p=at(e);holding={p,start:p,moved:false,id:e.pointerId};
+ capture();const p=point;holding={p,start:p,moved:false,id:e.pointerId};
  tip={x:p[0],y:p[1],angle:level===3&&implement!=='Leaf blower'?.55:0,r:reach(),brush:level===3};
 };
 canvas.onpointermove=e=>{
@@ -1138,12 +1218,19 @@ canvas.onpointermove=e=>{
  if(!holding.moved&&Math.hypot(p[0]-q[0],p[1]-q[1])<8)return;
  holding.moved=true;holding.p=p;holding.direction=Math.abs(p[0]-q[0])>Math.abs(p[1]-q[1])?Math.sign(p[0]-q[0]):0;
  trace(q,p,reach());
+ if(!holding)return;
  tip={x:p[0],y:p[1],angle:level===3?.48:Math.max(-.65,Math.min(.65,(q[0]-p[0])*.009)),r:reach(),brush:level===3};
 };
 canvas.onpointerup=e=>{
  if(drag){drag=null;return}
  if(!holding||e.pointerId!==holding.id)return;
- if(!holding.moved&&!(implement==='Leaf blower'&&holding.blew))choose(holding.start);else release();
+ const [x,y]=holding.start;
+ if(!holding.moved&&!holding.blew){
+  if(level===3){
+   if(dust.some(o=>Math.hypot(x-o.x,y-o.y)<reach()+45))choose(holding.start);
+   else sweepPalm(x,y,reach(),implement==='Leaf blower');
+  }else if(ribs.some(o=>o.left>.00001&&Math.abs(o.x-x)<reach()&&y>=o.top-32&&y<=o.foot+18))choose(holding.start);
+ }else release();
  holding=null;
 };
 canvas.onlostpointercapture=canvas.onpointercancel=()=>{drag=null;if(holding)release();holding=null};
