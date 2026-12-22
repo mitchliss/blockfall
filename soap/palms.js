@@ -95,8 +95,8 @@ function ui(){
  $('#sound').setAttribute('aria-pressed',String(sound));
  $('#step').disabled=!ready||level===4;
  $('#count').textContent='Bar '+String(round).padStart(2,'0');
- $('#label').textContent=!ready?'Preparing the soap…':level===4?cars[car]:scoring?'Score the bar':squares&&level<3?['Slice the squares','Uncover the front','Shave the base'][level]:steps[level];
- $('#hint').textContent=!ready?'':view==='Move'?'Drag to frame · Lock view to carve':paused?'Paused · press play to resume':level===4?'For Mara ♥   ·   Another bar in a moment':scoring?(auto?'Vertical cuts first · tap to take over':'Tap a strip to score it') :auto?'Playing itself · swipe to take over':level===3?(implement==='Leaf blower'?'Aim above the crumbs · hold to blow':'Sweep around the wheels and trim'):'Swipe the soap or tap for a pass';
+ $('#label').textContent=!ready?'Preparing the soap…':level===4?cars[car]:!auto&&cleaning()&&level<3?'Clear loose soap':scoring?'Score the bar':squares&&level<3?['Slice the squares','Uncover the front','Shave the base'][level]:steps[level];
+ $('#hint').textContent=!ready?'':view==='Move'?'Drag to frame · Lock view to carve':paused?'Paused · press play to resume':level===4?'For Mara ♥   ·   Another bar in a moment':!auto&&cleaning()&&level<3?(implement==='Leaf blower'?'Hold above loose chips to blow them away':'Sweep loose chips · select a tool to resume'):scoring?(auto?'Vertical cuts first · tap to take over':'Tap a strip to score it') :auto?'Playing itself · swipe to take over':level===3?(implement==='Leaf blower'?'Aim above the crumbs · hold to blow':'Sweep around the wheels and trim'):'Swipe the soap or tap for a pass';
 }
 function shuffle(a){for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 async function start(retry=false){
@@ -329,13 +329,17 @@ function paint(){
   film.clip();
   // Faint shaving striations on the newly exposed top.
   film.drawImage(texture,125,492,540,440,0,0,W,H);
-  film.fillStyle=tint(89,.46);film.fillRect(0,0,W,H);
+  film.fillStyle=tint(86,.57);film.fillRect(0,0,W,H);
   for(const r of ribs){
    if(!r.cut||r.empty)continue;
    const h=r.rim-r.top;
    film.fillStyle=tint(96,.17+r.rough*.025);
    film.fillRect(r.x,r.top,pitch,h);
    film.fillStyle=tint(52,.26);film.fillRect(r.x,r.top+h*.65,pitch,1);
+   if(r.rough>.7){
+    film.fillStyle=tint(97,.27);
+    film.fillRect(r.x,r.top+2,.95,h*.77);
+   }
   }
   film.restore();
   for(let j=0;j<ribs.length;j++){
@@ -356,7 +360,7 @@ function paint(){
  film.restore();
 }
 // Two scored bars in each shuffled group of five. A linked preview sets only the first.
-let styles=[],squares=false,scoring=false,spacing,grooves,rows,scorer,lastSnap=-1;
+let diamond=false,styles=[],squares=false,scoring=false,spacing,grooves,rows,scorer,lastSnap=-1;
 function setupGrid(){
  if(!styles.length)styles=shuffle([true,true,false,false,false]);
  const first=new URLSearchParams(location.search).get('cut');
@@ -366,7 +370,7 @@ function setupGrid(){
  }
  squares=styles.pop();scoring=squares;scorer=null;
  if(!squares)return;
- spacing=pick([18,21,24]);
+ diamond=Math.random()<.55;spacing=pick([20,23,26]);
  grooves=[];
  for(let x=29+spacing;x<855;x+=spacing){
   const rib=ribs[Math.round((x-29)/pitch)];
@@ -402,7 +406,7 @@ function scoreTick(s,dt){
  paint();
  if(t===1){
   stroke=null;waiting=.045;
-  if(s.cross){scorer=null;scoring=false;waiting=.45;ui()}
+  if(s.cross){scorer=null;scoring=false;implement="Blade";waiting=.45;ui()}
  }
 }
 function marks(){
@@ -423,6 +427,20 @@ function marks(){
    if(gap||Math.abs(last-y)>9)path.moveTo(r.x,y);else path.lineTo(r.x,y);
    gap=false;last=y;
   }
+ }
+ // The scoring pass leaves crossing incisions on the upright face.
+ if(rows){
+
+  film.save();
+  film.beginPath();
+  for(const r of ribs)if(!r.empty)film.rect(r.x,r.rim,pitch,Math.max(0,r.foot-r.rim));
+  film.clip();film.beginPath();film.rect(29,0,rows*829,H);film.clip();
+  const cross=new Path2D();
+  for(let y=40;y<1280;y+=spacing*1.23){
+   cross.moveTo(0,y);cross.lineTo(900,y+(diamond?-.44:.055)*900);
+  }
+  film.strokeStyle=tint(26,.41);film.lineWidth=1.8;film.stroke(cross);
+  film.translate(0,1.8);film.strokeStyle=tint(93,.42);film.stroke(cross);film.restore();
  }
  film.save();film.translate(1.7,.9);film.lineWidth=2.1;film.strokeStyle='#fff8d99c';film.stroke(path);
  film.translate(-1.7,-.9);film.lineWidth=2.15;film.strokeStyle=tint(22,.47);film.stroke(path);
@@ -450,20 +468,21 @@ function dice(r,amount,face,dir){
  const portion=spacing*spacing*.38;
  while(g.mass>=portion){
   g.mass-=portion;
-  const chip=Math.random()<.10;
+  const chip=Math.random()<.33;
   const crumbs=portion*rnd(.06,.16);
-  fly(g.x-spacing/2+rnd(-8,8),face,rnd(4,10),false,null,crumbs);
-  fly(g.x-spacing/2+rnd(-3,3),face+rnd(-17,17),spacing*rnd(.71,.97),false,null,portion-crumbs);
+  fly(g.x-spacing/2+rnd(-8,8),face,rnd(2,9),false,null,crumbs);
+  fly(g.x-spacing/2+rnd(-3,3),face+rnd(-17,17),spacing*rnd(.64,1.24),false,null,portion-crumbs);
   const o=flakes.at(-1);
-  o.cube=!chip;o.a=rnd(-.22,.22);o.ratio=chip?.47:Math.random()<.13?1.29:rnd(.81,1.04);
-  o.delay=rnd(.12,.24);
-  o.lane=rnd(-.83,.83);o.lift=rnd(4,41);o.duration=o.delay;
+  o.cube=!chip;o.a=(diamond?-.44:0)+rnd(-.22,.22);o.ratio=chip?.47:Math.random()<.13?1.29:rnd(.81,1.04);
+  o.delay=rnd(.14,.39);
+  o.lane=rnd(-.98,.98);o.lift=rnd(3,60);o.duration=o.delay;
   o.vx=rnd(-90,90)-dir*rnd(20,83);o.vy=rnd(-117,3);
   o.spin=rnd(-7,7);
   if(clock-lastSnap>.064){grain('break',r.x,.024,rnd(.76,1.24));lastSnap=clock}
  }
 }
 function cubeFace(g,o){
+ if(diamond)g.transform(1,0,.28,1,0,0);
  const d=.16+.11*Math.cos(o.tilt+o.a);
  g.fillStyle=tint(43);g.beginPath();g.moveTo(-.46,.36);g.lineTo(.42,.36);g.lineTo(.55,.36+d);g.lineTo(-.32,.36+d);g.fill();
  g.fillStyle=tint(56);g.beginPath();g.moveTo(.42,-.47);g.lineTo(.55,d-.47);g.lineTo(.55,d+.36);g.lineTo(.42,.36);g.fill();
@@ -474,15 +493,16 @@ function enter(){
  oldFrame=null;if(level<0&&round>1){prev.getContext('2d').drawImage(canvas,0,0);oldFrame=prev}
  level++;age=0;waiting=.75;stroke=tip=holding=null;cleared=0;if(!level){flakes=[];dust=[]}ending=0;
  if(level===0){
-  outline=new Path2D(models[car][0]);findPockets();releasedCount=releasedCubes=removedMass=landedMass=0;
+  outline=new Path2D(models[car][0]);releasedCount=releasedCubes=removedMass=landedMass=0;
  }
  implement=level===3?'Fan brush':'Blade';
  if(level<3){
   if(!level){
-   makeBar();setupGrid();
+   makeBar();setupGrid();findPockets();
    barVolume=ribs.reduce((v,r)=>v+r.cells.reduce((a,c)=>a+c.base-c.start,0),0)*pitch/depth;
   }
-  if(!level)prepareHand();
+  if(!level){prepareHand();if(scoring)implement='Scoring comb'}
+  sweepAt=rnd(.36,.7);
   prepare();paint();
  }else if(level===3){
   total=Math.max(1,dust.length);
@@ -664,8 +684,8 @@ function onSkin(o,dt,roll){
 }
 function sweepPalm(x,y,radius,air){
  for(const o of [...falling,...flakes]){
-  if(!o.rest||Math.hypot(o.x-x,o.y-y)>radius*(air?1.6:1))continue;
-  o.rest=0;o.vx=(o.x<x?-1:1)*rnd(90,air?380:185);o.vy=rnd(-120,-28);
+  if((!o.rest&&!o.shelf)||Math.hypot(o.x-x,o.y-y)>radius*(air?1.6:1))continue;
+  o.shelf=null;o.rest=0;o.vx=(o.x<x?-1:1)*rnd(90,air?380:185);o.vy=rnd(-120,-28);
  }
 }
 function advanceRolls(dt){
@@ -728,19 +748,27 @@ function brushAt(x,y,radius){
  const air=implement==='Leaf blower',fine=implement==='Detail brush',dir=x<450?-1:1;
 
  sweepPalm(x,y,radius,air);
+ // A puff carries free chips as well as the debris resting on the hand.
+ if(air)for(const o of [...flakes,...falling]){
+  const dx=o.x-x,dy=o.y-y;
+  if(o.delay>0||o.rest||dy< -36||dy>320||Math.abs(dx)>70+dy*.5)continue;
+  o.vx=lerp(o.vx,clamp(dx*4+dir*165,-530,530),.32);
+  o.vy=Math.max(o.vy,210);o.passed=true;
+ }
  for(let i=dust.length-1;i>=0;i--){
   const p=dust[i],dx=p.x-x,dy=p.y-y;
   if(air?(dy< -40||dy>radius*1.25||Math.abs(dx)>55+dy*.58):dx*dx+dy*dy>radius*radius)continue;
   p.grip-=fine?1.5:air?.17:.48;
   if(p.grip>0)continue;
   dust.splice(i,1);fly(p.x,p.y,p.size,true,p.c,p.mass);
-  const o=flakes.at(-1);o.cube=p.cube;
+  const o=flakes.at(-1);
+  Object.assign(o,{cube:p.cube,shape:p.shape,ratio:p.ratio,a:p.a,tilt:p.tilt});
   if(air){o.vx=dx*3+dir*rnd(75,190);o.vy=rnd(110,260);o.spin*=2}
   else if(fine){o.vx*=.52;o.vy*=.48}
-  cleared++;progress();
+  if(level===3){cleared++;progress()}
  }
  rub(x,true);
- if(!dust.length)endCut();
+ if(level===3&&!dust.length)endCut();
 }
 function endCut(){
  if(squares&&level<3)for(const g of grooves){
@@ -752,9 +780,10 @@ function endCut(){
 }
 const chipShare=()=>implement==='Rasp'?.91:implement==='Chisel'?.52:.28;
 function cut(x,y,r,sweep){
- if(ending||level>=4||scoring)return;
- if(level===3){brushAt(x,y,r);return}
- let removed=0,cx=0,cy=0;
+ if(ending||level>=4)return;
+ if(cleaning()){brushAt(x,y,r);return}
+ if(scoring)return;
+ let removed=0,cx=0,cy=0,free=0;
  for(const rib of ribs){
   if(rib.left<.00001)continue;
   if(sweep&& (rib.x<sweep.x0||rib.x>=sweep.x1))continue;
@@ -787,11 +816,12 @@ function cut(x,y,r,sweep){
   rib.cut++;measure(rib);
   cx+=amount*rib.x;
   cy+=amount*Math.min(rib.foot,(rib.top+rib.rim)*.5);
+  const loose=amount-retain(rib,amount,old);free+=loose;
   if(squares){
-   dice(rib,amount,(old+rib.rim)*.5,sweep?.dir||0);continue;
+   dice(rib,loose,(old+rib.rim)*.5,sweep?.dir||0);continue;
   }
   const fraction=chipShare();
-  chipDebt+=amount*pitch/depth*fraction;
+  chipDebt+=loose*pitch/depth*fraction;
   const face=Math.min(rib.foot,lerp(old,rib.top,.7)+rnd(0,14));
   const portion=implement==='Rasp'?48:94;
   while(chipDebt>=portion){
@@ -801,6 +831,25 @@ function cut(x,y,r,sweep){
   }
  }
  if(removed){
+  // Snap narrow remnants between completed strips. Charge the fragments
+  // to those same cells so the blade cannot remove the same soap twice.
+  if(level&&!squares){
+   for(let i=0;i<ribs.length;){
+    if(ribs[i].left<=.00001){i++;continue}
+    const first=i;
+    while(i<ribs.length&&ribs[i].left>.00001)i++;
+    if(i-first>7||i===ribs.length&&first===0)continue;
+    for(let k=first;k<i;k++){
+     const r=ribs[k],old=r.top,amount=r.left;
+     for(const cell of r.cells)cell.y=goal(cell);
+     r.cut++;r.left=0;measure(r);
+     const volume=(amount-retain(r,amount,old))*pitch/depth;
+     const n=Math.ceil(volume/197);
+     for(let j=0;j<n;j++)fly(r.x,lerp(old,r.top,(j+.5)/n),Math.sqrt(volume/n)*rnd(1.1,2.1),false,null,volume/n);
+     cleared+=amount;removedMass+=amount*pitch/depth;
+    }
+   }
+  }
   const horizontal=sweep&&(level===0||squares);
   const p={x:horizontal?cx/removed:x,y:cy/removed,
    angle:horizontal?1.27:.72,r};
@@ -811,7 +860,7 @@ function cut(x,y,r,sweep){
   }
   removedMass+=removed*pitch/depth;
   if(squares){contact=p;lastBite=clock}
-  else feed(p,removed*(1-chipShare()));
+  else feed(p,free*(1-chipShare()));
   rub(x,false,clamp(removed/(depth*700),.28,1));
   cleared+=removed;progress();paint();
   if(total-cleared<.001)endCut();
@@ -823,14 +872,17 @@ function capture(){
 }
 function choose(userPoint){
  if(level>=4||!ready||ending)return;
- if(scoring){scorePass(userPoint);return}
+ if(scoring&&(auto||!cleaning())){implement='Scoring comb';tools();scorePass(userPoint);return}
+ const early=level<3&&auto&&cleared>total*sweepAt&&dust.length>=5;
+ if(early)sweepAt=Infinity;
  if(auto){
-  const next=level===3?(dust.length>total*.65?'Leaf blower':dust.length>total*.24?'Fan brush':'Detail brush'):level===0||squares?'Blade':(plan.length?pick(['Chisel','Blade','Blade','Rasp']):'Blade');
+  const next=early?(level===1?'Leaf blower':pick(cleaners)):level===3?(dust.length>total*.65?'Leaf blower':dust.length>total*.24?'Fan brush':'Detail brush'):level===0||squares?'Blade':(plan.length?pick(['Chisel','Blade','Blade','Rasp']):'Blade');
   if(implement!==next){implement=next;tools()}
  }
- if(level===3){
-  let p=pick(dust);
-  if(userPoint)p=dust.reduce((a,b)=>Math.hypot(a.x-userPoint[0],a.y-userPoint[1])<Math.hypot(b.x-userPoint[0],b.y-userPoint[1])?a:b);
+ if(cleaning()){
+  const targets=dust.length?dust:[...flakes,...falling].filter(o=>o.rest||o.shelf);
+  let p=pick(targets)||{x:450,y:520};
+  if(userPoint&&targets.length)p=targets.reduce((a,b)=>Math.hypot(a.x-userPoint[0],a.y-userPoint[1])<Math.hypot(b.x-userPoint[0],b.y-userPoint[1])?a:b);
   const air=implement==='Leaf blower',angle=air?0:rnd(-1.18,1.18),length=reach()+76,dx=Math.cos(angle)*length,dy=Math.sin(angle)*length;
   if(air)p={x:clamp(p.x,95,805),y:p.y-87};
   stroke={a:[p.x-dx,p.y-dy],b:[p.x+dx,p.y+dy],r:reach(),t:0,d:rnd(.68,.92),curve:rnd(-15,15),brush:true};
@@ -859,7 +911,7 @@ function choose(userPoint){
   group=open.filter(r=>r.x>=band[0]&&r.x<band[1]);
  }
  let [x0,x1,bite]=band;
- if(level&&x1-x0>reach()*2){
+ if(level&&x1-x0>reach()*2+17){
   plan.unshift([x0+reach()*2,x1,bite]);x1=x0+reach()*2;group=group.filter(r=>r.x<x1);
   if(!group.length){waiting=0;return}
  }
@@ -997,7 +1049,7 @@ function approach(s,dt){
 function tick(dt){
  if(!ready||paused)return;
  age+=dt;clock+=dt;
- if(holding&&level===3&&implement==='Leaf blower'){
+ if(holding&&implement==='Leaf blower'){
   const [x,y]=holding.p;holding.blew=true;brushAt(x,y,reach());
  }
  if(level===4){
@@ -1020,7 +1072,7 @@ function tick(dt){
   s.last=[x,y];
   const near=ribs[clamp(Math.round((x-29)/pitch),0,ribs.length-1)];
   const contact=(near.top+near.rim)*.5+9;
-  if(level===0||squares&&!s.brush)s.height=s.height===undefined?contact:lerp(s.height,contact,Math.min(1,dt*19));
+  if((level===0||squares)&&!s.brush)s.height=s.height===undefined?contact:lerp(s.height,contact,Math.min(1,dt*19));
   tip={x,y:s.height!==undefined?s.height:s.brush?y:Math.min(y,near.foot+5),angle:s.brush?.56+Math.sin(q*3)*.22:level===0||squares?-s.dir*1.26:.03,r:s.r,brush:s.brush};
   if(u===1){stroke=null;release();waiting=rnd(.045,.096)}
  }else if(auto&&!holding&&(waiting-=dt)<=0)choose();
@@ -1042,16 +1094,31 @@ function tick(dt){
     const along=r*o.lane,lift=o.lift*(1-o.delay/o.duration);
     o.x=x+along*Math.cos(angle)+lift*Math.sin(angle);
     o.y=y+along*Math.sin(angle)-lift*Math.cos(angle);
-    o.a+=o.spin*dt*.31;
+    o.a+=o.spin*dt*.43;
    }else if(tip&&!o.brush){
     o.x+=clamp(tip.x-o.x,-48,48)*dt*4;
     o.y+=clamp(tip.y-o.y,-36,36)*dt*5;
    }
    return true;
   }
+  if(o.shelf){
+   const rib=o.shelf;
+   if(!rib.empty&&rib.top<o.y+6&&rib.rim>=o.y-6&&(o.stay-=dt)>0)return true;
+   o.shelf=null;o.vx=rnd(-78,78);o.vy=rnd(18,73);
+  }
   if(onSkin(o,dt,false))return true;
   const lastY=o.y;o.vy+=1730*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;o.a+=o.spin*dt;
 
+  if(level<3&&!o.brush&&!o.skipped&&o.vy>0&&o.x>29&&o.x<855){
+   const r=ribs[Math.round((o.x-29)/pitch)];
+   const ledge=r.top+(r.rim-r.top)*o.floor;
+   if(!r.empty&&r.cut&&lastY<=ledge&&o.y>=ledge){
+    o.skipped=true;
+    if(Math.random()<.37){
+     o.y=ledge;o.shelf=r;o.stay=rnd(.45,3.4);o.vx=o.vy=0;return true;
+    }
+   }
+  }
   if(catchPalm(o,lastY,false))return true;
   return !lodge(o,lastY)&&!landing(o);
  });
@@ -1203,6 +1270,7 @@ function draw(){
  ctx.save();ctx.translate(originX,originY);ctx.scale(scaleBar,scaleBar);
  miniature();
  for(const o of dust){
+  if(o.packed&&o.size>10)shade(o.x+1,o.y+3,o.size*.88,o.size*.56,.55);
   ctx.fillStyle='#23100899';ctx.beginPath();ctx.ellipse(o.x+1,o.y+3,o.size*.56,o.size*.29,o.a,0,7);ctx.fill();speck(o);
  }
  if(level<3){
@@ -1211,7 +1279,7 @@ function draw(){
  }
 
  for(const o of flakes){
-  if(o.rest)shade(o.x+2,o.y+3,o.size*.82,o.size*.47,.53);
+  if(o.rest||o.shelf)shade(o.x+2,o.y+3,o.size*.82,o.size*.47,.53);
   if(!o.cube||o.delay<=0)speck(o);
  }
  for(const r of falling)if(r.rest){
@@ -1248,7 +1316,9 @@ function action(){
  paused=false;if(ac)audio();ui();
 }
 let implement='Blade',view=reduced?'Wide':'Follow',zoom=1,panX=0,panY=0,drag=null;
-const kit=()=>scoring?['Scoring comb']:level===3?['Fan brush','Detail brush','Leaf blower']:['Blade','Chisel','Rasp'];
+const cleaners=['Fan brush','Detail brush','Leaf blower'];
+const cleaning=()=>cleaners.includes(implement);
+const kit=()=>level===3?cleaners:[...(scoring?['Scoring comb']:['Blade','Chisel','Rasp']),...cleaners];
 const reach=()=>({'Fan brush':83,'Detail brush':34,'Leaf blower':157,Blade:85,Chisel:37,Rasp:63})[implement];
 function tools(){
  const row=$('#kit');row.replaceChildren();
@@ -1256,9 +1326,9 @@ function tools(){
  for(const name of kit()){
   const b=document.createElement('button');
   b.textContent=name;b.setAttribute('aria-pressed',String(name===implement));
-  b.disabled=!!ending||!ready||scoring;
+  b.disabled=!!ending||!ready;
   b.onclick=()=>{
-   auto=false;holding=stroke=tip=null;release();implement=name;
+   auto=false;holding=stroke=tip=scorer=null;release();implement=name;
    if(view==='Move')setView('Lock');
    action();
   };
@@ -1270,7 +1340,7 @@ let tx=0,ty=0,kx=0,ky=0;
 function camera(dt){
  if(view==='Follow'&&holding)return;
  const follow=view==='Follow'&&!reduced&&level<4;
- const z=follow?(level===3?1.27:1.11):(view==='Move'||view==='Lock')?1.55:1;
+ const z=follow?(level===3?1.3:1.26):(view==='Move'||view==='Lock')?1.55:1;
  const f=1-Math.exp(-dt*3);
  zoom=lerp(zoom,z,f);
  const range=zoom-1;
@@ -1303,13 +1373,13 @@ canvas.onpointerdown=e=>{
  }
  if(!ready||level>=4||ending||!e.isPrimary)return;
  const point=at(e);
- if(scoring&&(point[0]<0||point[0]>900||point[1]<238||point[1]>890))return;
- if(scoring){
+ if(scoring&&!cleaning()&&(point[0]<0||point[0]>900||point[1]<238||point[1]>890))return;
+ if(scoring&&!cleaning()){
   auto=false;action();if(!stroke)choose(at(e));return;
  }
  canvas.setPointerCapture(e.pointerId);auto=false;stroke=null;action();
  capture();const p=point;holding={p,start:p,moved:false,id:e.pointerId};
- tip={x:p[0],y:p[1],angle:level===3&&implement!=='Leaf blower'?.55:0,r:reach(),brush:level===3};
+ tip={x:p[0],y:p[1],angle:cleaning()&&implement!=='Leaf blower'?.55:0,r:reach(),brush:cleaning()};
 };
 canvas.onpointermove=e=>{
  if(drag&&drag.id===e.pointerId){
@@ -1322,22 +1392,22 @@ canvas.onpointermove=e=>{
  holding.moved=true;holding.p=p;holding.direction=Math.abs(p[0]-q[0])>Math.abs(p[1]-q[1])?Math.sign(p[0]-q[0]):0;
  trace(q,p,reach());
  if(!holding)return;
- tip={x:p[0],y:p[1],angle:level===3?.48:Math.max(-.65,Math.min(.65,(q[0]-p[0])*.009)),r:reach(),brush:level===3};
+ tip={x:p[0],y:p[1],angle:cleaning()?.48:Math.max(-.65,Math.min(.65,(q[0]-p[0])*.009)),r:reach(),brush:cleaning()};
 };
 canvas.onpointerup=e=>{
  if(drag){drag=null;return}
  if(!holding||e.pointerId!==holding.id)return;
  const [x,y]=holding.start;
  if(!holding.moved&&!holding.blew){
-  if(level===3){
+  if(cleaning()){
    if(dust.some(o=>Math.hypot(x-o.x,y-o.y)<reach()+45))choose(holding.start);
-   else sweepPalm(x,y,reach(),implement==='Leaf blower');
+   else brushAt(x,y,reach());
   }else if(ribs.some(o=>o.left>.00001&&Math.abs(o.x-x)<reach()&&y>=o.top-32&&y<=o.foot+18))choose(holding.start);
  }else release();
  holding=null;
 };
 canvas.onlostpointercapture=canvas.onpointercancel=()=>{drag=null;if(holding)release();holding=null};
-$('#mode').onclick=()=>{auto=!auto;if(!scoring)stroke=null;holding=null;waiting=.1;action()};
+$('#mode').onclick=()=>{auto=!auto;if(!scoring||cleaning()){stroke=tip=null;release()}holding=null;waiting=.1;action()};
 $('#pause').onclick=()=>{paused=!paused;holding=null;if(ac)audio();ui()};
 $('#next').onclick=()=>{action();start()};
 $('#retry').onclick=()=>start(true);
@@ -1354,32 +1424,65 @@ const seams={
  g:[[35,212,157,275],[99,163,219,182],[231,182,289,208],[185,246,217,303],[286,211,303,251],[224,230,281,261]],
  f:[[32,239,155,284],[111,173,226,191],[207,183,264,222],[173,237,201,294],[288,201,307,241],[211,230,273,258]]
 };
-let pockets,removedMass,landedMass,releasedCount,releasedCubes;
+let sweepAt,pockets,removedMass,landedMass,releasedCount,releasedCubes;
 function findPockets(){
  const g=document.createElement('canvas');g.width=W;g.height=H;
  const c=g.getContext('2d');c.drawImage(images[1],0,0,W,H);
  const data=c.getImageData(0,0,W,H).data;
  const grey=(x,y)=>data[(y*W+x)*4+1];
  pockets=[];
- for(const [l,t,r,b] of shuffle(seams[car].slice()).slice(0,pick([4,5,6]))){
-  for(let n=0,count=rnd(3,6);n<count;n++){
+ for(const r of ribs)r.traps=[];
+ // Include the roof, wheel rims and the perimeter of the body, using a
+ // different subset of recessed edges on each bar.
+ const regions=shuffle(seams[car].slice()).slice(0,pick([4,5,6]));
+ regions.push([35,115,312,306],[50,161,314,307]);
+ for(const [l,t,r,b] of regions){
+  for(let n=0,count=rnd(4,8);n<count;n++){
    let best=-1,spot;
    for(let i=0;i<48;i++){
     const x=Math.round(rnd(l,r)*W/344),y=Math.round(rnd(t,b)*H/430);
+    if(!c.isPointInPath(outline,x*440/W,y*550/H))continue;
     const score=(Math.max(grey(x+5,y),grey(x-5,y),grey(x,y-5),grey(x,y+5))-grey(x,y))*rnd(.5,1.5);
-    if(score>best){best=score;spot={x,y,slots:Math.floor(rnd(4,14)),grip:rnd(.3,1)}}
+    if(score>best){best=score;spot={x,y,grip:rnd(.3,1)}}
    }
-   if(spot&&pockets.every(p=>Math.hypot(p.x-spot.x,p.y-spot.y)>19))pockets.push(spot);
+   if(!spot||!pockets.every(p=>Math.hypot(p.x-spot.x,p.y-spot.y)>23))continue;
+   const rib=ribs[clamp(Math.round((spot.x-29)/pitch),0,ribs.length-1)];
+   if(spot.y<rib.top||spot.y>rib.foot)continue;
+   spot.slots=Math.floor(rnd(1,6));spot.axis=rnd(-.7,.3);
+   pockets.push(spot);rib.traps.push(spot);
   }
  }
 }
+function retain(rib,amount,old){
+ let held=0;
+ for(const p of rib.traps){
+  if(p.y<old||(!rib.empty&&rib.top<=p.y))continue;
+  const budget=Math.min((amount-held)*.54,rnd(90,440)*depth/pitch);
+  if(budget<1)continue;
+  held+=budget;
+  const count=Math.floor(rnd(3,10)),spread=rnd(11,29);
+  let left=budget*pitch/depth;
+  for(let i=0;i<count;i++){
+   const mass=i===count-1?left:left*rnd(.26,.6);left-=mass;
+   const along=rnd(-spread,spread);
+   let x=p.x+along*Math.cos(p.axis),y=p.y+along*Math.sin(p.axis)+rnd(-6,6);
+   if(!film.isPointInPath(outline,x*440/W,y*550/H)){x=p.x;y=p.y}
+   const size=clamp(Math.sqrt(mass)*rnd(3.1,5.1),3,41);
+   dust.push({x,y,size,mass,c:pick(colors),ratio:rnd(.32,.91),a:p.axis+rnd(-.39,.39),
+    shape:[rnd(-.25,.2),rnd(.1,.52),rnd(-.38,.15),rnd(.18,.54),rnd(.12,.45)],
+    tilt:rnd(0,6),grip:p.grip*rnd(.58,1.49),packed:true});
+  }
+ }
+ return held;
+}
 function lodge(o,lastY){
- if(o.brush||o.size>17||o.vy<0||level>=3)return false;
+ if(o.brush||o.size>19||o.vy<0||level>=3)return false;
  for(const p of pockets){
   if(!p.slots||p.y<lastY||p.y>o.y||Math.abs(o.x-p.x)>25)continue;
   const rib=ribs[clamp(Math.round((p.x-29)/pitch),0,ribs.length-1)];
-  if(!rib.empty&&rib.top<p.y||Math.random()>.79)continue;
+  if(!rib.empty&&rib.top<p.y||Math.random()>.64)continue;
   p.slots--;o.x=p.x+rnd(-10,10);o.y=p.y+rnd(-6,6);
+  if(!film.isPointInPath(outline,o.x*440/W,o.y*550/H)){o.x=p.x;o.y=p.y}
   o.grip=p.grip*rnd(.55,1.1);dust.push(o);return true;
  }
  return false;

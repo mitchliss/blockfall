@@ -42,6 +42,12 @@ figure{width:min(100%,max(190px,calc((100svh - 283px - env(safe-area-inset-top) 
 figcaption{padding:10% 12px 10px;background:linear-gradient(transparent,#180c0bbd 50%,#180c0bee);text-shadow:0 1px 3px #120605}
 @media(max-height:675px){main{gap:5px}figure{width:min(100%,max(175px,calc((100svh - 252px)*.8)))}#hint{font-size:11px}#label{font-size:19px}}
 @media(max-width:395px){h1{font-size:6.45vw}#view,#kit button{font-size:12px}#view{max-width:96px}}
+#kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-height:76px;align-content:center}
+#kit button{padding:0 2px}
+#kit button:first-child:nth-last-child(4){grid-column:1/-1}
+#kit:empty{visibility:hidden}
+figure{width:min(100%,max(175px,calc((100svh - 324px - env(safe-area-inset-top) - env(safe-area-inset-bottom))*.8)))}
+@media(max-height:675px){figure{width:min(100%,max(165px,calc((100svh - 294px)*.8)))}}
 </style>
 </head>
 <body>
@@ -63,5 +69,5 @@ figcaption{padding:10% 12px 10px;background:linear-gradient(transparent,#180c0bb
 </div>
 <footer><button id="step">One stroke</button><a href="soap.html">Watch Mara’s film ↗</a></footer>
 </main>
-<script src="soap/palms.js?flex"></script>
+<script src="soap/palms.js?crumbs"></script>
 </body></html>
