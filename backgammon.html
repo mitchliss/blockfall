@@ -45,6 +45,9 @@ body{background:
 #coach p{margin:0 0 4px;font:700 18px/1.3 var(--display)}
 #coach small{display:block;margin:0 0 10px;font-size:14px;line-height:1.35;color:#f3dcc0}
 #coach .row{display:grid;gap:8px}
+#cQuiet{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;margin:8px 0 -6px;font-size:15px;font-weight:700;color:#f3dcc0;cursor:pointer}
+#cQuiet[hidden]{display:none}
+#cQuietBox{width:24px;height:24px;margin:0;accent-color:#3a9a42;cursor:pointer}
 #coach .btn{padding:13px 4px;font-size:14px}
 #coach .row{align-items:center}
 #coach .btn:not(.go){min-height:58px;display:flex;align-items:center;justify-content:center}
@@ -111,7 +114,7 @@ body{background:
 .stack{display:grid;gap:10px;margin-top:16px}
 .big{text-align:center;font:700 40px/1.15 var(--display);margin:4px 0 12px;color:var(--gold)}
 </style>
-<script>window.KG_VERSION="v7.48";</script>
+<script>window.KG_VERSION="v7.49";</script>
 <link rel="apple-touch-icon" sizes="180x180" href="icon-v2-180.png">
 <link rel="icon" type="image/png" sizes="180x180" href="icon-v2-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -140,7 +143,8 @@ body{background:
     <div id="flash" aria-hidden="true"></div>
     <div id="cooper" aria-hidden="true"><div class="cframe"><img src="cooper.jpg" alt="Cooper" width="397" height="358"></div><div class="cbub" id="cooperSay">Yeah!</div></div>
     <button id="offBtn" class="offbtn" type="button" hidden title="Take the chosen checker off the board. Take off all 15 to win."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v13M6 11l6 6 6-6M5 21h14"/></svg><span>Take this checker off</span></button>
-    <div id="coach" hidden><p id="cMsg"></p><small id="cWhy"></small><div class="row" id="cRow"></div></div>
+    <div id="coach" hidden><p id="cMsg"></p><small id="cWhy"></small><div class="row" id="cRow"></div>
+      <label id="cQuiet" hidden title="Stops the better-move suggestions until this game ends. They come back with the next game."><input type="checkbox" id="cQuietBox"><span>No more suggestions this game</span></label></div>
   </div>
   <div class="pills">
     <button class="pill name" id="n0" type="button" disabled><span class="ic" id="i0"><svg viewBox="0 0 24 24" width="16" height="16" fill="#fff"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0z"/></svg></span><span class="nm" id="nm0">You</span><span class="off" id="o0"></span></button>
@@ -369,7 +373,7 @@ function newGame(){
   }
   window.KGU&&KGU.game('start');
 }
-function save(){if(S&&!S.over)store.set('bgm.save',{v:1,c:S.start?S.start.c:S.c,turn:S.turn,roll:S.roll,waiting:S.waiting,opening:S.opening});else store.del('bgm.save');}
+function save(){if(S&&!S.over)store.set('bgm.save',{v:1,c:S.start?S.start.c:S.c,turn:S.turn,roll:S.roll,waiting:S.waiting,opening:S.opening,quiet:!!S.quiet});else store.del('bgm.save');}
 // During the opening, White's single die stays visible until Black rolls.
 function waitForRoll(opening=false,first=0){
   if(opening)S.turn=first?1:0;
@@ -494,7 +498,7 @@ async function finishHuman(){
   const P=S.turn,gid=S;busy=true;
   const st=S.start,best=choose(st.c,P,st.dice,4);
   const top=!best||key(best.c)===key(S.c)||evalPos(S.c,P)>=best.v-.75;   // her move is the best one (or as good)
-  const two=CFG.players===2,teach=!two&&CFG.teach;
+  const two=CFG.players===2,teach=!two&&CFG.teach&&!S.quiet;
   const celebrate=top&&nextMoves(st.c,P,st.dice).length>1;
   if(celebrate){cooper(two?'Bravo!':undefined);}   // only when there was a real choice to get right
   if(two?celebrate:teach&&top){burst();snd('best');}
@@ -545,8 +549,11 @@ function coach(msg,sub,btns){
   row.style.gridTemplateColumns=btns.map(b=>b.go?'1.45fr':'1fr').join(' ');
   btns.forEach(b=>{const e=document.createElement('button');e.type='button';e.className='btn'+(b.quiet?' quiet':'')+(b.go?' go':'');e.textContent=b.label;
     e.onclick=()=>{const r=coachDone;coachDone=null;$('#coach').hidden=true;if(r)r(b.value);};row.appendChild(e);});
+  // only beside a suggestion: a better move on offer, or being shown
+  $('#cQuiet').hidden=!btns.some(b=>b.value==='better'||b.value==='use');$('#cQuietBox').checked=!!S?.quiet;
   $('#coach').hidden=false;return new Promise(r=>{coachDone=r;});
 }
+$('#cQuietBox').addEventListener('change',e=>{if(S){S.quiet=e.target.checked;save();}});
 function hideCoach(){$('#coach').hidden=true;if(coachDone){const r=coachDone;coachDone=null;r('cancel');}}
 function hint(){
   if(CFG.players===2||busy||!S||S.over||isAI(S.turn))return;
@@ -721,7 +728,7 @@ function syncMenu(){
     b.classList.toggle('on',selected);b.setAttribute('aria-pressed',String(selected));
   });
   document.querySelectorAll('#sLevel button').forEach(b=>b.classList.toggle('on',+b.dataset.v===CFG.level));
-  $('#oTeach').checked=CFG.teach;$('#oSound').checked=CFG.sound;
+  $('#oTeach').checked=CFG.teach&&!S?.quiet;$('#oSound').checked=CFG.sound;
 }
 function diceStat(){
   const two=CFG.players===2,nm=[two?'White':'You',two?'Black':'Computer'];
@@ -760,7 +767,7 @@ document.querySelectorAll('#sPlayers button').forEach(b=>b.addEventListener('cli
   }else if(review&&!preview)finishHuman();
 }));
 document.querySelectorAll('#sLevel button').forEach(b=>b.addEventListener('click',()=>{CFG.level=+b.dataset.v;saveCfg();syncMenu();pills();}));
-$('#oTeach').addEventListener('change',e=>{CFG.teach=e.target.checked;saveCfg();});
+$('#oTeach').addEventListener('change',e=>{CFG.teach=e.target.checked;saveCfg();if(S){S.quiet=false;save();}});
 $('#oSound').addEventListener('change',e=>{CFG.sound=e.target.checked;saveCfg();});
 
 /* ---------- sound ---------- */
@@ -789,7 +796,7 @@ addEventListener('resize',layout);
 function boot(){
   layout();
   const sv=store.get('bgm.save',null);
-  if(sv&&sv.v===1&&Array.isArray(sv.c)&&sv.c.length===2&&sv.c[0].length===26){S={c:sv.c,turn:sv.turn,roll:sv.roll,left:sv.roll.slice(),over:false,start:null,hist:[]};
+  if(sv&&sv.v===1&&Array.isArray(sv.c)&&sv.c.length===2&&sv.c[0].length===26){S={c:sv.c,turn:sv.turn,roll:sv.roll,left:sv.roll.slice(),over:false,start:null,hist:[],quiet:!!sv.quiet};
     if(sv.waiting&&CFG.players===2)waitForRoll(sv.opening,sv.roll[0]);
     else if(sv.waiting)newGame();
     else beginTurn(true);}
