@@ -48,16 +48,61 @@ figcaption{padding:10% 12px 10px;background:linear-gradient(transparent,#180c0bb
 #kit:empty{visibility:hidden}
 figure{width:min(100%,max(175px,calc((100svh - 324px - env(safe-area-inset-top) - env(safe-area-inset-bottom))*.8)))}
 @media(max-height:675px){figure{width:min(100%,max(165px,calc((100svh - 294px)*.8)))}}
+body.macro{margin:0;padding:0;background:#101211;color:white;min-height:100svh}
+.macro main{width:min(100vw,62.5svh);height:min(160vw,100svh);display:block;position:relative;overflow:hidden;isolation:isolate;background:#1b201b;border-radius:22px}
+.macro figure{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:5/8;border-radius:0;box-shadow:none}
+.macro nav,.macro .row,.macro footer,.macro .tools,.macro #kit{position:absolute;left:4%;right:4%;z-index:3}
+.macro nav{top:calc(8px + env(safe-area-inset-top));font-size:13px}
+.macro nav a,.macro nav button,.macro #view,.macro footer a,.macro footer button{background:#141915a8;backdrop-filter:blur(12px);border:1px solid #ffffff36;color:#fff;border-radius:22px;min-height:34px;display:flex;align-items:center;justify-content:center;padding:0 11px;text-shadow:0 1px 3px #161c15}
+.macro nav a{padding-left:6px}
+.macro .row{top:calc(53px + env(safe-area-inset-top));pointer-events:none}
+.macro h1{font:italic 27px Georgia,serif;letter-spacing:-.9px;color:#fff;text-shadow:0 1px 6px #121708ad}
+.macro #view{pointer-events:auto;max-width:112px}
+.macro .tools{bottom:calc(49px + env(safe-area-inset-bottom));gap:6px}
+.macro .tools button{background:#10140ec9;backdrop-filter:blur(9px);border:1px solid #ffffff38;height:42px;border-radius:24px;color:#fff;font-size:13px}
+.macro .tools #mode{background:#f7f7eb;color:#182414}
+.macro footer{bottom:calc(8px + env(safe-area-inset-bottom));gap:6px;justify-content:space-between}
+.macro footer a,.macro footer button{font-size:12px;padding:0 10px;border:0;background:#11181357}
+.macro #kit{bottom:calc(98px + env(safe-area-inset-bottom));padding:5px;border-radius:19px;min-height:0;background:#111610be;backdrop-filter:blur(15px)}
+.macro #kit button{background:transparent;border:none;color:#fff;font-size:12px;min-height:33px}
+.macro #kit button[aria-pressed=true]{background:#e4f4c3;color:#142413}
+.macro figcaption{bottom:calc(95px + env(safe-area-inset-bottom));background:none;text-shadow:0 1px 5px #000;padding:6px 5%}
+.macro.manual figcaption{bottom:calc(181px + env(safe-area-inset-bottom))}
+.macro #hint{color:#fff;font-size:12px}
+.macro #label{font-size:24px}
+.macro #line{position:absolute;bottom:0;left:0;width:100%;height:3px;transform-origin:left;background:#edffb2;pointer-events:none}
+.macro figure:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#11190e66,transparent 20%,transparent 68%,#11180ebb)}
+.macro figcaption,.macro #line{z-index:1}
+.macro.cinema :is(.row,footer,.tools,#kit,figcaption,#line),.macro.cinema nav>*:not(#hide),.macro.cinema figure:after{display:none}
+.macro.cinema nav{left:auto}
+.macro.cinema #hide{opacity:.55}
+@media(max-aspect-ratio:5/8){
+ .macro main{width:100vw;height:100svh;border-radius:0}
+ .macro canvas{position:absolute;width:62.5svh;height:100svh;top:0;left:50%;translate:-50% 0}
+}
+@media(max-height:635px){.macro #hint{display:none}.macro #label{font-size:17px}.macro h1{font-size:22px}.macro #kit button{font-size:11px}}
+@media(max-height:500px) and (orientation:landscape){
+ .macro main{width:min(100vw,calc(62.5svh + 312px));height:100svh;background:#101211;border-radius:0}
+ .macro figure{width:62.5svh;left:50%;translate:-50% 0}
+ .macro nav,.macro .row,.macro .tools,.macro footer,.macro #kit{display:flex;flex-direction:column;width:calc((100% - 62.5svh)*.5 - 12px);align-items:stretch;left:6px;right:auto}
+ .macro .row{top:8px;align-items:center}
+ .macro nav{top:88px}.macro footer{bottom:8px}
+ .macro .tools,.macro #kit{right:6px;left:auto}
+ .macro .tools{bottom:10px}.macro .tools button{flex:auto!important;min-height:33px;max-width:100%!important}
+ .macro #kit{top:10px;bottom:auto}.macro #kit button{min-height:27px}
+ .macro.manual figcaption,.macro figcaption{bottom:10px}.macro.cinema nav{top:8px;right:6px;left:auto}
+}
 </style>
 </head>
 <body>
 <main>
 <nav><a href="./"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Games</a>
+<button id="hide" hidden aria-label="Toggle distraction-free view"><svg viewBox="0 0 24 24"><path d="M3 9V3H9 M15 3H21V9 M3 15V21H9 M15 21H21V15"/></svg></button>
 <button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-5v16l-5-5H4zM17 8q4 4 0 8M20 5q7 7 0 14"/></svg><span>Sound off</span></button></nav>
 <div class="row"><h1>Soap studio <em>for Mara</em></h1><select id="view" aria-label="Camera view"><option value="Follow">Follow tool</option><option value="Wide">Wide view</option><option value="Move">Drag view</option><option value="Lock">Lock view</option></select><span id="count"></span></div>
 <figure>
 <canvas width="900" height="1125" tabindex="0" aria-label="Choose Drag view to frame the car, then Lock view to carve. Swipe over the soap to uncover a car. Press Space for one stroke."></canvas>
-<div id="bars"></div>
+<div id="line"></div><div id="bars"></div>
 <figcaption aria-live="polite"><div id="label">Preparing the soap…</div><div id="hint"></div></figcaption>
 <button id="retry" hidden>Try again</button>
 </figure>
@@ -67,7 +112,7 @@ figure{width:min(100%,max(175px,calc((100svh - 324px - env(safe-area-inset-top) 
 <button id="mode">Take over</button>
 <button id="next">New bar <svg viewBox="0 0 24 24"><path d="M3 7h3c5 0 7 10 12 10h3m-4-4 4 4-4 4M3 17h3q2 0 4-3m4-5q2-2 4-2h3m-4-4 4 4-4 4"/></svg></button>
 </div>
-<footer><button id="step">One stroke</button><a href="soap.html">Watch Mara’s film ↗</a></footer>
+<footer><button id="step">One stroke</button><a id="style" href="soap-play.html">Cube cut</a><a href="soap.html">Mara’s film ↗</a></footer>
 </main>
-<script src="soap/palms.js?whittle"></script>
+<script src="soap/palms.js?crystal"></script>
 </body></html>
