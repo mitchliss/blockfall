@@ -82,9 +82,9 @@ function rub(x,brush,pressure=.65){
  const phase=stroke?clamp(stroke.t/stroke.d):.5;
  const force=(.26+.74*Math.sin(Math.PI*phase)**.65)*(.59+pressure*.41);
  const speed=rnd(.76,.95)*(.74+.4*force);
- grain('shave',x,.062*force,speed*(implement==='Rasp'?1.35:implement==='Chisel'?.74:1));
- const n=Math.ceil(force*2.6*rnd(.6,1.3));
- for(let i=0;i<n;i++)grain('break',x,rnd(.014,.044)*force,rnd(.53,1.08),rnd(0,.039));
+ grain('shave',x,(squares?.062:.07)*force,speed*(implement==='Rasp'?1.35:implement==='Chisel'?.74:1));
+ const n=Math.ceil(force*(squares?2.6:1.45)*rnd(.6,1.3));
+ for(let i=0;i<n;i++)grain('break',x,rnd(.014,.044)*(squares?1:.65)*force,rnd(.53,1.08),rnd(0,.039));
 }
 function ui(){
  tools();
@@ -206,26 +206,7 @@ function nextSoap(source){
  }
  soap=bag.pop();manicure();
  colors=[92,75,86,82,66,79].map((l,i)=>tint(l,1,i-3));
- texture=source;
- if(soap==='peach')return;
- // Separate the pale and red marbling once per bar. Keep the original
- // light, pores and neutral highlights. Only the clipped soap uses this canvas.
- const [,,base,vein]=soaps[soap];
- wax.width=source.naturalWidth;wax.height=source.naturalHeight;
- const g=wax.getContext('2d',{willReadFrequently:true});
- g.drawImage(source,0,0);
- const pixels=g.getImageData(0,0,wax.width,wax.height),d=pixels.data;
- for(let i=0;i<d.length;i+=4){
-  const r=d[i],green=d[i+1],b=d[i+2];
-  const ink=clamp((r-b)/66)*.86,mix=clamp((r-green-16)/72);
-  const v=.30*r+.57*green+.13*b;
-  const light=v+ink*(24+mix*35);
-  for(let c=0;c<3;c++){
-   const pigment=lerp(base[c],vein[c],mix);
-   d[i+c]=lerp(v,light*pigment,ink);
-  }
- }
- g.putImageData(pixels,0,0);texture=wax;
+ castWax(source);
 }
 // Roofline and hood heights in the same view as each car, in canvas pixels.
 const profiles={
@@ -233,15 +214,70 @@ const profiles={
  g:[301,472,246,322], f:[367,492,286,426]
 };
 let ribs,plan,chipDebt,impactTime;
-const baseAt=x=>x<563?817+.068*(x-30):853-.65*(x-563);
+// A moulded edge rolls into the shallow dome at the front of the bar.
+// The depth cells and the lighting use the same curved profile.
+const roundCorner=(d,r)=>r-Math.sqrt(Math.max(0,r*r-clamp(r-d,0,r)**2));
+const rearAt=x=>Math.max(273,371-.237*x)+roundCorner(x-29,58)+roundCorner(858-x,62);
+const faceAt=x=>Math.min(388+.038*x,409-.31*(x-556))+roundCorner(x-29,53)+roundCorner(858-x,58);
+const sole=x=>x<563?817+.068*(x-30):853-.65*(x-563);
+const baseAt=x=>sole(x)-roundCorner(x-29,52)-roundCorner(858-x,47)-17*Math.exp(-(((x-563)/58)**2));
+const facets=document.createElement('canvas');
+function castWax(source){
+ wax.width=facets.width=W;wax.height=facets.height=H;
+ const g=wax.getContext('2d',{willReadFrequently:true}),f=facets.getContext('2d');
+ g.drawImage(source,0,0,W,H);
+ const pixels=g.getImageData(0,0,W,H),d=pixels.data,inside=f.createImageData(W,H),a=inside.data;
+ // The interior is more opaque and has less of the cured skin's colour.
+ const pigment={peach:[239,162,119],mint:[129,196,167],lavender:[180,153,211],
+  rose:[227,132,162],ocean:[124,180,214],honey:[230,181,104]}[soap];
+ const band=rnd(.10,.205),phase=rnd(0,6);
+ for(let x=24;x<864;x++){
+  const rear=rearAt(x),rim=faceAt(x),bottom=baseAt(x);
+  const right=clamp((x-508)/114),edge=Math.min(x-29,858-x);
+  const grain=rnd(-1.5,1.5);
+  for(let y=252;y<868;y++){
+   const i=(y*W+x)*4;
+   const border=Math.max(0,Math.min(edge,y-rear,bottom-y));
+   const top=clamp((rim-y+34)/74);
+   const mottling=(d[i]+d[i+1]+d[i+2])/3-155;
+   const speck=(Math.random()-.5)*10+(Math.random()<.005?rnd(-36,16):0);
+   const cloud=Math.sin(x*.015+y*.009+phase+Math.sin(.024*y))*.017;
+   const shade=.98+.095*top-.135*right-.1*clamp((y-480)/350)+cloud;
+   const ridge=13*Math.exp(-(((x-515)/49)**2))+22*Math.exp(-(((y-rim+12)/29)**2));
+   const edgeLight=23*Math.exp(-border/24)-35*Math.exp(-border/5)-12*Math.exp(-((bottom-y)/35));
+   for(let k=0;k<3;k++){
+    const colour=pigment[k];
+    d[i+k]=colour*shade+ridge+speck+edgeLight+mottling*band+top*(255-colour)*.17;
+    a[i+k]=lerp(colour,252,.32)+speck+grain+mottling*.06+cloud*265-right*15;
+   }
+   d[i+3]=a[i+3]=255;
+  }
+ }
+ g.putImageData(pixels,0,0);f.putImageData(inside,0,0);texture=wax;
+ // Small air pockets left by the pour and the recessed maker's mark
+ // belong to the skin, so both disappear under the first fresh facet.
+ for(let i=0;i<1040;i++){
+  const x=rnd(30,856),y=rnd(274,850),r=rnd(.38,2.15);
+  g.fillStyle=tint(96,.30);g.beginPath();g.ellipse(x,y+1,r,r*.73,0,0,7);g.fill();
+  g.fillStyle=tint(32,.19);g.beginPath();g.ellipse(x,y,r,r*.7,0,0,7);g.fill();
+ }
+ g.save();g.translate(292,602);g.transform(1,.053,0,1,0,0);
+ g.font='italic 106px Georgia, serif';g.textAlign='center';
+ for(const [dy,colour] of [[4,tint(98,.52)],[-3,tint(24,.28)],[0,tint(57,.63)]]){
+  g.fillStyle=g.strokeStyle=colour;g.lineWidth=3.6;
+  g.fillText('Mara',0,31+dy);
+  g.beginPath();g.ellipse(0,dy,176,89,0,0,7);g.stroke();
+ }
+ g.restore();
+}
 function makeBar(){
  attached=[];falling=[];contact=null;lastBite=-1;
  ribs=[];chipDebt=0;impactTime=-1;
 
  const [roof,hood,lip,post]=profiles[car];
  for(let x=29;x<858;x+=pitch){
-  const rear=Math.max(273,371-.237*x);
-  const front=Math.min(363+.036*x,386-.315*(x-575));
+  const rear=rearAt(x);
+  const front=faceAt(x);
   const foot=baseAt(x);
   const cabin=clamp((x-lip)/(post-lip));
   const outline=lerp(hood+Math.max(0,lip-x)*.34,roof+27*clamp((690-x)/310),cabin);
@@ -277,10 +313,10 @@ function prepare(){
   // Shave across the highest part first. The deep stock forward of
   // the windshield requires several more passes than the roof skin.
   const [roof,,lip,post]=profiles[car];
-  plan.push([post-15,859,Math.max(65,roof-252)],[lip-30,859,73]);
-  for(let n=0;n<5;n++)plan.push([29,post+35,rnd(42,60)]);
+  plan.push([29,859,29],[post-15,859,43],[lip-30,859,48]);
+  for(let n=0;n<6;n++)plan.push([29,post+35,rnd(32,47)]);
  }else{
-  const widths=level===1?rnd(103,129):rnd(95,125);
+  const widths=level===1?rnd(145,177):rnd(126,161);
   const strips=[];
   for(let x=29;x<858;){
    const to=Math.min(858,x+rnd(.83,1.14)*widths);
@@ -288,6 +324,10 @@ function prepare(){
   }
   if(level===2)strips.reverse();
   plan=strips;
+  if(!squares){
+   const passes=level===1?3:2;
+   for(let i=0;i<passes;i++)plan.unshift([29,859,rnd(32,52)]);
+  }
  }
  progress();
 }
@@ -328,26 +368,26 @@ function paint(){
   for(const r of ribs)if(r.cut&&!r.empty)film.rect(r.x,0,pitch,H);
   film.clip();
   // Faint shaving striations on the newly exposed top.
-  film.drawImage(texture,125,492,540,440,0,0,W,H);
-  film.fillStyle=tint(86,.57);film.fillRect(0,0,W,H);
+  film.drawImage(facets,0,0);
+  // Fine parallel scrape marks follow the stroke and fade at the edges.
   for(const r of ribs){
    if(!r.cut||r.empty)continue;
    const h=r.rim-r.top;
-   film.fillStyle=tint(96,.17+r.rough*.025);
-   film.fillRect(r.x,r.top,pitch,h);
-   film.fillStyle=tint(52,.26);film.fillRect(r.x,r.top+h*.65,pitch,1);
-   if(r.rough>.7){
-    film.fillStyle=tint(97,.27);
-    film.fillRect(r.x,r.top+2,.95,h*.77);
+   film.fillStyle=tint(96,.06+r.rough*.024);film.fillRect(r.x,r.top,pitch,h);
+   const slope=(r.top-r.lastTop)/Math.max(1,h);
+   film.fillStyle=tint(39,clamp(.055*slope,0,.15));film.fillRect(r.x,r.top,pitch,h);
+   for(const z of [.075,.21,.24,.39,.61,.85]){
+    film.fillStyle=z===.24?tint(43,.17):tint(99,.28);
+    film.fillRect(r.x,r.top+z*h+r.rough*.45,pitch,1.4);
    }
   }
   film.restore();
   for(let j=0;j<ribs.length;j++){
    const r=ribs[j];if(!r.cut||r.empty)continue;
-   const hi=Math.min(r.foot,r.rim);
-   film.fillStyle=tint(94);film.fillRect(r.x,hi-2,pitch,3);
-   film.fillStyle=tint(96,.46);film.fillRect(r.x,hi,pitch,4);
-   film.fillStyle=tint(38,.21);film.fillRect(r.x,hi+4,pitch,3);
+   const hi=Math.min(r.foot,r.rim)+r.rough*1.2;
+   film.fillStyle=tint(93,.62);film.fillRect(r.x,hi-2,pitch,2);
+   film.fillStyle=tint(94,.22);film.fillRect(r.x,hi,pitch,5);
+   film.fillStyle=tint(38,.13);film.fillRect(r.x,hi+2,pitch,2);
    const other=ribs[j-1];
    if(other&&Math.abs(other.top-r.top)>12){
     const x=r.x,drop=other.top-r.top;
@@ -363,7 +403,7 @@ function paint(){
 let diamond=false,styles=[],squares=false,scoring=false,spacing,grooves,rows,scorer,lastSnap=-1;
 function setupGrid(){
  if(!styles.length)styles=shuffle([true,true,false,false,false]);
- const first=new URLSearchParams(location.search).get('cut');
+ const first=new URLSearchParams(location.search).get('cut')||'curls';
  if(round===1&&(first==='squares'||first==='curls')){
   const scored=first==='squares';
   styles.splice(styles.indexOf(scored),1);styles.push(scored);
@@ -518,10 +558,10 @@ function progress(){bars.forEach((b,i)=>b.style.width=(i<level?100:i===level?(sq
 // The leading end winds inward while new material feeds in at the heel.
 let attached=[],falling=[],lastBite=-1,contact=null,crackle=-1;
 function startRoll(lane,width){
- const radius=implement==='Rasp'?rnd(8,13):rnd(24,37);
- const limit=implement==='Rasp'?rnd(2.2,4.8):rnd(6.9,10.7);
- return {lane,width,mass:0,radius,limit,arc:0,tint:rnd(-15,15),bias:rnd(.50,.74),
-  pitch:rnd(-.58,-.31),seed:rnd(0,20),speed:rnd(.78,1.28),thick:rnd(1.8,3.1)};
+ const radius=implement==='Rasp'?rnd(8,13):rnd(30,47);
+ const limit=implement==='Rasp'?rnd(2.2,4.8):(Math.random()<.43?rnd(2.65,4.9):rnd(5.8,9.8));
+ return {lane,width,mass:0,radius,limit,arc:0,tint:rnd(-15,15),bias:rnd(-.68,-.42),
+  pitch:rnd(.48,.88),seed:rnd(0,20),speed:rnd(2.35,3.07),thick:rnd(1.8,3.1)};
 }
 function seat(r,p){
  const offset=r.lane*p.r;
@@ -530,8 +570,8 @@ function seat(r,p){
 function feed(p,volume){
  if(contact&&Math.hypot(p.x-contact.x,p.y-contact.y)>128)release();
  if(!attached.length){
-  const n=implement==='Rasp'?3:p.r<48||Math.random()<.73?1:2;
-  for(let k=0;k<n;k++)attached.push(startRoll((2*k+1)/n-1,2*p.r/n*rnd(.74,.97)));
+  const n=implement==='Rasp'?3:p.r<48||Math.random()<.82?1:2;
+  for(let k=0;k<n;k++)attached.push(startRoll((2*k+1)/n-1,2*p.r/n*rnd(.39,.76)));
  }
  contact=p;lastBite=clock;
  // Convert excavated cross section to strip travel, independent of fps.
@@ -548,15 +588,15 @@ function feed(p,volume){
 }
 function detach(r){
  if(!r.mass)return;
- if(r.arc<.36){fly(r.x,r.y,Math.min(22,Math.sqrt(r.mass)),false,null,r.mass);return}
+ if(r.arc<.51){fly(r.x,r.y,Math.min(22,Math.sqrt(r.mass)),false,null,r.mass);return}
  const s=Math.sin(r.angle),c=Math.cos(r.angle);
- const kick=rnd(38,109);
- const intact=r.arc>4.4&&Math.random()<(implement==='Blade'?.72:.34);
+ const kick=rnd(22,77);
+ const intact=r.arc>4.7&&Math.random()<(implement==='Blade'?.49:.24);
  falling.push({...r,from:0,to:r.arc,spin:rnd(-4.3,4.3),tilt:0,tumble:rnd(-3,3),
-  vx:-s*kick+rnd(-64,64),vy:c*kick-rnd(85,163),time:0,
+  vx:-s*kick+rnd(-64,64),vy:c*kick-rnd(28,79),time:0,
   floor:Math.random(),intact,split:rnd(.22,.42),life:rnd(.49,.76),broken:false});
  if(clock-crackle>.08){
-  grain('break',r.x,rnd(.022,.038),rnd(.65,.99));crackle=clock;
+  grain('break',r.x,rnd(.014,.026),rnd(.65,.99));crackle=clock;
  }
 }
 function release(){
@@ -568,11 +608,11 @@ function section(r,t){
  const radius=r.radius*(1-.063*t)*(1+.018*Math.sin(3*t+r.seed));
  const u=Math.sin(t),v=Math.cos(t),a=t+r.seed;
  const z=r.radius-radius*v;
- const x=z*r.bias+.6*Math.sin(a*3);
- const y=-radius*u+z*r.pitch-18*clamp(t/1.45);
- const w=r.width*(1-.12*t/r.limit)*(.97+.03*Math.sin(3*t+r.seed))*(1-.16*clamp((t-r.arc+.6)/.6));
- const l=x-.5*r.width+.67*Math.sin(a*5.2),h=l+w+1.1*Math.sin(a*6.5);
- const skew=.045*Math.sin(a*.67);
+ const x=z*r.bias+1.2*Math.sin(a*3);
+ const y=-radius*u+z*r.pitch-9*clamp(t/1.45);
+ const w=r.width*(1-.28*t/r.limit)*(.94+.06*Math.sin(3*t+r.seed))*(1-.32*clamp((t-r.arc+.83)/.83));
+ const l=x-.49*r.width+2.5*Math.sin(a*5.2)+1.37*Math.sin(13*a),h=l+w+2.4*Math.sin(a*6.5);
+ const skew=.062*Math.sin(a*.67)+.022*Math.sin(a*4.3);
  return [l,y-skew*w,h,y+skew*w,z];
 }
 function ribbon(r){
@@ -591,7 +631,7 @@ function ribbon(r){
  for(const {a,b,t} of strips){
   const lit=clamp(.6-.46*Math.cos(t)+.36*Math.sin(t-r.angle)-.038*t);
   const shift=r.tint*.15;
-  const light=42+lit*41+r.tint*.18+Math.min(5,t);
+  const light=60+lit*28+r.tint*.22+Math.min(4,t)+1.7*Math.sin(t*24+r.seed);
   ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(a[2],a[3]);ctx.lineTo(b[2],b[3]);ctx.lineTo(b[0],b[1]);ctx.closePath();
   const shade=ctx.createLinearGradient(a[0],a[1],a[2],a[3]);
   shade.addColorStop(0,tint(light-4,1,shift));
@@ -611,7 +651,7 @@ function ribbon(r){
   ctx.lineTo(x,y);
  }
  if(start===0&&end>4.1){
-  const core=ctx.createRadialGradient(-r.width*.5+r.radius*r.bias,-18+r.radius*r.pitch,1,-r.width*.5+r.radius*r.bias,-18+r.radius*r.pitch,r.radius);
+  const core=ctx.createRadialGradient(-r.width*.5+r.radius*r.bias,-9+r.radius*r.pitch,1,-r.width*.5+r.radius*r.bias,-9+r.radius*r.pitch,r.radius);
   core.addColorStop(0,tint(26));core.addColorStop(.69,tint(48));core.addColorStop(1,tint(70));
   ctx.fillStyle=core;ctx.fill('evenodd');
  }
@@ -795,10 +835,14 @@ function cut(x,y,r,sweep){
    const target=goal(c);
    if(target<=c.y)continue;
    let limit;
-   if(sweep&&(level===0||squares)){
+   if(sweep&&sweep.dir){
     const dist=(x-rib.x)*sweep.dir;
-    const advance=clamp((dist+32-z*17)/40);
-    limit=c.before+sweep.bite*advance*(1-.08*z);
+    const run=clamp((dist+32-z*25)/44);
+    const advance=run*run*(3-2*run);
+    const taper=squares?1-.08*z:1+(z-.5)*sweep.skew+.115*Math.sin(rib.x*.014+sweep.phase);
+    const feather=squares?1:clamp(Math.min(sweep.x0<=29?90:rib.x-sweep.x0+6,
+     sweep.x1>=857?90:sweep.x1-rib.x+6)/65);
+    limit=c.before+sweep.bite*advance*taper*(.18+.82*feather);
    }else if(sweep){
     limit=y-38*(1-z)+rib.rough+3*Math.sin(rib.x*.095);
     if(implement==='Rasp')limit=Math.min(c.before+128,limit);
@@ -813,7 +857,7 @@ function cut(x,y,r,sweep){
   }
   if(!amount)continue;
   removed+=amount;rib.left=Math.max(0,rib.left-amount);
-  rib.cut++;measure(rib);
+  rib.lastTop=old;rib.cut++;measure(rib);
   cx+=amount*rib.x;
   cy+=amount*Math.min(rib.foot,(rib.top+rib.rim)*.5);
   const loose=amount-retain(rib,amount,old);free+=loose;
@@ -823,10 +867,10 @@ function cut(x,y,r,sweep){
   const fraction=chipShare();
   chipDebt+=loose*pitch/depth*fraction;
   const face=Math.min(rib.foot,lerp(old,rib.top,.7)+rnd(0,14));
-  const portion=implement==='Rasp'?48:94;
+  const portion=implement==='Rasp'?37:76;
   while(chipDebt>=portion){
    chipDebt-=portion;
-   const size=Math.sqrt(portion)*rnd(.91,2.24);
+   const size=Math.sqrt(portion)*rnd(.62,1.91);
    fly(rib.x+rnd(-6,6),face,size,false,null,portion);
   }
  }
@@ -842,7 +886,7 @@ function cut(x,y,r,sweep){
     for(let k=first;k<i;k++){
      const r=ribs[k],old=r.top,amount=r.left;
      for(const cell of r.cells)cell.y=goal(cell);
-     r.cut++;r.left=0;measure(r);
+     r.lastTop=old;r.cut++;r.left=0;measure(r);
      const volume=(amount-retain(r,amount,old))*pitch/depth;
      const n=Math.ceil(volume/197);
      for(let j=0;j<n;j++)fly(r.x,lerp(old,r.top,(j+.5)/n),Math.sqrt(volume/n)*rnd(1.1,2.1),false,null,volume/n);
@@ -850,12 +894,12 @@ function cut(x,y,r,sweep){
     }
    }
   }
-  const horizontal=sweep&&(level===0||squares);
-  const p={x:horizontal?cx/removed:x,y:cy/removed,
+  const horizontal=sweep&&sweep.dir;
+  const p={x:cx/removed,y:cy/removed,
    angle:horizontal?1.27:.72,r};
   // Use the actual advancing cut surface, including on finger drags.
   if(!sweep){
-   p.x=clamp(cx/removed,r*.48,W-r*.48);
+   p.x=clamp(p.x,r*.48,W-r*.48);
    if(holding?.direction)p.angle=1.27;
   }
   removedMass+=removed*pitch/depth;
@@ -907,21 +951,22 @@ function choose(userPoint){
  if(!group?.length){
   const center=userPoint?open.reduce((a,b)=>Math.abs(userPoint[0]-a.x)<Math.abs(userPoint[0]-b.x)?a:b):open[0];
   const width=level===0?reach()*2:reach();
-  band=[center.x-width,center.x+width,level===0?64:Infinity];
+  band=[center.x-width,center.x+width,level===0?68:Infinity];
   group=open.filter(r=>r.x>=band[0]&&r.x<band[1]);
  }
  let [x0,x1,bite]=band;
- if(level&&x1-x0>reach()*2+17){
+ if(level&&!Number.isFinite(bite)&&x1-x0>reach()*2+17){
   plan.unshift([x0+reach()*2,x1,bite]);x1=x0+reach()*2;group=group.filter(r=>r.x<x1);
   if(!group.length){waiting=0;return}
  }
+ const skim=Number.isFinite(bite);
  if(implement==='Rasp')bite=24;
  const left=group[0].x,right=group.at(-1).x;
  capture();
  const dir=-1;
- if(level===0){
-  const a=right+32,b=left-44;
-  stroke={a:[a,0],b:[b,0],x0,x1,dir,bite,t:0,d:.48+(right-left)/540,r:reach()*.74,curve:0};
+ if(level===0||skim){
+  const a=right+48,b=left-58;
+  stroke={a:[a,0],b:[b,0],x0,x1,dir,bite,t:0,d:.58+(right-left)/rnd(395,478),r:reach()*1.09,curve:rnd(-9,9),skew:rnd(.14,.31),phase:rnd(0,6)};
  }else{
   const center=(left+right)/2;
   stroke={a:[center,Math.min(...group.map(r=>r.top))-9],b:[center,Math.max(...group.map(rangeFor))+46],x0,x1,t:0,d:rnd(.71,.96),r:Math.max(27,(right-left)/2+4),curve:0};
@@ -947,6 +992,7 @@ function speck(o,g=ctx){
  g.lineTo(peak*.5,-.24);g.fillStyle='#fff9df94';g.fill();
  g.restore();
 }
+const grit=Array.from({length:150},()=>[rnd(-75,75),Math.pow(Math.random(),3)*67,rnd(.38,2.5)]);
 function tool(p){
  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.scale(p.r/78,1);
  const gradient=(w,colors)=>{
@@ -1009,6 +1055,14 @@ function tool(p){
   }
   ctx.fillStyle=gradient(78,['#fffdf6','#b29c83','#79614e','#f9d5b4','#faf1df']);
   ctx.fillRect(-78,-11,156,11);ctx.fillStyle='#fff9df';ctx.fillRect(-78,-2,156,2);
+  if(clock-lastBite<1.6&&lastBite>=0){
+   ctx.globalAlpha=clamp(1-(clock-lastBite)/1.6);
+   for(const [x,y,d] of grit){
+    ctx.fillStyle=tint(36,.41);ctx.fillRect(x+1,-y-1,d*1.8,d);
+    ctx.fillStyle=tint(94,.94);ctx.fillRect(x,-y-2,d*1.8,d);
+   }
+   ctx.globalAlpha=1;
+  }
   if(implement==='Rasp'){
    for(let j=0;j<7;j++)for(let k=-4;k<5;k++){
     const x=k*16+j%2*8,y=-21-j*16;
@@ -1072,8 +1126,8 @@ function tick(dt){
   s.last=[x,y];
   const near=ribs[clamp(Math.round((x-29)/pitch),0,ribs.length-1)];
   const contact=(near.top+near.rim)*.5+9;
-  if((level===0||squares)&&!s.brush)s.height=s.height===undefined?contact:lerp(s.height,contact,Math.min(1,dt*19));
-  tip={x,y:s.height!==undefined?s.height:s.brush?y:Math.min(y,near.foot+5),angle:s.brush?.56+Math.sin(q*3)*.22:level===0||squares?-s.dir*1.26:.03,r:s.r,brush:s.brush};
+  if(s.dir&&!s.brush)s.height=s.height===undefined?contact:lerp(s.height,contact,Math.min(1,dt*19));
+  tip={x,y:s.height!==undefined?s.height:s.brush?y:Math.min(y,near.foot+5),angle:s.brush?.56+Math.sin(q*3)*.22:s.dir?-s.dir*1.26:.72,r:s.r,brush:s.brush};
   if(u===1){stroke=null;release();waiting=rnd(.045,.096)}
  }else if(auto&&!holding&&(waiting-=dt)<=0)choose();
  if(squares&&contact&&clock-lastBite>.055)contact=null;
@@ -1298,7 +1352,10 @@ function draw(){
   grip(pose,!pose.brush?167:implement==='Leaf blower'?437:194);
  }
  for(const o of flakes)if(o.cube&&o.delay>0)speck(o);
- for(const r of attached)ribbon(r);
+ for(const r of attached){
+  if(r.arc>1)shade(r.x-12,r.y+16,r.width*.62,r.radius*.81,.38);
+  ribbon(r);
+ }
  for(const r of falling)if(!r.rest)ribbon(r);
  ctx.restore();
  if(oldFrame&&age<.35&&!reduced){
@@ -1319,7 +1376,7 @@ let implement='Blade',view=reduced?'Wide':'Follow',zoom=1,panX=0,panY=0,drag=nul
 const cleaners=['Fan brush','Detail brush','Leaf blower'];
 const cleaning=()=>cleaners.includes(implement);
 const kit=()=>level===3?cleaners:[...(scoring?['Scoring comb']:['Blade','Chisel','Rasp']),...cleaners];
-const reach=()=>({'Fan brush':83,'Detail brush':34,'Leaf blower':157,Blade:85,Chisel:37,Rasp:63})[implement];
+const reach=()=>({'Fan brush':83,'Detail brush':34,'Leaf blower':157,Blade:109,Chisel:37,Rasp:63})[implement];
 function tools(){
  const row=$('#kit');row.replaceChildren();
  if(level===4)return;
@@ -1340,7 +1397,7 @@ let tx=0,ty=0,kx=0,ky=0;
 function camera(dt){
  if(view==='Follow'&&holding)return;
  const follow=view==='Follow'&&!reduced&&level<4;
- const z=follow?(level===3?1.3:1.26):(view==='Move'||view==='Lock')?1.55:1;
+ const z=follow?(level===3?1.32:1.39):(view==='Move'||view==='Lock')?1.55:1;
  const f=1-Math.exp(-dt*3);
  zoom=lerp(zoom,z,f);
  const range=zoom-1;
